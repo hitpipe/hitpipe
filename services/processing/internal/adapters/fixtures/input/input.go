@@ -6,12 +6,13 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
 	"io"
 	"os"
 	"reflect"
 	"strings"
 	"time"
+
+	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
 )
 
 const MaxBytes = 1 << 20
@@ -25,18 +26,18 @@ type Scenario struct {
 
 // Read loads an independent value snapshot. Errors never disclose file contents.
 func Read(path string) (Scenario, error) {
-	var s Scenario
 	f, err := os.Open(path)
 	if err != nil {
-		return s, errors.New("FIXTURE_UNAVAILABLE")
+		return Scenario{}, errors.New("FIXTURE_UNAVAILABLE")
 	}
-	defer f.Close()
-	b, err := io.ReadAll(io.LimitReader(f, MaxBytes+1))
-	if err != nil || len(b) > MaxBytes {
-		return s, errors.New("FIXTURE_SIZE_OR_READ")
+	b, readErr := io.ReadAll(io.LimitReader(f, MaxBytes+1))
+	closeErr := f.Close()
+	if readErr != nil || closeErr != nil || len(b) > MaxBytes {
+		return Scenario{}, errors.New("FIXTURE_SIZE_OR_READ")
 	}
-	if err = StrictDecode(b, &s); err != nil {
-		return s, err
+	var s Scenario
+	if err := StrictDecode(b, &s); err != nil {
+		return Scenario{}, err
 	}
 	return s, nil
 }

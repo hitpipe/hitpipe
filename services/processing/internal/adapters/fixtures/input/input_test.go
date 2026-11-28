@@ -32,3 +32,18 @@ func TestReadFailure(t *testing.T) {
 		t.Fatal("oversized accepted")
 	}
 }
+
+func TestReadTypedDecodeFailureReturnsEmptyScenario(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "typed-invalid.json")
+	data := []byte(`{"policy":{"config_id":"synthetic"},"facts":{"amount_total":"invalid"}}`)
+	if err := os.WriteFile(path, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := Read(path)
+	if err == nil || err.Error() != "INVALID_JSON_SHAPE" {
+		t.Fatalf("got error %v, want INVALID_JSON_SHAPE", err)
+	}
+	if got.Policy.ConfigID != "" || got.Facts.AmountTotal != nil || !got.Now.IsZero() {
+		t.Fatal("failed read exposed a partially decoded scenario")
+	}
+}
