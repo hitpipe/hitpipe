@@ -1,0 +1,24 @@
+1327  1795892031.411700 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "/out/typed.invalid", "-format", "json"], 0xffffccb88bd0 /* 9 vars */) = 0
+1327  1795892031.411936 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1327  1795892031.412034 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1327  1795892031.412095 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1327  1795892031.413093 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1327/cgroup>
+1327  1795892031.413203 read(3</proc/1327/cgroup>, "0::/\n", 65536) = 5
+1327  1795892031.413308 read(3</proc/1327/cgroup>, "", 65536) = 0
+1327  1795892031.413404 close(3</proc/1327/cgroup>) = 0
+1327  1795892031.413503 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1327/mountinfo>
+1327  1795892031.413610 read(3</proc/1327/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315
+1327  1795892031.413746 close(3</proc/1327/mountinfo>) = 0
+1327  1795892031.413846 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1327  1795892031.419545 write(2</out/file-typed-error.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1327  1795892031.419735 openat(AT_FDCWD</src>, "/out/typed.invalid", O_RDONLY|O_CLOEXEC) = 4</out/typed.invalid>
+1327  1795892031.419970 read(4</out/typed.invalid>, "{\"policy\":{\"config_id\":\"synthetic\"},\"facts\":{\"amount_total\":\"inv"..., 512) = 71
+1327  1795892031.420041 read(4</out/typed.invalid>, "", 441) = 0
+1327  1795892031.420085 close(4</out/typed.invalid>) = 0
+1327  1795892031.420248 write(2</out/file-typed-error.stderr>, "INVALID_JSON_SHAPE\n", 19) = 19
+1327  1795892031.420314 exit_group(2)   = ?
+1331  1795892031.420401 +++ exited with 2 +++
+1330  1795892031.420426 +++ exited with 2 +++
+1329  1795892031.420447 +++ exited with 2 +++
+1328  1795892031.420550 +++ exited with 2 +++
+1327  1795892031.420579 +++ exited with 2 +++

@@ -1,0 +1,36 @@
+1293  1795892023.542612 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "testdata/valid.json", "-format", "json"], 0xffffeb38e980 /* 9 vars */) = 0
+1293  1795892023.542875 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1293  1795892023.542975 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8 (DELAYED)
+1293  1795892024.094795 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1293  1795892024.099220 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1293/cgroup>
+1293  1795892024.099539 read(3</proc/1293/cgroup>, "0::/\n", 65536) = 5 (DELAYED)
+1293  1795892024.651925 read(3</proc/1293/cgroup>, "", 65536) = 0 (DELAYED)
+1293  1795892025.204067 close(3</proc/1293/cgroup>) = 0
+1293  1795892025.204422 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1293/mountinfo>
+1293  1795892025.204798 read(3</proc/1293/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315 (DELAYED)
+1293  1795892025.756626 close(3</proc/1293/mountinfo>) = 0
+1293  1795892025.757116 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1293  1795892025.769984 write(2</out/cli-observation.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1293  1795892025.770525 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1293  1795892025.771200 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512 (DELAYED)
+1293  1795892026.324409 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256 (DELAYED)
+1293  1795892026.876035 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384 (DELAYED)
+1293  1795892027.431570 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43 (DELAYED)
+1293  1795892027.983673 read(4</src/testdata/valid.json>, "", 533) = 0 (DELAYED)
+1293  1795892028.536235 close(4</src/testdata/valid.json>) = 0
+1293  1795892028.536969 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1293  1795892028.537548 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512 (DELAYED)
+1293  1795892029.091143 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256 (DELAYED)
+1293  1795892029.647120 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384 (DELAYED)
+1293  1795892030.198578 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43 (DELAYED)
+1293  1795892030.751799 read(4</src/testdata/valid.json>, "", 533) = 0 (DELAYED)
+1293  1795892031.308061 close(4</src/testdata/valid.json>) = 0
+1293  1795892031.308559 write(1</out/cli-observation.stdout>, "{\"status\":\"VALID\",\"reason\":\"FINANCIAL_ELIGIBILITY_ONLY\"}\n", 57) = 57
+1293  1795892031.309014 write(2</out/cli-observation.stderr>, "result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY\n", 54) = 54
+1293  1795892031.309425 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1293, si_uid=0} ---
+1293  1795892031.309535 exit_group(0)   = ?
+1298  1795892031.309755 +++ exited with 0 +++
+1297  1795892031.309806 +++ exited with 0 +++
+1295  1795892031.309872 +++ exited with 0 +++
+1296  1795892031.310209 +++ exited with 0 +++
+1293  1795892031.310413 +++ exited with 0 +++

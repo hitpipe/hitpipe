@@ -1,0 +1,33 @@
+1382  1795892034.347320 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "receive", "-limit", "1"], 0xffffc80d9638 /* 9 vars */) = 0
+1382  1795892034.347921 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1382  1795892034.348158 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1382  1795892034.348277 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1382  1795892034.350214 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1382/cgroup>
+1382  1795892034.350510 read(3</proc/1382/cgroup>, "0::/\n", 65536) = 5
+1382  1795892034.350781 read(3</proc/1382/cgroup>, "", 65536) = 0
+1382  1795892034.350991 close(3</proc/1382/cgroup>) = 0
+1382  1795892034.351198 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1382/mountinfo>
+1382  1795892034.351418 read(3</proc/1382/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315
+1382  1795892034.351763 close(3</proc/1382/mountinfo>) = 0
+1382  1795892034.351962 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1382  1795892034.363048 read(0<pipe:[3826]>, "\0\0\3\313", 4) = 4
+1382  1795892034.377346 read(0<pipe:[3826]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 971) = 128
+1382  1795892034.377504 read(0<pipe:[3826]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 843) = 128
+1382  1795892034.443794 read(0<pipe:[3826]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 715) = 128
+1382  1795892034.510129 read(0<pipe:[3826]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 587) = 128
+1382  1795892034.577657 read(0<pipe:[3826]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 459) = 128
+1382  1795892034.644649 read(0<pipe:[3826]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 331) = 128
+1382  1795892034.713280 read(0<pipe:[3826]>, 0x46fc8700c300, 203) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+1382  1795892034.713612 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1382, si_uid=0} ---
+1382  1795892034.713834 read(0<pipe:[3826]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 203) = 128
+1382  1795892034.781855 read(0<pipe:[3826]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1382  1795892034.852830 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1382, si_uid=0} ---
+1388  1795892034.853069 write(1</out/ipc-close-receiver-receive.stdout>, "frame=1 bytes=971 sha256=c06fda84b78adf737c6ffff7a7a3e85ec796c14"..., 90) = 90
+1388  1795892034.853568 write(1</out/ipc-close-receiver-receive.stdout>, "LIMIT frames=1\n", 15) = 15
+1388  1795892034.853963 close(0<pipe:[3826]>) = 0
+1388  1795892034.854189 exit_group(0)   = ?
+1390  1795892034.854504 +++ exited with 0 +++
+1389  1795892034.854577 +++ exited with 0 +++
+1388  1795892034.854664 +++ exited with 0 +++
+1387  1795892034.855152 +++ exited with 0 +++
+1382  1795892034.855306 +++ exited with 0 +++

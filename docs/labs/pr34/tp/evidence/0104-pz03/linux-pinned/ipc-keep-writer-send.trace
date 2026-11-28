@@ -1,0 +1,58 @@
+1365  1795892032.905564 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "send", "-chunk", "128", "-pause", "65ms", "-gap", "400ms", "testdata/valid.json", "testdata/valid.json"], 0xfffff5b285e8 /* 9 vars */) = 0
+1365  1795892032.906143 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1365  1795892032.906447 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1365  1795892032.906657 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1365  1795892032.909158 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1365/cgroup>
+1365  1795892032.909361 read(3</proc/1365/cgroup>, "0::/\n", 65536) = 5
+1365  1795892032.909554 read(3</proc/1365/cgroup>, "", 65536) = 0
+1365  1795892032.909761 close(3</proc/1365/cgroup>) = 0
+1365  1795892032.909961 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1365/mountinfo>
+1365  1795892032.910156 read(3</proc/1365/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315
+1365  1795892032.910438 close(3</proc/1365/mountinfo>) = 0
+1365  1795892032.910618 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1365  1795892032.920335 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1365  1795892032.921271 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1365  1795892032.921524 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1365  1795892032.921673 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1365  1795892032.921823 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1365  1795892032.921967 read(4</src/testdata/valid.json>, "", 533) = 0
+1365  1795892032.922106 close(4</src/testdata/valid.json>) = 0
+1365  1795892032.922481 write(1<pipe:[3790]>, "\0\0\3\313", 4) = 4
+1365  1795892032.922611 write(1<pipe:[3790]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1365  1795892032.991397 write(1<pipe:[3790]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1365  1795892033.061880 write(1<pipe:[3790]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1365  1795892033.129011 write(1<pipe:[3790]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1365  1795892033.195368 write(1<pipe:[3790]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1377  1795892033.265927 write(1<pipe:[3790]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1377  1795892033.334644 write(1<pipe:[3790]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1377  1795892033.401938 write(1<pipe:[3790]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1377  1795892033.403202 write(2</out/ipc-keep-writer-send.stderr>, "sent=1 bytes=971\n", 17) = 17
+1377  1795892033.403843 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1365, si_uid=0} ---
+1377  1795892033.809886 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1377  1795892033.811044 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1365, si_uid=0} ---
+1377  1795892033.811655 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1377  1795892033.812042 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1377  1795892033.812354 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1377  1795892033.812530 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1377  1795892033.812706 read(4</src/testdata/valid.json>, "", 533) = 0
+1377  1795892033.812882 close(4</src/testdata/valid.json>) = 0
+1377  1795892033.813228 write(1<pipe:[3790]>, "\0\0\3\313", 4) = 4
+1377  1795892033.813447 write(1<pipe:[3790]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1377  1795892033.883850 write(1<pipe:[3790]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1377  1795892033.954537 write(1<pipe:[3790]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1376  1795892034.025874 write(1<pipe:[3790]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1376  1795892034.093953 write(1<pipe:[3790]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1376  1795892034.160105 write(1<pipe:[3790]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1365  1795892034.226740 write(1<pipe:[3790]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1365  1795892034.295224 write(1<pipe:[3790]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1365  1795892034.296151 write(2</out/ipc-keep-writer-send.stderr>, "sent=2 bytes=971\n", 17) = 17
+1365  1795892034.296890 close(1<pipe:[3790]>) = 0
+1365  1795892034.297342 exit_group(0 <unfinished ...>
+1372  1795892034.297555 ???( <unfinished ...>
+1365  1795892034.297738 <... exit_group resumed>) = ?
+1376  1795892034.297966 +++ exited with 0 +++
+1374  1795892034.298063 +++ exited with 0 +++
+1372  1795892034.298138 +++ exited with 0 +++
+1377  1795892034.298246 +++ exited with 0 +++
+1375  1795892034.298443 +++ exited with 0 +++
+1365  1795892034.298533 +++ exited with 0 +++

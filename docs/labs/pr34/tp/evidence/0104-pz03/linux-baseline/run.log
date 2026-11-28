@@ -1,0 +1,9 @@
++ go version
+go version go1.27.2 linux/arm64
++ go build -o /tmp/processing-contractcheck ./cmd/processing-contractcheck
++ sha256sum /tmp/processing-contractcheck testdata/valid.json
+756488c88daaa290392a245bacae3e18dae5a79fab5be236d2fc1c88e9c10457  /tmp/processing-contractcheck
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
++ strace -f -ttt -yy -s 64 -e trace=execve,openat,read,write,close,exit_group -o /out/baseline.trace -- /tmp/processing-contractcheck -fixture testdata/valid.json -format json
++ cat /out/baseline.stdout
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}

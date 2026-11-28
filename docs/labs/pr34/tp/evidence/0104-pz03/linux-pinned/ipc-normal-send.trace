@@ -1,0 +1,55 @@
+1351  1795892031.468905 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "send", "-chunk", "128", "-pause", "65ms", "-gap", "400ms", "testdata/valid.json", "testdata/valid.json"], 0xffffc048b898 /* 9 vars */) = 0
+1351  1795892031.469155 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1351  1795892031.469268 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1351  1795892031.469357 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1351  1795892031.470717 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1351/cgroup>
+1351  1795892031.470824 read(3</proc/1351/cgroup>, "0::/\n", 65536) = 5
+1351  1795892031.470917 read(3</proc/1351/cgroup>, "", 65536) = 0
+1351  1795892031.471001 close(3</proc/1351/cgroup>) = 0
+1351  1795892031.471082 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1351/mountinfo>
+1351  1795892031.471169 read(3</proc/1351/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315
+1351  1795892031.471274 close(3</proc/1351/mountinfo>) = 0
+1351  1795892031.471355 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1351  1795892031.476280 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1351  1795892031.476745 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1351  1795892031.476883 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1351  1795892031.476970 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1351  1795892031.477053 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1351  1795892031.477133 read(4</src/testdata/valid.json>, "", 533) = 0
+1351  1795892031.477275 close(4</src/testdata/valid.json>) = 0
+1351  1795892031.477581 write(1<pipe:[3749]>, "\0\0\3\313", 4) = 4
+1351  1795892031.477695 write(1<pipe:[3749]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1351  1795892031.543984 write(1<pipe:[3749]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1351  1795892031.611359 write(1<pipe:[3749]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1351  1795892031.681819 write(1<pipe:[3749]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1351  1795892031.749393 write(1<pipe:[3749]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1351  1795892031.816970 write(1<pipe:[3749]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1351  1795892031.886958 write(1<pipe:[3749]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1351  1795892031.953050 write(1<pipe:[3749]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1351  1795892031.953705 write(2</out/ipc-normal-send.stderr>, "sent=1 bytes=971\n", 17) = 17
+1351  1795892032.357218 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1351  1795892032.359456 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1351  1795892032.360119 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1351  1795892032.360423 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1351  1795892032.360840 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1351  1795892032.361095 read(4</src/testdata/valid.json>, "", 533) = 0
+1351  1795892032.361355 close(4</src/testdata/valid.json>) = 0
+1351  1795892032.361844 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1351, si_uid=0} ---
+1351  1795892032.362226 write(1<pipe:[3749]>, "\0\0\3\313", 4) = 4
+1351  1795892032.362601 write(1<pipe:[3749]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1351  1795892032.433394 write(1<pipe:[3749]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1351  1795892032.500775 write(1<pipe:[3749]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1351  1795892032.567332 write(1<pipe:[3749]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1351  1795892032.637839 write(1<pipe:[3749]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1351  1795892032.705918 write(1<pipe:[3749]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1351  1795892032.776790 write(1<pipe:[3749]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1351  1795892032.778127 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1351, si_uid=0} ---
+1354  1795892032.845677 write(1<pipe:[3749]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1354  1795892032.846442 write(2</out/ipc-normal-send.stderr>, "sent=2 bytes=971\n", 17) = 17
+1354  1795892032.847093 close(1<pipe:[3749]>) = 0
+1354  1795892032.847539 exit_group(0)   = ?
+1355  1795892032.847888 +++ exited with 0 +++
+1354  1795892032.847990 +++ exited with 0 +++
+1352  1795892032.848061 +++ exited with 0 +++
+1353  1795892032.848623 +++ exited with 0 +++
+1351  1795892032.848687 +++ exited with 0 +++

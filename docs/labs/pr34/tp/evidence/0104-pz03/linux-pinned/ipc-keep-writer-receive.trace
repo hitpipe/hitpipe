@@ -1,0 +1,46 @@
+1361  1795892032.891521 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "receive"], 0xffffcae04088 /* 9 vars */) = 0
+1361  1795892032.892275 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1361  1795892032.892603 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1361  1795892032.892825 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1361  1795892032.895563 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1361/cgroup>
+1361  1795892032.895796 read(3</proc/1361/cgroup>, "0::/\n", 65536) = 5
+1361  1795892032.895984 read(3</proc/1361/cgroup>, "", 65536) = 0
+1361  1795892032.896156 close(3</proc/1361/cgroup>) = 0
+1361  1795892032.896330 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1361/mountinfo>
+1361  1795892032.896518 read(3</proc/1361/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3315
+1361  1795892032.896785 close(3</proc/1361/mountinfo>) = 0
+1361  1795892032.896959 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1361  1795892032.908847 read(0<pipe:[3790]>, "\0\0\3\313", 4) = 4
+1361  1795892032.922811 read(0<pipe:[3790]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 971) = 128
+1361  1795892032.923015 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1361, si_uid=0} ---
+1361  1795892032.923145 read(0<pipe:[3790]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 843) = 128
+1361  1795892032.991737 read(0<pipe:[3790]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 715) = 128
+1361  1795892033.062465 read(0<pipe:[3790]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 587) = 128
+1361  1795892033.129598 read(0<pipe:[3790]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 459) = 128
+1361  1795892033.196083 read(0<pipe:[3790]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 331) = 128
+1361  1795892033.267161 read(0<pipe:[3790]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 203) = 128
+1361  1795892033.335405 read(0<pipe:[3790]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1361  1795892033.403459 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1361, si_uid=0} ---
+1361  1795892033.404252 write(1</out/ipc-keep-writer-receive.stdout>, "frame=1 bytes=971 sha256=c06fda84b78adf737c6ffff7a7a3e85ec796c14"..., 90) = 90
+1361  1795892033.404746 read(0<pipe:[3790]>, "\0\0\3\313", 4) = 4
+1361  1795892033.813629 read(0<pipe:[3790]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 971) = 128
+1361  1795892033.813830 read(0<pipe:[3790]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 843) = 128
+1361  1795892033.884860 read(0<pipe:[3790]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 715) = 128
+1361  1795892033.955524 read(0<pipe:[3790]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 587) = 128
+1361  1795892034.026864 read(0<pipe:[3790]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 459) = 128
+1361  1795892034.095082 read(0<pipe:[3790]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 331) = 128
+1361  1795892034.160860 read(0<pipe:[3790]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 203) = 128
+1361  1795892034.227813 read(0<pipe:[3790]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1361  1795892034.296709 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1361, si_uid=0} ---
+1361  1795892034.297263 write(1</out/ipc-keep-writer-receive.stdout>, "frame=2 bytes=971 sha256=c06fda84b78adf737c6ffff7a7a3e85ec796c14"..., 90) = 90
+1361  1795892034.297894 read(0<pipe:[3790]>, "", 4) = 0
+1361  1795892034.337740 write(1</out/ipc-keep-writer-receive.stdout>, "EOF frames=2\n", 13) = 13
+1361  1795892034.338072 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1361, si_uid=0} ---
+1361  1795892034.338241 close(0<pipe:[3790]>) = 0
+1361  1795892034.338429 exit_group(0)   = ?
+1369  1795892034.338892 +++ exited with 0 +++
+1368  1795892034.338972 +++ exited with 0 +++
+1367  1795892034.339032 +++ exited with 0 +++
+1366  1795892034.339108 +++ exited with 0 +++
+1370  1795892034.339407 +++ exited with 0 +++
+1361  1795892034.339524 +++ exited with 0 +++
