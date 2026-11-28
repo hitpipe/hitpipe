@@ -1,0 +1,24 @@
+1227  1795894774.614624 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "/out/utf8.invalid", "-format", "json"], 0xfffff66400c0 /* 11 vars */) = 0
+1227  1795894774.614817 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1227  1795894774.614907 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1227  1795894774.614984 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1227  1795894774.615780 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1227/cgroup>
+1227  1795894774.615862 read(3</proc/1227/cgroup>, "0::/\n", 65536) = 5
+1227  1795894774.615924 read(3</proc/1227/cgroup>, "", 65536) = 0
+1227  1795894774.615980 close(3</proc/1227/cgroup>) = 0
+1227  1795894774.616037 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1227/mountinfo>
+1227  1795894774.616098 read(3</proc/1227/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1227  1795894774.616176 close(3</proc/1227/mountinfo>) = 0
+1227  1795894774.616233 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1227  1795894774.619440 write(2</out/file-invalid-utf8.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1227  1795894774.619526 openat(AT_FDCWD</src>, "/out/utf8.invalid", O_RDONLY|O_CLOEXEC) = 4</out/utf8.invalid>
+1227  1795894774.619695 read(4</out/utf8.invalid>, "{\"policy\":{\"config_id\":\"\377\"}}", 512) = 28
+1227  1795894774.619752 read(4</out/utf8.invalid>, "", 484) = 0
+1227  1795894774.619793 close(4</out/utf8.invalid>) = 0
+1227  1795894774.619838 write(2</out/file-invalid-utf8.stderr>, "INVALID_JSON\n", 13) = 13
+1227  1795894774.619893 exit_group(2)   = ?
+1229  1795894774.619963 +++ exited with 2 +++
+1231  1795894774.619992 +++ exited with 2 +++
+1228  1795894774.620024 +++ exited with 2 +++
+1230  1795894774.620061 +++ exited with 2 +++
+1227  1795894774.620080 +++ exited with 2 +++

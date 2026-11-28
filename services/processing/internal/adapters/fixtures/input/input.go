@@ -6,12 +6,14 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
 	"io"
 	"os"
 	"reflect"
 	"strings"
 	"time"
+	"unicode/utf8"
+
+	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
 )
 
 const MaxBytes = 1 << 20
@@ -25,26 +27,30 @@ type Scenario struct {
 
 // Read loads an independent value snapshot. Errors never disclose file contents.
 func Read(path string) (Scenario, error) {
-	var s Scenario
 	f, err := os.Open(path)
 	if err != nil {
-		return s, errors.New("FIXTURE_UNAVAILABLE")
+		return Scenario{}, errors.New("FIXTURE_UNAVAILABLE")
 	}
-	defer f.Close()
-	b, err := io.ReadAll(io.LimitReader(f, MaxBytes+1))
-	if err != nil || len(b) > MaxBytes {
-		return s, errors.New("FIXTURE_SIZE_OR_READ")
+	b, readErr := io.ReadAll(io.LimitReader(f, MaxBytes+1))
+	closeErr := f.Close()
+	if readErr != nil || closeErr != nil || len(b) > MaxBytes {
+		return Scenario{}, errors.New("FIXTURE_SIZE_OR_READ")
 	}
-	if err = StrictDecode(b, &s); err != nil {
-		return s, err
+	var s Scenario
+	if err := StrictDecode(b, &s); err != nil {
+		return Scenario{}, err
 	}
 	return s, nil
 }
 
-// StrictDecode accepts only the exact JSON field names of the fixture structs.
+// StrictDecode requires a UTF-8 JSON object with the exact fixture field names.
 // It rejects duplicate/unknown keys, trailing JSON and invalid typed numbers.
 // Its error is safe for diagnostic output. It does not validate OAS.
 func StrictDecode(b []byte, out any) error {
+	body := bytes.TrimLeft(b, " \t\r\n")
+	if len(body) == 0 || body[0] != '{' || !utf8.Valid(b) {
+		return errors.New("INVALID_JSON")
+	}
 	d := json.NewDecoder(bytes.NewReader(b))
 	if err := walk(d, reflect.TypeOf(out)); err != nil {
 		return errors.New("INVALID_JSON")

@@ -1,0 +1,39 @@
+1182  1795894766.714741 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "testdata/valid.json", "-format", "json"], 0xffffd6cf4490 /* 11 vars */) = 0
+1182  1795894766.715041 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1182  1795894766.715168 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8 (DELAYED)
+1182  1795894767.267123 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1182  1795894767.270398 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1182/cgroup>
+1182  1795894767.271225 read(3</proc/1182/cgroup>, "0::/\n", 65536) = 5 (DELAYED)
+1182  1795894767.822413 read(3</proc/1182/cgroup>, "", 65536) = 0 (DELAYED)
+1182  1795894768.373521 close(3</proc/1182/cgroup>) = 0
+1182  1795894768.374050 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1182/mountinfo>
+1182  1795894768.374580 read(3</proc/1182/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500 (DELAYED)
+1182  1795894768.925919 close(3</proc/1182/mountinfo>) = 0
+1182  1795894768.926462 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1182  1795894768.938223 write(2</out/cli-observation.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1182  1795894768.938837 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1182  1795894768.939558 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512 (DELAYED)
+1182  1795894769.495386 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256 (DELAYED)
+1182  1795894770.049654 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384 (DELAYED)
+1182  1795894770.604591 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43 (DELAYED)
+1182  1795894771.160358 read(4</src/testdata/valid.json>, "", 533) = 0 (DELAYED)
+1182  1795894771.716346 close(4</src/testdata/valid.json>) = 0
+1182  1795894771.716956 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1182, si_uid=0} ---
+1182  1795894771.717512 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1182  1795894771.718346 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512 (DELAYED)
+1182  1795894772.271921 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256 (DELAYED)
+1182  1795894772.825238 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384 (DELAYED)
+1182  1795894773.377500 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43 (DELAYED)
+1182  1795894773.928051 read(4</src/testdata/valid.json>, "", 533) = 0 (DELAYED)
+1182  1795894774.478973 close(4</src/testdata/valid.json>) = 0
+1182  1795894774.480082 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1182, si_uid=0} ---
+1182  1795894774.480512 write(1</out/cli-observation.stdout>, "{\"status\":\"VALID\",\"reason\":\"FINANCIAL_ELIGIBILITY_ONLY\"}\n", 57) = 57
+1182  1795894774.481112 write(2</out/cli-observation.stderr>, "result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY\n", 54) = 54
+1182  1795894774.481576 exit_group(0 <unfinished ...>
+1184  1795894774.481908 exit_group(0 <unfinished ...>
+1182  1795894774.482086 <... exit_group resumed>) = ?
+1184  1795894774.482198 +++ exited with 0 +++
+1187  1795894774.482503 +++ exited with 0 +++
+1186  1795894774.482619 +++ exited with 0 +++
+1185  1795894774.482800 +++ exited with 0 +++
+1182  1795894774.482918 +++ exited with 0 +++

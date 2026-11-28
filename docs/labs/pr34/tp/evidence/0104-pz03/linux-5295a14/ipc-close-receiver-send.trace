@@ -1,0 +1,51 @@
+1297  1795894777.519373 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "send", "-chunk", "128", "-pause", "65ms", "-gap", "400ms", "testdata/valid.json", "testdata/valid.json"], 0xfffff77e7118 /* 11 vars */) = 0
+1297  1795894777.519946 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1297  1795894777.520234 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1297  1795894777.520430 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1297  1795894777.522652 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1297/cgroup>
+1297  1795894777.522950 read(3</proc/1297/cgroup>, "0::/\n", 65536) = 5
+1297  1795894777.523172 read(3</proc/1297/cgroup>, "", 65536) = 0
+1297  1795894777.523388 close(3</proc/1297/cgroup>) = 0
+1297  1795894777.523568 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1297/mountinfo>
+1297  1795894777.523746 read(3</proc/1297/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1297  1795894777.523978 close(3</proc/1297/mountinfo>) = 0
+1297  1795894777.524136 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1297  1795894777.533332 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1297  1795894777.534152 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1297  1795894777.534349 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1297  1795894777.534496 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1297  1795894777.534635 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1297  1795894777.534774 read(4</src/testdata/valid.json>, "", 533) = 0
+1297  1795894777.534907 close(4</src/testdata/valid.json>) = 0
+1297  1795894777.535274 write(1<pipe:[12893]>, "\0\0\3\313", 4) = 4
+1297  1795894777.535408 write(1<pipe:[12893]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1297  1795894777.605335 write(1<pipe:[12893]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1297  1795894777.671741 write(1<pipe:[12893]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1308  1795894777.740574 write(1<pipe:[12893]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1308  1795894777.809159 write(1<pipe:[12893]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1297  1795894777.879617 write(1<pipe:[12893]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1297  1795894777.947653 write(1<pipe:[12893]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1309  1795894778.018640 write(1<pipe:[12893]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1309  1795894778.019653 write(2</out/ipc-close-receiver-send.stderr>, "sent=1 bytes=971\n", 17) = 17
+1309  1795894778.020495 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1297, si_uid=0} ---
+1309  1795894778.422261 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1309  1795894778.423507 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1297, si_uid=0} ---
+1309  1795894778.423810 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1309  1795894778.424046 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1309  1795894778.424298 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1309  1795894778.425000 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1309  1795894778.425974 read(4</src/testdata/valid.json>, "", 533) = 0
+1309  1795894778.426540 close(4</src/testdata/valid.json>) = 0
+1309  1795894778.427063 write(1<pipe:[12893]>, "\0\0\3\313", 4) = -1 EPIPE (Broken pipe)
+1309  1795894778.428152 --- SIGPIPE {si_signo=SIGPIPE, si_code=SI_USER, si_pid=1297, si_uid=0} ---
+1309  1795894778.428562 close(1<pipe:[12893]>) = 0
+1309  1795894778.428695 write(2</out/ipc-close-receiver-send.stderr>, "FRAME_WRITE: EPIPE\n", 19) = 19
+1309  1795894778.429265 exit_group(2 <unfinished ...>
+1304  1795894778.429751 exit_group(2 <unfinished ...>
+1309  1795894778.429920 <... exit_group resumed>) = ?
+1304  1795894778.430029 +++ exited with 2 +++
+1308  1795894778.430240 +++ exited with 2 +++
+1306  1795894778.430308 +++ exited with 2 +++
+1305  1795894778.430360 +++ exited with 2 +++
+1309  1795894778.430423 +++ exited with 2 +++
+1297  1795894778.430463 +++ exited with 2 +++

@@ -1,0 +1,57 @@
+1276  1795894776.061149 execve("/tmp/hit166/processing-fixture-ipc", ["/tmp/hit166/processing-fixture-ipc", "send", "-chunk", "128", "-pause", "65ms", "-gap", "400ms", "testdata/valid.json", "testdata/valid.json"], 0xffffedd4f1b8 /* 11 vars */) = 0
+1276  1795894776.061704 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1276  1795894776.062052 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1276  1795894776.062300 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1276  1795894776.065036 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1276/cgroup>
+1276  1795894776.065271 read(3</proc/1276/cgroup>, "0::/\n", 65536) = 5
+1276  1795894776.065482 read(3</proc/1276/cgroup>, "", 65536) = 0
+1276  1795894776.065663 close(3</proc/1276/cgroup>) = 0
+1276  1795894776.065823 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1276/mountinfo>
+1276  1795894776.065995 read(3</proc/1276/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1276  1795894776.066217 close(3</proc/1276/mountinfo>) = 0
+1276  1795894776.066385 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1276  1795894776.076046 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1276  1795894776.076922 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1276  1795894776.077144 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1276  1795894776.077294 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1276  1795894776.077454 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1276  1795894776.077584 read(4</src/testdata/valid.json>, "", 533) = 0
+1276  1795894776.077712 close(4</src/testdata/valid.json>) = 0
+1276  1795894776.078259 write(1<pipe:[12852]>, "\0\0\3\313", 4) = 4
+1276  1795894776.078439 write(1<pipe:[12852]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1276  1795894776.147842 write(1<pipe:[12852]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1285  1795894776.218506 write(1<pipe:[12852]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1287  1795894776.288664 write(1<pipe:[12852]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1287  1795894776.359537 write(1<pipe:[12852]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1287  1795894776.425804 write(1<pipe:[12852]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1287  1795894776.496560 write(1<pipe:[12852]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1287  1795894776.497884 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1276, si_uid=0} ---
+1287  1795894776.563669 write(1<pipe:[12852]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1287  1795894776.564663 write(2</out/ipc-keep-writer-send.stderr>, "sent=1 bytes=971\n", 17) = 17
+1287  1795894776.565528 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1276, si_uid=0} ---
+1287  1795894776.970817 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1287  1795894776.972579 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1287  1795894776.973022 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1287  1795894776.973372 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1287  1795894776.973560 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1287  1795894776.973736 read(4</src/testdata/valid.json>, "", 533) = 0
+1287  1795894776.973929 close(4</src/testdata/valid.json>) = 0
+1287  1795894776.974317 write(1<pipe:[12852]>, "\0\0\3\313", 4) = 4
+1287  1795894776.974539 write(1<pipe:[12852]>, "{\"policy\":{\"config_id\":\"config_synthetic\",\"schema_version\":\"1.0\""..., 128) = 128
+1287  1795894777.044731 write(1<pipe:[12852]>, "c\",\"connection_id\":\"connection_synthetic\",\"livemode\":false,\"pric"..., 128) = 128
+1287  1795894777.115292 write(1<pipe:[12852]>, "ts\":{\"case_id\":\"case_synthetic\",\"session_id\":\"cs_synthetic\",\"acc"..., 128) = 128
+1287  1795894777.186562 write(1<pipe:[12852]>, ",\"livemode\":false,\"session_created_at\":\"2026-10-18T09:00:00Z\",\"m"..., 128) = 128
+1287  1795894777.254820 write(1<pipe:[12852]>, "total\":12000,\"line_items_complete\":true,\"line_item_count\":1,\"pri"..., 128) = 128
+1287  1795894777.325051 write(1<pipe:[12852]>, "eded\",\"amount_received\":12000,\"charge_succeeded\":true,\"charge_ca"..., 128) = 128
+1285  1795894777.393421 write(1<pipe:[12852]>, "ed\":false,\"all_currencies_equal\":true,\"complete\":true,\"oldest_ob"..., 128) = 128
+1276  1795894777.464852 write(1<pipe:[12852]>, "00:01Z\",\"valid_until\":\"2026-10-18T10:00:10Z\"},\"now\":\"2026-10-18T"..., 75) = 75
+1276  1795894777.465666 write(2</out/ipc-keep-writer-send.stderr>, "sent=2 bytes=971\n", 17) = 17
+1276  1795894777.466527 close(1<pipe:[12852]>) = 0
+1276  1795894777.466896 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1276, si_uid=0} ---
+1276  1795894777.467153 exit_group(0)   = ?
+1288  1795894777.467602 +++ exited with 0 +++
+1287  1795894777.467695 +++ exited with 0 +++
+1286  1795894777.467776 +++ exited with 0 +++
+1285  1795894777.467873 +++ exited with 0 +++
+1283  1795894777.468009 +++ exited with 0 +++
+1276  1795894777.468102 +++ exited with 0 +++

@@ -1,0 +1,27 @@
++ uname -smr
++ go version
+Linux 6.12.54-linuxkit aarch64
+go version go1.27.2 linux/arm64
++ strace -V
++ head -2
+strace -- version 6.1
+Copyright (c) 1991-2022 The strace developers <https://strace.io>.
++ mkdir -p /tmp/hit166
++ go build -o /tmp/hit166/processing-contractcheck ./cmd/processing-contractcheck
++ go build -o /tmp/hit166/processing-fixture-ipc ./cmd/processing-fixture-ipc
++ sha256sum /tmp/hit166/processing-contractcheck /tmp/hit166/processing-fixture-ipc testdata/valid.json
+cbe55630c972c865e91f1b4691aa1b5cb7b21f255f322a0a9e7e8b90ce9e5d35  /tmp/hit166/processing-contractcheck
+2c123b7f9201c2c7ba387d6374cf1d7f1680f664f6a9d7132e327984a60710ba  /tmp/hit166/processing-fixture-ipc
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
++ python3 tools/fixtures-lab/run.py --output /out --bin-dir /tmp/hit166 --sha a0315ccff2fd104c042a3d26441d0126970f0037
+Linux observations and assertions PASS
++ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	1.028s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	1.018s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	1.035s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	1.017s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	1.118s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	1.025s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	1.007s
++ go vet ./...
++ go build ./...

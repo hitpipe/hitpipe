@@ -1,0 +1,25 @@
+1218  1795894774.603379 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "/out/typed.invalid", "-format", "json"], 0xfffff9edc940 /* 11 vars */) = 0
+1218  1795894774.603592 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1218  1795894774.603693 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1218  1795894774.603762 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1218  1795894774.604710 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1218/cgroup>
+1218  1795894774.604797 read(3</proc/1218/cgroup>, "0::/\n", 65536) = 5
+1218  1795894774.604866 read(3</proc/1218/cgroup>, "", 65536) = 0
+1218  1795894774.604934 close(3</proc/1218/cgroup>) = 0
+1218  1795894774.604999 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1218/mountinfo>
+1218  1795894774.605069 read(3</proc/1218/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1218  1795894774.605157 close(3</proc/1218/mountinfo>) = 0
+1218  1795894774.605216 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1218  1795894774.608746 write(2</out/file-typed-error.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1218  1795894774.608835 openat(AT_FDCWD</src>, "/out/typed.invalid", O_RDONLY|O_CLOEXEC) = 4</out/typed.invalid>
+1218  1795894774.609007 read(4</out/typed.invalid>, "{\"policy\":{\"config_id\":\"synthetic\"},\"facts\":{\"amount_total\":\"inv"..., 512) = 71
+1218  1795894774.609068 read(4</out/typed.invalid>, "", 441) = 0
+1218  1795894774.609109 close(4</out/typed.invalid>) = 0
+1218  1795894774.609242 write(2</out/file-typed-error.stderr>, "INVALID_JSON_SHAPE\n", 19) = 19
+1218  1795894774.609313 exit_group(2)   = ?
+1223  1795894774.609415 +++ exited with 2 +++
+1221  1795894774.609440 +++ exited with 2 +++
+1219  1795894774.609459 +++ exited with 2 +++
+1220  1795894774.609484 +++ exited with 2 +++
+1222  1795894774.609522 +++ exited with 2 +++
+1218  1795894774.609540 +++ exited with 2 +++
