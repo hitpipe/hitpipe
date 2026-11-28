@@ -62,3 +62,24 @@ func TestReceiveFramesAndBoundaries(t *testing.T) {
 		})
 	}
 }
+
+func TestReceiveRejectsInvalidFixtureEnvelope(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		body string
+	}{
+		{name: "invalid UTF-8", body: "{\"policy\":{\"config_id\":\"\xff\"}}"},
+		{name: "null root", body: " \nnull\t"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var frame, out bytes.Buffer
+			if err := writeFrame(&frame, []byte(tc.body), 0, 0); err != nil {
+				t.Fatal(err)
+			}
+			err := receive(byteReader{&frame}, &out, 0)
+			if err == nil || err.Error() != "FRAME_JSON" || out.Len() != 0 {
+				t.Fatalf("output=%q err=%v; want empty output and FRAME_JSON", out.String(), err)
+			}
+		})
+	}
+}

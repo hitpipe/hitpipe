@@ -11,6 +11,7 @@ import (
 	"reflect"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
 )
@@ -42,10 +43,14 @@ func Read(path string) (Scenario, error) {
 	return s, nil
 }
 
-// StrictDecode accepts only the exact JSON field names of the fixture structs.
+// StrictDecode requires a UTF-8 JSON object with the exact fixture field names.
 // It rejects duplicate/unknown keys, trailing JSON and invalid typed numbers.
 // Its error is safe for diagnostic output. It does not validate OAS.
 func StrictDecode(b []byte, out any) error {
+	body := bytes.TrimLeft(b, " \t\r\n")
+	if len(body) == 0 || body[0] != '{' || !utf8.Valid(b) {
+		return errors.New("INVALID_JSON")
+	}
 	d := json.NewDecoder(bytes.NewReader(b))
 	if err := walk(d, reflect.TypeOf(out)); err != nil {
 		return errors.New("INVALID_JSON")
