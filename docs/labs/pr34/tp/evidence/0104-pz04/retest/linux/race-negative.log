@@ -1,0 +1,116 @@
+
+COMMAND [go] [test] [-race] [-count=1] [-v] [-tags] [hit167_race_demo] [./internal/experiments/execution] [-run] [^TestUnsafeSummaryExperiment$]
+=== RUN   TestUnsafeSummaryExperiment
+==================
+WARNING: DATA RACE
+Read at 0x00c00011a000 by goroutine 22:
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe.func1()
+      /src/internal/experiments/execution/race_demo_test.go:16 +0x80
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.parallel.func1()
+      /src/internal/experiments/execution/execution_test.go:45 +0x50
+
+Previous write at 0x00c00011a000 by goroutine 19:
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe.func1()
+      /src/internal/experiments/execution/race_demo_test.go:16 +0x98
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.parallel.func1()
+      /src/internal/experiments/execution/execution_test.go:45 +0x50
+
+Goroutine 22 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe()
+      /src/internal/experiments/execution/race_demo_test.go:14 +0x42c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.TestUnsafeSummaryExperiment()
+      /src/internal/experiments/execution/race_demo_test.go:29 +0x368
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+
+Goroutine 19 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe()
+      /src/internal/experiments/execution/race_demo_test.go:14 +0x42c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.TestUnsafeSummaryExperiment()
+      /src/internal/experiments/execution/race_demo_test.go:29 +0x368
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+==================
+==================
+WARNING: DATA RACE
+Write at 0x00c00011a000 by goroutine 22:
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe.func1()
+      /src/internal/experiments/execution/race_demo_test.go:16 +0x98
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.parallel.func1()
+      /src/internal/experiments/execution/execution_test.go:45 +0x50
+
+Previous write at 0x00c00011a000 by goroutine 19:
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe.func1()
+      /src/internal/experiments/execution/race_demo_test.go:16 +0x98
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.parallel.func1()
+      /src/internal/experiments/execution/execution_test.go:45 +0x50
+
+Goroutine 22 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe()
+      /src/internal/experiments/execution/race_demo_test.go:14 +0x42c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.TestUnsafeSummaryExperiment()
+      /src/internal/experiments/execution/race_demo_test.go:29 +0x368
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+
+Goroutine 19 (running) created at:
+  sync.(*WaitGroup).Go()
+      /usr/local/go/src/sync/waitgroup.go:238 +0x6c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.summarizeUnsafe()
+      /src/internal/experiments/execution/race_demo_test.go:14 +0x42c
+  github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution.TestUnsafeSummaryExperiment()
+      /src/internal/experiments/execution/race_demo_test.go:29 +0x368
+  testing.tRunner()
+      /usr/local/go/src/testing/testing.go:2195 +0x164
+  testing.(*T).Run.gowrap1()
+      /usr/local/go/src/testing/testing.go:2260 +0x34
+==================
+unsafe round=1 workers=4 expected=[524288 262144 262144 0] actual=[413183 237711 240198 0] violation=true
+unsafe round=2 workers=4 expected=[524288 262144 262144 0] actual=[424695 232163 226419 0] violation=true
+unsafe round=3 workers=4 expected=[524288 262144 262144 0] actual=[406485 227971 232553 0] violation=true
+unsafe round=4 workers=4 expected=[524288 262144 262144 0] actual=[429494 240039 233965 0] violation=true
+unsafe round=5 workers=4 expected=[524288 262144 262144 0] actual=[397951 238666 239992 0] violation=true
+unsafe round=6 workers=4 expected=[524288 262144 262144 0] actual=[423559 238358 241131 0] violation=true
+unsafe round=7 workers=4 expected=[524288 262144 262144 0] actual=[422422 235308 240609 0] violation=true
+unsafe round=8 workers=4 expected=[524288 262144 262144 0] actual=[426202 229208 233690 0] violation=true
+unsafe round=9 workers=4 expected=[524288 262144 262144 0] actual=[417954 237250 235222 0] violation=true
+unsafe round=10 workers=4 expected=[524288 262144 262144 0] actual=[418085 239753 233498 0] violation=true
+unsafe round=11 workers=4 expected=[524288 262144 262144 0] actual=[437128 242890 235370 0] violation=true
+unsafe round=12 workers=4 expected=[524288 262144 262144 0] actual=[420160 242600 234193 0] violation=true
+unsafe round=13 workers=4 expected=[524288 262144 262144 0] actual=[431266 239020 236161 0] violation=true
+unsafe round=14 workers=4 expected=[524288 262144 262144 0] actual=[418665 236619 230115 0] violation=true
+unsafe round=15 workers=4 expected=[524288 262144 262144 0] actual=[443451 240533 241363 0] violation=true
+unsafe round=16 workers=4 expected=[524288 262144 262144 0] actual=[427725 238227 233429 0] violation=true
+unsafe round=17 workers=4 expected=[524288 262144 262144 0] actual=[424837 238606 234574 0] violation=true
+unsafe round=18 workers=4 expected=[524288 262144 262144 0] actual=[444709 235275 231235 0] violation=true
+unsafe round=19 workers=4 expected=[524288 262144 262144 0] actual=[411426 237280 241581 0] violation=true
+unsafe round=20 workers=4 expected=[524288 262144 262144 0] actual=[414854 231311 241129 0] violation=true
+unsafe round=21 workers=4 expected=[524288 262144 262144 0] actual=[435717 235694 235730 0] violation=true
+unsafe round=22 workers=4 expected=[524288 262144 262144 0] actual=[432156 237651 242065 0] violation=true
+unsafe round=23 workers=4 expected=[524288 262144 262144 0] actual=[439359 228759 237069 0] violation=true
+unsafe round=24 workers=4 expected=[524288 262144 262144 0] actual=[430111 239751 233442 0] violation=true
+unsafe round=25 workers=4 expected=[524288 262144 262144 0] actual=[418842 235602 231503 0] violation=true
+unsafe round=26 workers=4 expected=[524288 262144 262144 0] actual=[435748 236955 234446 0] violation=true
+unsafe round=27 workers=4 expected=[524288 262144 262144 0] actual=[424374 229944 231050 0] violation=true
+unsafe round=28 workers=4 expected=[524288 262144 262144 0] actual=[443718 232984 239878 0] violation=true
+unsafe round=29 workers=4 expected=[524288 262144 262144 0] actual=[439529 229942 245805 0] violation=true
+unsafe round=30 workers=4 expected=[524288 262144 262144 0] actual=[443310 238183 236645 0] violation=true
+    race_demo_test.go:35: unsafe violations=30/30
+    testing.go:1867: race detected during execution of test
+--- FAIL: TestUnsafeSummaryExperiment (6.50s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	6.509s
+FAIL
+EXIT 1

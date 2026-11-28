@@ -1,0 +1,305 @@
+MEASUREMENT_CWD /src/internal/experiments/execution
+ENV HIT167_MEASURE=1 GOMAXPROCS=10
+COMMAND /tmp/hit167-measure.test -test.v -test.run ^TestMeasureExecution$
+=== RUN   TestMeasureExecution
+environment,num_cpu=10,gomaxprocs=10
+columns,series,variant,workers,warmup,round,items,bytes,elapsed_ns
+phase,cpu,start,2026-11-28T21:30:42.350375423Z
+sample,cpu,sequential,1,true,1,1048576,0,46787500
+sample,cpu,parallel,1,true,1,1048576,0,46492125
+sample,cpu,parallel,2,true,1,1048576,0,24726875
+sample,cpu,parallel,4,true,1,1048576,0,13278292
+sample,cpu,parallel,10,true,1,1048576,0,9552708
+sample,cpu,parallel,1,true,2,1048576,0,46257083
+sample,cpu,parallel,2,true,2,1048576,0,24984292
+sample,cpu,parallel,4,true,2,1048576,0,13325875
+sample,cpu,parallel,10,true,2,1048576,0,9466125
+sample,cpu,sequential,1,true,2,1048576,0,46672500
+sample,cpu,parallel,2,true,3,1048576,0,23718084
+sample,cpu,parallel,4,true,3,1048576,0,12902666
+sample,cpu,parallel,10,true,3,1048576,0,9787042
+sample,cpu,sequential,1,true,3,1048576,0,48633042
+sample,cpu,parallel,1,true,3,1048576,0,46713792
+sample,cpu,parallel,4,true,4,1048576,0,12654250
+sample,cpu,parallel,10,true,4,1048576,0,12006542
+sample,cpu,sequential,1,true,4,1048576,0,47695500
+sample,cpu,parallel,1,true,4,1048576,0,45974917
+sample,cpu,parallel,2,true,4,1048576,0,23378708
+sample,cpu,parallel,10,true,5,1048576,0,10673625
+sample,cpu,sequential,1,true,5,1048576,0,47903334
+sample,cpu,parallel,1,true,5,1048576,0,46489833
+sample,cpu,parallel,2,true,5,1048576,0,23283084
+sample,cpu,parallel,4,true,5,1048576,0,12917875
+sample,cpu,sequential,1,true,6,1048576,0,49787417
+sample,cpu,parallel,1,true,6,1048576,0,47098958
+sample,cpu,parallel,2,true,6,1048576,0,23366916
+sample,cpu,parallel,4,true,6,1048576,0,12910500
+sample,cpu,parallel,10,true,6,1048576,0,10133333
+stability,cpu,6,11.734023,1
+sample,cpu,parallel,1,true,7,1048576,0,49173750
+sample,cpu,parallel,2,true,7,1048576,0,23407125
+sample,cpu,parallel,4,true,7,1048576,0,12510833
+sample,cpu,parallel,10,true,7,1048576,0,10731708
+sample,cpu,sequential,1,true,7,1048576,0,48303167
+stability,cpu,7,9.058743,2
+sample,cpu,parallel,2,false,8,1048576,0,23548041
+sample,cpu,parallel,4,false,8,1048576,0,13387083
+sample,cpu,parallel,10,false,8,1048576,0,10666666
+sample,cpu,sequential,1,false,8,1048576,0,49399958
+sample,cpu,parallel,1,false,8,1048576,0,47233166
+sample,cpu,parallel,4,false,9,1048576,0,12827542
+sample,cpu,parallel,10,false,9,1048576,0,9669875
+sample,cpu,sequential,1,false,9,1048576,0,49145625
+sample,cpu,parallel,1,false,9,1048576,0,47320667
+sample,cpu,parallel,2,false,9,1048576,0,23590708
+sample,cpu,parallel,10,false,10,1048576,0,10247375
+sample,cpu,sequential,1,false,10,1048576,0,48073209
+sample,cpu,parallel,1,false,10,1048576,0,46680709
+sample,cpu,parallel,2,false,10,1048576,0,24225125
+sample,cpu,parallel,4,false,10,1048576,0,13028333
+sample,cpu,sequential,1,false,11,1048576,0,50699042
+sample,cpu,parallel,1,false,11,1048576,0,48539500
+sample,cpu,parallel,2,false,11,1048576,0,23545584
+sample,cpu,parallel,4,false,11,1048576,0,13556708
+sample,cpu,parallel,10,false,11,1048576,0,9286125
+sample,cpu,parallel,1,false,12,1048576,0,49115750
+sample,cpu,parallel,2,false,12,1048576,0,23810625
+sample,cpu,parallel,4,false,12,1048576,0,12955125
+sample,cpu,parallel,10,false,12,1048576,0,9163000
+sample,cpu,sequential,1,false,12,1048576,0,49594792
+sample,cpu,parallel,2,false,13,1048576,0,24295459
+sample,cpu,parallel,4,false,13,1048576,0,12716500
+sample,cpu,parallel,10,false,13,1048576,0,9450542
+sample,cpu,sequential,1,false,13,1048576,0,49687708
+sample,cpu,parallel,1,false,13,1048576,0,48211292
+sample,cpu,parallel,4,false,14,1048576,0,12854208
+sample,cpu,parallel,10,false,14,1048576,0,9292666
+sample,cpu,sequential,1,false,14,1048576,0,49902500
+sample,cpu,parallel,1,false,14,1048576,0,49365417
+sample,cpu,parallel,2,false,14,1048576,0,24129917
+phase,cpu,end,2026-11-28T21:30:44.5334768Z
+phase,io,start,2026-11-28T21:30:44.537926508Z
+sample,io,sequential,1,true,1,512,2227968,1417334
+sample,io,concurrent,1,true,1,512,2227968,1390625
+sample,io,concurrent,2,true,1,512,2227968,873917
+sample,io,concurrent,4,true,1,512,2227968,782750
+sample,io,concurrent,10,true,1,512,2227968,654417
+sample,io,concurrent,1,true,2,512,2227968,1379917
+sample,io,concurrent,2,true,2,512,2227968,832542
+sample,io,concurrent,4,true,2,512,2227968,735334
+sample,io,concurrent,10,true,2,512,2227968,654959
+sample,io,sequential,1,true,2,512,2227968,1472000
+sample,io,concurrent,2,true,3,512,2227968,878750
+sample,io,concurrent,4,true,3,512,2227968,713042
+sample,io,concurrent,10,true,3,512,2227968,635875
+sample,io,sequential,1,true,3,512,2227968,1529917
+sample,io,concurrent,1,true,3,512,2227968,1802917
+sample,io,concurrent,4,true,4,512,2227968,1302709
+sample,io,concurrent,10,true,4,512,2227968,1123333
+sample,io,sequential,1,true,4,512,2227968,1506875
+sample,io,concurrent,1,true,4,512,2227968,1480083
+sample,io,concurrent,2,true,4,512,2227968,873333
+sample,io,concurrent,10,true,5,512,2227968,635750
+sample,io,sequential,1,true,5,512,2227968,1422958
+sample,io,concurrent,1,true,5,512,2227968,1380625
+sample,io,concurrent,2,true,5,512,2227968,795833
+sample,io,concurrent,4,true,5,512,2227968,467167
+sample,io,sequential,1,true,6,512,2227968,1364459
+sample,io,concurrent,1,true,6,512,2227968,1518709
+sample,io,concurrent,2,true,6,512,2227968,818958
+sample,io,concurrent,4,true,6,512,2227968,471375
+sample,io,concurrent,10,true,6,512,2227968,526459
+stability,io,6,35.896477,0
+sample,io,concurrent,1,true,7,512,2227968,1389166
+sample,io,concurrent,2,true,7,512,2227968,801958
+sample,io,concurrent,4,true,7,512,2227968,464667
+sample,io,concurrent,10,true,7,512,2227968,576708
+sample,io,sequential,1,true,7,512,2227968,1329416
+stability,io,7,36.468734,0
+sample,io,concurrent,2,true,8,512,2227968,810833
+sample,io,concurrent,4,true,8,512,2227968,1576333
+sample,io,concurrent,10,true,8,512,2227968,1344625
+sample,io,sequential,1,true,8,512,2227968,1573584
+sample,io,concurrent,1,true,8,512,2227968,1526583
+stability,io,8,33.892393,0
+sample,io,concurrent,4,true,9,512,2227968,462916
+sample,io,concurrent,10,true,9,512,2227968,512875
+sample,io,sequential,1,true,9,512,2227968,1336000
+sample,io,concurrent,1,true,9,512,2227968,1324791
+sample,io,concurrent,2,true,9,512,2227968,806250
+stability,io,9,9.286984,1
+sample,io,concurrent,10,true,10,512,2227968,547750
+sample,io,sequential,1,true,10,512,2227968,1330333
+sample,io,concurrent,1,true,10,512,2227968,1309625
+sample,io,concurrent,2,true,10,512,2227968,806625
+sample,io,concurrent,4,true,10,512,2227968,467875
+stability,io,10,5.021259,2
+sample,io,sequential,1,false,11,512,2227968,1306167
+sample,io,concurrent,1,false,11,512,2227968,1329667
+sample,io,concurrent,2,false,11,512,2227968,793167
+sample,io,concurrent,4,false,11,512,2227968,457500
+sample,io,concurrent,10,false,11,512,2227968,508041
+sample,io,concurrent,1,false,12,512,2227968,1373125
+sample,io,concurrent,2,false,12,512,2227968,892833
+sample,io,concurrent,4,false,12,512,2227968,500667
+sample,io,concurrent,10,false,12,512,2227968,496875
+sample,io,sequential,1,false,12,512,2227968,1556375
+sample,io,concurrent,2,false,13,512,2227968,1086250
+sample,io,concurrent,4,false,13,512,2227968,941917
+sample,io,concurrent,10,false,13,512,2227968,511875
+sample,io,sequential,1,false,13,512,2227968,1353125
+sample,io,concurrent,1,false,13,512,2227968,1312833
+sample,io,concurrent,4,false,14,512,2227968,470625
+sample,io,concurrent,10,false,14,512,2227968,547458
+sample,io,sequential,1,false,14,512,2227968,1358125
+sample,io,concurrent,1,false,14,512,2227968,1327584
+sample,io,concurrent,2,false,14,512,2227968,793292
+sample,io,concurrent,10,false,15,512,2227968,527959
+sample,io,sequential,1,false,15,512,2227968,1453416
+sample,io,concurrent,1,false,15,512,2227968,1430000
+sample,io,concurrent,2,false,15,512,2227968,829625
+sample,io,concurrent,4,false,15,512,2227968,535875
+sample,io,sequential,1,false,16,512,2227968,1312417
+sample,io,concurrent,1,false,16,512,2227968,1263875
+sample,io,concurrent,2,false,16,512,2227968,797209
+sample,io,concurrent,4,false,16,512,2227968,444917
+sample,io,concurrent,10,false,16,512,2227968,500125
+sample,io,concurrent,1,false,17,512,2227968,1455042
+sample,io,concurrent,2,false,17,512,2227968,979458
+sample,io,concurrent,4,false,17,512,2227968,1038834
+sample,io,concurrent,10,false,17,512,2227968,609167
+sample,io,sequential,1,false,17,512,2227968,1397625
+phase,io,end,2026-11-28T21:30:44.635626466Z
+safe round=1 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=1 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=2 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=2 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=3 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=3 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=4 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=4 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=5 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=5 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=6 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=6 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=7 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=7 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=8 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=8 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=9 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=9 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=10 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=10 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=11 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=11 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=12 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=12 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=13 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=13 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=14 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=14 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=15 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=15 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=16 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=16 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=17 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=17 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=18 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=18 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=19 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=19 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=20 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=20 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=21 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=21 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=22 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=22 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=23 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=23 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=24 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=24 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=25 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=25 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=26 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=26 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=27 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=27 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=28 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=28 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=29 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=29 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=30 workers=4 mode=mutex expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+safe round=30 workers=4 mode=local expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+phase,summary,start,2026-11-28T21:30:46.162543675Z
+sample,summary,mutex,4,true,1,1048576,0,28494250
+sample,summary,local,4,true,1,1048576,0,447166
+sample,summary,local,4,true,2,1048576,0,436458
+sample,summary,mutex,4,true,2,1048576,0,28511666
+sample,summary,mutex,4,true,3,1048576,0,24330875
+sample,summary,local,4,true,3,1048576,0,842791
+sample,summary,local,4,true,4,1048576,0,437708
+sample,summary,mutex,4,true,4,1048576,0,25707833
+sample,summary,mutex,4,true,5,1048576,0,16486042
+sample,summary,local,4,true,5,1048576,0,409166
+sample,summary,local,4,true,6,1048576,0,418291
+sample,summary,mutex,4,true,6,1048576,0,31400167
+stability,summary,6,9.778875,1
+sample,summary,mutex,4,true,7,1048576,0,19061708
+sample,summary,local,4,true,7,1048576,0,776250
+stability,summary,7,25.852529,0
+sample,summary,local,4,true,8,1048576,0,437917
+sample,summary,mutex,4,true,8,1048576,0,22987375
+stability,summary,8,5.521791,1
+sample,summary,mutex,4,true,9,1048576,0,26141875
+sample,summary,local,4,true,9,1048576,0,411667
+stability,summary,9,10.582214,2
+sample,summary,local,4,false,10,1048576,0,425708
+sample,summary,mutex,4,false,10,1048576,0,36495291
+sample,summary,mutex,4,false,11,1048576,0,22483166
+sample,summary,local,4,false,11,1048576,0,408125
+sample,summary,local,4,false,12,1048576,0,422625
+sample,summary,mutex,4,false,12,1048576,0,28359875
+sample,summary,mutex,4,false,13,1048576,0,23415458
+sample,summary,local,4,false,13,1048576,0,414917
+sample,summary,local,4,false,14,1048576,0,420125
+sample,summary,mutex,4,false,14,1048576,0,30230333
+sample,summary,mutex,4,false,15,1048576,0,44826458
+sample,summary,local,4,false,15,1048576,0,496333
+sample,summary,local,4,false,16,1048576,0,426583
+sample,summary,mutex,4,false,16,1048576,0,30251125
+phase,summary,end,2026-11-28T21:30:46.610740426Z
+phase,projection,start,2026-11-28T21:30:46.610776384Z
+sample,projection,copy,1,true,1,1048576,0,245570709
+sample,projection,borrow,1,true,1,1048576,0,46170500
+sample,projection,borrow,1,true,2,1048576,0,46528584
+sample,projection,copy,1,true,2,1048576,0,244324959
+sample,projection,copy,1,true,3,1048576,0,244521209
+sample,projection,borrow,1,true,3,1048576,0,45969333
+sample,projection,borrow,1,true,4,1048576,0,46019584
+sample,projection,copy,1,true,4,1048576,0,245208333
+sample,projection,copy,1,true,5,1048576,0,246107333
+sample,projection,borrow,1,true,5,1048576,0,46107625
+sample,projection,borrow,1,true,6,1048576,0,46200292
+sample,projection,copy,1,true,6,1048576,0,244722500
+stability,projection,6,0.281008,1
+sample,projection,copy,1,true,7,1048576,0,241205750
+sample,projection,borrow,1,true,7,1048576,0,46489667
+stability,projection,7,0.392676,2
+sample,projection,borrow,1,false,8,1048576,0,46476042
+sample,projection,copy,1,false,8,1048576,0,247183375
+sample,projection,copy,1,false,9,1048576,0,244479667
+sample,projection,borrow,1,false,9,1048576,0,46076959
+sample,projection,borrow,1,false,10,1048576,0,46228584
+sample,projection,copy,1,false,10,1048576,0,244009667
+sample,projection,copy,1,false,11,1048576,0,246888250
+sample,projection,borrow,1,false,11,1048576,0,46738209
+sample,projection,borrow,1,false,12,1048576,0,46909959
+sample,projection,copy,1,false,12,1048576,0,246422084
+sample,projection,copy,1,false,13,1048576,0,244988667
+sample,projection,borrow,1,false,13,1048576,0,47130084
+sample,projection,borrow,1,false,14,1048576,0,46790000
+sample,projection,copy,1,false,14,1048576,0,245751791
+phase,projection,end,2026-11-28T21:30:50.761821011Z
+--- PASS: TestMeasureExecution (8.47s)
+PASS
+EXIT 0

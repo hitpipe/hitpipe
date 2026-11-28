@@ -1,0 +1,64 @@
+
+COMMAND [taskset] [-c] [0-0] [env] [HIT167_EXPECT_CPU=1] [GOMAXPROCS=1] [/tmp/hit167-measure.test] [-test.v] [-test.run] [^TestWorkerCounts$]
+=== RUN   TestWorkerCounts
+=== RUN   TestWorkerCounts/1
+=== RUN   TestWorkerCounts/2
+=== RUN   TestWorkerCounts/4
+=== RUN   TestWorkerCounts/10
+=== NAME  TestWorkerCounts
+    measure_test.go:106: visible logical CPUs=1 workers=[1 2 4]
+--- PASS: TestWorkerCounts (0.00s)
+    --- PASS: TestWorkerCounts/1 (0.00s)
+    --- PASS: TestWorkerCounts/2 (0.00s)
+    --- PASS: TestWorkerCounts/4 (0.00s)
+    --- PASS: TestWorkerCounts/10 (0.00s)
+PASS
+EXIT 0
+
+COMMAND [taskset] [-c] [0-1] [env] [HIT167_EXPECT_CPU=2] [GOMAXPROCS=2] [/tmp/hit167-measure.test] [-test.v] [-test.run] [^TestWorkerCounts$]
+=== RUN   TestWorkerCounts
+=== RUN   TestWorkerCounts/1
+=== RUN   TestWorkerCounts/2
+=== RUN   TestWorkerCounts/4
+=== RUN   TestWorkerCounts/10
+=== NAME  TestWorkerCounts
+    measure_test.go:106: visible logical CPUs=2 workers=[1 2 4]
+--- PASS: TestWorkerCounts (0.00s)
+    --- PASS: TestWorkerCounts/1 (0.00s)
+    --- PASS: TestWorkerCounts/2 (0.00s)
+    --- PASS: TestWorkerCounts/4 (0.00s)
+    --- PASS: TestWorkerCounts/10 (0.00s)
+PASS
+EXIT 0
+
+COMMAND [taskset] [-c] [0-3] [env] [HIT167_EXPECT_CPU=4] [GOMAXPROCS=4] [/tmp/hit167-measure.test] [-test.v] [-test.run] [^TestWorkerCounts$]
+=== RUN   TestWorkerCounts
+=== RUN   TestWorkerCounts/1
+=== RUN   TestWorkerCounts/2
+=== RUN   TestWorkerCounts/4
+=== RUN   TestWorkerCounts/10
+=== NAME  TestWorkerCounts
+    measure_test.go:106: visible logical CPUs=4 workers=[1 2 4]
+--- PASS: TestWorkerCounts (0.00s)
+    --- PASS: TestWorkerCounts/1 (0.00s)
+    --- PASS: TestWorkerCounts/2 (0.00s)
+    --- PASS: TestWorkerCounts/4 (0.00s)
+    --- PASS: TestWorkerCounts/10 (0.00s)
+PASS
+EXIT 0
+
+COMMAND [taskset] [-c] [0-9] [env] [HIT167_EXPECT_CPU=10] [GOMAXPROCS=10] [/tmp/hit167-measure.test] [-test.v] [-test.run] [^TestWorkerCounts$]
+=== RUN   TestWorkerCounts
+=== RUN   TestWorkerCounts/1
+=== RUN   TestWorkerCounts/2
+=== RUN   TestWorkerCounts/4
+=== RUN   TestWorkerCounts/10
+=== NAME  TestWorkerCounts
+    measure_test.go:106: visible logical CPUs=10 workers=[1 2 4 10]
+--- PASS: TestWorkerCounts (0.00s)
+    --- PASS: TestWorkerCounts/1 (0.00s)
+    --- PASS: TestWorkerCounts/2 (0.00s)
+    --- PASS: TestWorkerCounts/4 (0.00s)
+    --- PASS: TestWorkerCounts/10 (0.00s)
+PASS
+EXIT 0
