@@ -9,7 +9,6 @@ import (
 	"slices"
 	"sync"
 	"testing"
-	"time"
 
 	"github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input"
 	"github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility"
@@ -95,13 +94,22 @@ func readFiles(paths []string, out []fileResult, workers int) {
 	parallel(len(paths), workers, read)
 }
 
-func verifyFiles(t *testing.T, got []fileResult, want [][]byte) {
-	t.Helper()
+func compareFiles(got []fileResult, want [][]byte) error {
 	for i, r := range got {
 		if r.err != nil || !bytes.Equal(r.data, want[i]) {
-			t.Fatalf("file %d: byte equality or read failed: %v", i, r.err)
+			return fmt.Errorf("file %d: byte equality or read failed: %v", i, r.err)
 		}
 	}
+	return nil
+}
+
+func compareResults(got, want []eligibility.Result) error {
+	for i := range want {
+		if got[i] != want[i] {
+			return fmt.Errorf("result %d: got %v, want %v", i, got[i], want[i])
+		}
+	}
+	return nil
 }
 
 type summary [4]uint64
@@ -210,14 +218,16 @@ func TestExecutionEquivalence(t *testing.T) {
 	}
 	got := make([]eligibility.Result, len(want))
 	for _, p := range []int{1, 2, 4, 10} {
+		clear(got)
 		batch(got, cases, p)
-		if !slices.Equal(got, want) {
-			t.Fatalf("evaluate differs from the sequential version at p=%d", p)
+		if err := compareResults(got, want); err != nil {
+			t.Fatalf("p=%d: %v", p, err)
 		}
 	}
+	clear(got)
 	evaluateCopy(got, cases)
-	if !slices.Equal(got, want) {
-		t.Fatal("copy changes results")
+	if err := compareResults(got, want); err != nil {
+		t.Fatal(err)
 	}
 	c := copyProjection(cases[0])
 	*c.Facts.AmountRefunded = 1
@@ -228,8 +238,11 @@ func TestExecutionEquivalence(t *testing.T) {
 	paths, expected, _ := files(t, 13)
 	fileOut := make([]fileResult, len(paths))
 	for _, p := range []int{0, 1, 2, 4, 10} {
+		clear(fileOut)
 		readFiles(paths, fileOut, p)
-		verifyFiles(t, fileOut, expected)
+		if err := compareFiles(fileOut, expected); err != nil {
+			t.Fatalf("p=%d: %v", p, err)
+		}
 	}
 }
 
@@ -247,25 +260,22 @@ func TestSummaryInvariant(t *testing.T) {
 	t.Logf("30 runs per variant per p=2,4,10; all preserved %v", want)
 }
 
-type variant struct {
-	name    string
-	workers int
-	run     func()
-	verify  func()
-}
-
-func measure(t *testing.T, series string, work int, byteCount int64, variants []variant) {
-	t.Helper()
-	const warmups, runs = 2, 7
-	for round := range warmups + runs {
-		for i := range variants {
-			v := variants[(round+i)%len(variants)]
-			start := time.Now()
-			v.run()
-			elapsed := time.Since(start)
-			v.verify()
-			fmt.Printf("sample,%s,%s,%d,%t,%d,%d,%d,%d\n", series, v.name, v.workers,
-				round < warmups, round+1, work, byteCount, elapsed.Nanoseconds())
-		}
+func TestSummaryFullScaleInvariant(t *testing.T) {
+	const size, p, repeats = 1 << 20, 4, 3
+	results := make([]eligibility.Result, size)
+	sequential(results, scenarios(t))
+	want := summarizeSerial(results)
+	for _, method := range []struct {
+		name string
+		run  func([]eligibility.Result, int) summary
+	}{{"mutex", summarizeMutex}, {"local", summarizeLocal}} {
+		t.Run(method.name, func(t *testing.T) {
+			for round := range repeats {
+				if got := method.run(results, p); got != want {
+					t.Fatalf("round=%d size=%d p=%d got=%v want=%v", round+1, size, p, got, want)
+				}
+			}
+			t.Logf("size=%d p=%d passed=%d/%d summary=%v", size, p, repeats, repeats, want)
+		})
 	}
 }
