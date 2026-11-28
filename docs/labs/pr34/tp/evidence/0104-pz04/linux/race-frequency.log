@@ -1,0 +1,38 @@
+
+COMMAND [go] [test] [-count=1] [-v] [-tags] [hit167_race_demo] [./internal/experiments/execution] [-run] [^TestUnsafeSummaryExperiment$]
+=== RUN   TestUnsafeSummaryExperiment
+unsafe round=1 workers=4 expected=[524288 262144 262144 0] actual=[140970 70567 70478 0] violation=true
+unsafe round=2 workers=4 expected=[524288 262144 262144 0] actual=[138781 69019 69321 0] violation=true
+unsafe round=3 workers=4 expected=[524288 262144 262144 0] actual=[524288 262144 262144 0] violation=false
+unsafe round=4 workers=4 expected=[524288 262144 262144 0] actual=[135408 67666 67448 0] violation=true
+unsafe round=5 workers=4 expected=[524288 262144 262144 0] actual=[137864 68949 68486 0] violation=true
+unsafe round=6 workers=4 expected=[524288 262144 262144 0] actual=[139375 69224 69235 0] violation=true
+unsafe round=7 workers=4 expected=[524288 262144 262144 0] actual=[142755 71470 71225 0] violation=true
+unsafe round=8 workers=4 expected=[524288 262144 262144 0] actual=[136888 68534 68333 0] violation=true
+unsafe round=9 workers=4 expected=[524288 262144 262144 0] actual=[138643 69561 69262 0] violation=true
+unsafe round=10 workers=4 expected=[524288 262144 262144 0] actual=[136809 68865 68679 0] violation=true
+unsafe round=11 workers=4 expected=[524288 262144 262144 0] actual=[136247 68480 68323 0] violation=true
+unsafe round=12 workers=4 expected=[524288 262144 262144 0] actual=[135419 67807 67786 0] violation=true
+unsafe round=13 workers=4 expected=[524288 262144 262144 0] actual=[139223 68395 67122 0] violation=true
+unsafe round=14 workers=4 expected=[524288 262144 262144 0] actual=[136898 68830 68674 0] violation=true
+unsafe round=15 workers=4 expected=[524288 262144 262144 0] actual=[135942 67997 67839 0] violation=true
+unsafe round=16 workers=4 expected=[524288 262144 262144 0] actual=[134882 67562 66552 0] violation=true
+unsafe round=17 workers=4 expected=[524288 262144 262144 0] actual=[137998 68674 68644 0] violation=true
+unsafe round=18 workers=4 expected=[524288 262144 262144 0] actual=[139111 69572 68696 0] violation=true
+unsafe round=19 workers=4 expected=[524288 262144 262144 0] actual=[134935 68005 67641 0] violation=true
+unsafe round=20 workers=4 expected=[524288 262144 262144 0] actual=[135800 66804 66829 0] violation=true
+unsafe round=21 workers=4 expected=[524288 262144 262144 0] actual=[139070 69397 68855 0] violation=true
+unsafe round=22 workers=4 expected=[524288 262144 262144 0] actual=[138390 67908 67706 0] violation=true
+unsafe round=23 workers=4 expected=[524288 262144 262144 0] actual=[134563 67047 66716 0] violation=true
+unsafe round=24 workers=4 expected=[524288 262144 262144 0] actual=[137688 68370 68077 0] violation=true
+unsafe round=25 workers=4 expected=[524288 262144 262144 0] actual=[138279 70152 69882 0] violation=true
+unsafe round=26 workers=4 expected=[524288 262144 262144 0] actual=[137590 67901 67664 0] violation=true
+unsafe round=27 workers=4 expected=[524288 262144 262144 0] actual=[137088 68037 67626 0] violation=true
+unsafe round=28 workers=4 expected=[524288 262144 262144 0] actual=[372060 188970 189189 0] violation=true
+unsafe round=29 workers=4 expected=[524288 262144 262144 0] actual=[145588 70632 69906 0] violation=true
+unsafe round=30 workers=4 expected=[524288 262144 262144 0] actual=[137948 66967 66669 0] violation=true
+    race_demo_test.go:35: unsafe violations=29/30
+--- PASS: TestUnsafeSummaryExperiment (0.11s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	0.109s
+EXIT 0

@@ -1,0 +1,45 @@
+HOST_COMMAND docker run --rm --network none --mount type=bind,source=services/processing,target=/src,readonly --mount type=bind,source=evidence scratch,target=/out --mount type=bind,source=linux-commands.sh,target=/run-protocol.sh,readonly --tmpfs /tmp:rw,exec,size=134217728 -w /src -e GOTOOLCHAIN=local -e GOMAXPROCS=10 -e HIT167_SHA -e HIT167_PREDICT -e HIT167_IMAGE -e HIT167_HOST golang:1.27.2-bookworm sh /run-protocol.sh
+CODE_SHA 3470bc5072b497e37899bc9f5751501987d255d8
+PREDICTION_SHA ea1c4b0840a1aaa8384f4e7e8bdb94d91a5a494e
+UTC 2026-11-28T20:34:23Z
+CWD /src
+IMAGE sha256:5cf287a799e6b94384bad13d16b14904c531f51ba65792237e122ce42b392f61
+HOST Darwin arm64, macOS 27.2.1, Mac16,12, logical CPUs 10, RAM 17179869184 bytes
+
+COMMAND [uname] [-smr]
+Linux 6.12.54-linuxkit aarch64
+EXIT 0
+
+COMMAND [go] [version]
+go version go1.27.2 linux/arm64
+EXIT 0
+
+COMMAND [go] [env] [GOOS] [GOARCH] [GOTOOLCHAIN] [CGO_ENABLED]
+linux
+arm64
+local
+1
+EXIT 0
+
+COMMAND [cat] [/sys/fs/cgroup/cpu.max] [/sys/fs/cgroup/cpuset.cpus.effective] [/sys/fs/cgroup/memory.max]
+max 100000
+0-9
+max
+EXIT 0
+
+COMMAND [stat] [-f] [-c] [%T] [/tmp]
+tmpfs
+EXIT 0
+
+COMMAND [sha256sum] [testdata/valid.json]
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
+EXIT 0
+
+COMMAND [go] [test] [-c] [-o] [/tmp/hit167-measure.test] [./internal/experiments/execution]
+EXIT 0
+
+COMMAND [sha256sum] [/tmp/hit167-measure.test]
+93b000950442fcf33bae40ec213bda23b9f40653141e41b38fe79f0906e97c61  /tmp/hit167-measure.test
+EXIT 0
+EXPERIMENT AND VERIFICATION COMPLETE
+DOCKER_EXIT 0
