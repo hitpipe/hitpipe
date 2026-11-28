@@ -1,0 +1,28 @@
+UTC: 2026-11-28T19:39:38Z
+Source SHA: 5295a1466227c2413e7420fb2e2ebce93979b4f9
+100644 blob 7def9e886b1e5244952335571110cf228991516d	services/processing/cmd/processing-fixture-ipc/main_test.go
+100644 blob feef9578d98bf702a65dd0cb82ad0236e121af31	services/processing/internal/adapters/fixtures/input/input_test.go
+docker run --rm --init --network none (Processing mounted read-only as /src) -w /src -e PYTHONDONTWRITEBYTECODE=1 -e HIT166_BIN_DIR=/tmp/hit166 hit166-observer:go1.27.2 sh -exc <commands logged below>
+sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
++ uname -smr
+Linux 6.12.54-linuxkit aarch64
++ go version
+go version go1.27.2 linux/arm64
++ go test -count=1 -v ./internal/adapters/fixtures/input ./cmd/processing-fixture-ipc -run Test(Read|Receive)RejectsInvalidFixtureEnvelope
+=== RUN   TestReadRejectsInvalidFixtureEnvelope
+=== RUN   TestReadRejectsInvalidFixtureEnvelope/invalid_UTF-8
+=== RUN   TestReadRejectsInvalidFixtureEnvelope/null_root
+--- PASS: TestReadRejectsInvalidFixtureEnvelope (0.00s)
+    --- PASS: TestReadRejectsInvalidFixtureEnvelope/invalid_UTF-8 (0.00s)
+    --- PASS: TestReadRejectsInvalidFixtureEnvelope/null_root (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.003s
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope/invalid_UTF-8
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope/null_root
+--- PASS: TestReceiveRejectsInvalidFixtureEnvelope (0.00s)
+    --- PASS: TestReceiveRejectsInvalidFixtureEnvelope/invalid_UTF-8 (0.00s)
+    --- PASS: TestReceiveRejectsInvalidFixtureEnvelope/null_root (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.001s
+exit=0

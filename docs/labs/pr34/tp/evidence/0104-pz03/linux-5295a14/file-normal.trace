@@ -1,0 +1,36 @@
+1192  1795894774.535905 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "testdata/valid.json", "-format", "json"], 0xfffff4129f70 /* 11 vars */) = 0
+1192  1795894774.536797 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1192  1795894774.537061 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1192  1795894774.537243 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1192  1795894774.539026 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1192/cgroup>
+1192  1795894774.539207 read(3</proc/1192/cgroup>, "0::/\n", 65536) = 5
+1192  1795894774.539336 read(3</proc/1192/cgroup>, "", 65536) = 0
+1192  1795894774.539510 close(3</proc/1192/cgroup>) = 0
+1192  1795894774.539678 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1192/mountinfo>
+1192  1795894774.539893 read(3</proc/1192/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1192  1795894774.540152 close(3</proc/1192/mountinfo>) = 0
+1192  1795894774.540337 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1192  1795894774.551055 write(2</out/file-normal.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1192  1795894774.551603 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1192  1795894774.552079 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1192  1795894774.552296 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1192  1795894774.552440 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1192  1795894774.552613 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1192  1795894774.552747 read(4</src/testdata/valid.json>, "", 533) = 0
+1192  1795894774.552873 close(4</src/testdata/valid.json>) = 0
+1192  1795894774.553279 openat(AT_FDCWD</src>, "testdata/valid.json", O_RDONLY|O_CLOEXEC) = 4</src/testdata/valid.json>
+1192  1795894774.553577 read(4</src/testdata/valid.json>, "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema"..., 512) = 512
+1192  1795894774.553718 read(4</src/testdata/valid.json>, "_at\": \"2026-10-18T09:00:00Z\",\n    \"mode\": \"payment\",\n    \"paymen"..., 256) = 256
+1192  1795894774.553818 read(4</src/testdata/valid.json>, "ntent_status\": \"succeeded\",\n    \"amount_received\": 12000,\n    \"c"..., 384) = 384
+1192  1795894774.553917 read(4</src/testdata/valid.json>, "0Z\"\n  },\n  \"now\": \"2026-10-18T10:00:05Z\"\n}\n", 576) = 43
+1192  1795894774.554017 read(4</src/testdata/valid.json>, "", 533) = 0
+1192  1795894774.554114 close(4</src/testdata/valid.json>) = 0
+1192  1795894774.554298 write(1</out/file-normal.stdout>, "{\"status\":\"VALID\",\"reason\":\"FINANCIAL_ELIGIBILITY_ONLY\"}\n", 57) = 57
+1192  1795894774.554522 write(2</out/file-normal.stderr>, "result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY\n", 54) = 54
+1192  1795894774.554670 exit_group(0)   = ?
+1197  1795894774.554852 +++ exited with 0 +++
+1194  1795894774.554904 +++ exited with 0 +++
+1193  1795894774.554946 +++ exited with 0 +++
+1196  1795894774.554996 +++ exited with 0 +++
+1195  1795894774.555139 +++ exited with 0 +++
+1192  1795894774.555242 +++ exited with 0 +++

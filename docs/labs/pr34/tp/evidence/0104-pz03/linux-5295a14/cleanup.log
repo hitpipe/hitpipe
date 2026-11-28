@@ -1,0 +1,28 @@
+UTC: 2026-11-28T19:39:40Z
+Source SHA: 5295a1466227c2413e7420fb2e2ebce93979b4f9
+100644 blob 7def9e886b1e5244952335571110cf228991516d	services/processing/cmd/processing-fixture-ipc/main_test.go
+100644 blob feef9578d98bf702a65dd0cb82ad0236e121af31	services/processing/internal/adapters/fixtures/input/input_test.go
+docker run --rm --init --network none (Processing mounted read-only as /src) -w /src -e PYTHONDONTWRITEBYTECODE=1 -e HIT166_BIN_DIR=/tmp/hit166 hit166-observer:go1.27.2 sh -exc <commands logged below>
+sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
++ uname -smr
++ go version
+Linux 6.12.54-linuxkit aarch64
+go version go1.27.2 linux/arm64
++ python3 --version
+Python 3.11.2
++ mkdir -p /tmp/hit166
++ go build -o /tmp/hit166/processing-fixture-ipc ./cmd/processing-fixture-ipc
++ python3 tools/fixtures-lab/test_cleanup.py -v
+test_exception_after_both_starts (__main__.CleanupTests.test_exception_after_both_starts) ... test_exception_after_both_starts: tracer=1155 tracee=1158 status=-15; both gone, parent FDs unchanged
+test_exception_after_both_starts: tracer=1164 tracee=1167 status=-15; both gone, parent FDs unchanged
+ok
+test_second_spawn_failure (__main__.CleanupTests.test_second_spawn_failure) ... test_second_spawn_failure: tracer=1173 tracee=1176 status=-15; both gone, parent FDs unchanged
+ok
+test_timeout_with_writer_retained (__main__.CleanupTests.test_timeout_with_writer_retained) ... test_timeout_with_writer_retained: tracer=1183 tracee=1186 status=-15; both gone, parent FDs unchanged
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.117s
+
+OK
+exit=0

@@ -1,0 +1,33 @@
+UTC: 2026-11-28T19:37:08Z
+Source SHA (test-only overlay): 5f2da918f857b26d3569da18f9490690289ba230
+services/processing/cmd/processing-fixture-ipc/main_test.go
+services/processing/internal/adapters/fixtures/input/input_test.go
+CWD in container: /src; network: none; image: hit166-observer:go1.27.2
+sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
++ uname -smr
+Linux 6.12.54-linuxkit aarch64
++ go version
+go version go1.27.2 linux/arm64
++ go test -count=1 -v ./internal/adapters/fixtures/input ./cmd/processing-fixture-ipc -run Test(Read|Receive)RejectsInvalidFixtureEnvelope
+=== RUN   TestReadRejectsInvalidFixtureEnvelope
+=== RUN   TestReadRejectsInvalidFixtureEnvelope/invalid_UTF-8
+    input_test.go:66: got config ID "�", error <nil>; want empty scenario and INVALID_JSON
+=== RUN   TestReadRejectsInvalidFixtureEnvelope/null_root
+    input_test.go:66: got config ID "", error <nil>; want empty scenario and INVALID_JSON
+--- FAIL: TestReadRejectsInvalidFixtureEnvelope (0.00s)
+    --- FAIL: TestReadRejectsInvalidFixtureEnvelope/invalid_UTF-8 (0.00s)
+    --- FAIL: TestReadRejectsInvalidFixtureEnvelope/null_root (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.001s
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope/invalid_UTF-8
+    main_test.go:81: output="frame=1 bytes=28 sha256=cd5c62c7f4e70a88f4712271113471163e791b3aff426d4437fc34f9387915dd\nEOF frames=1\n" err=<nil>; want empty output and FRAME_JSON
+=== RUN   TestReceiveRejectsInvalidFixtureEnvelope/null_root
+    main_test.go:81: output="frame=1 bytes=7 sha256=d7ef9a46c9e10e4a8a65cc8ee01fae8d19d211b8e823a73f5d2c570d7a832ce0\nEOF frames=1\n" err=<nil>; want empty output and FRAME_JSON
+--- FAIL: TestReceiveRejectsInvalidFixtureEnvelope (0.00s)
+    --- FAIL: TestReceiveRejectsInvalidFixtureEnvelope/invalid_UTF-8 (0.00s)
+    --- FAIL: TestReceiveRejectsInvalidFixtureEnvelope/null_root (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.001s
+FAIL
+exit=1

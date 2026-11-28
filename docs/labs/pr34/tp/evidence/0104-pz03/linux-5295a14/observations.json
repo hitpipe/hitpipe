@@ -1,0 +1,238 @@
+{
+  "source_sha": "5295a1466227c2413e7420fb2e2ebce93979b4f9",
+  "fixture_sha256": "938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50",
+  "ticks_per_second": 100,
+  "cli": [
+    {
+      "phase": "после execve, задержка выхода",
+      "pid": 1182,
+      "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1182  1179    1   476   2812 00:00:00 t    processing-cont",
+      "fd": {
+        "0": "/dev/null",
+        "1": "/out/cli-observation.stdout",
+        "2": "/out/cli-observation.stderr",
+        "3": "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size"
+      },
+      "utime_ticks": 0,
+      "stime_ticks": 0
+    },
+    {
+      "phase": "открытая fixture, задержка перед read",
+      "pid": 1182,
+      "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1182  1179    5  4524 1227972 00:00:00 tl  processing-cont",
+      "fd": {
+        "0": "/dev/null",
+        "1": "/out/cli-observation.stdout",
+        "2": "/out/cli-observation.stderr",
+        "3": "/sys/fs/cgroup/cpu.max",
+        "4": "/src/testdata/valid.json",
+        "5": "anon_inode:[eventpoll]",
+        "6": "anon_inode:[eventfd]"
+      },
+      "utime_ticks": 0,
+      "stime_ticks": 0
+    },
+    {
+      "phase": "после завершения",
+      "pid": 1182,
+      "exit": 0,
+      "proc_exists": false
+    }
+  ],
+  "file": {
+    "normal": {
+      "stdout_bytes": 57,
+      "diagnostic": "VALID",
+      "exit": 0,
+      "opens": 2,
+      "closes": 2
+    },
+    "open-error": {
+      "stdout_bytes": 0,
+      "diagnostic": "FIXTURE_UNAVAILABLE",
+      "exit": 2,
+      "opens": 0,
+      "closes": 0
+    },
+    "read-error": {
+      "stdout_bytes": 0,
+      "diagnostic": "FIXTURE_SIZE_OR_READ",
+      "exit": 2,
+      "opens": 1,
+      "closes": 1
+    },
+    "typed-error": {
+      "stdout_bytes": 0,
+      "diagnostic": "INVALID_JSON_SHAPE",
+      "exit": 2,
+      "opens": 1,
+      "closes": 1
+    },
+    "invalid-utf8": {
+      "stdout_bytes": 0,
+      "diagnostic": "INVALID_JSON",
+      "exit": 2,
+      "opens": 1,
+      "closes": 1
+    },
+    "null-root": {
+      "stdout_bytes": 0,
+      "diagnostic": "INVALID_JSON",
+      "exit": 2,
+      "opens": 1,
+      "closes": 1
+    },
+    "early-size-exit": {
+      "stdout_bytes": 0,
+      "diagnostic": "FIXTURE_SIZE_OR_READ",
+      "exit": 2,
+      "opens": 1,
+      "closes": 1
+    }
+  },
+  "ipc": {
+    "normal": {
+      "pipe": "pipe:[12801]",
+      "receiver": {
+        "phase": "receiver",
+        "pid": 1253,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1253  1250    6  6536 1260908 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "pipe:[12801]",
+          "1": "/out/ipc-normal-receive.stdout",
+          "2": "/out/ipc-normal-receive.stderr",
+          "3": "/sys/fs/cgroup/cpu.max"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "sender": {
+        "phase": "sender",
+        "pid": 1262,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1262  1259    5  6928 1260908 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "/dev/null",
+          "1": "pipe:[12801]",
+          "2": "/out/ipc-normal-send.stderr",
+          "3": "/sys/fs/cgroup/cpu.max",
+          "5": "anon_inode:[eventpoll]",
+          "6": "anon_inode:[eventfd]"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "receiver_exit": 0,
+      "sender_exit": 0,
+      "receiver_frames": 2,
+      "read_calls_visible": 21
+    },
+    "keep-writer": {
+      "pipe": "pipe:[12852]",
+      "receiver": {
+        "phase": "receiver",
+        "pid": 1272,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1272  1269    6  6536 1260908 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "pipe:[12852]",
+          "1": "/out/ipc-keep-writer-receive.stdout",
+          "2": "/out/ipc-keep-writer-receive.stderr",
+          "3": "/sys/fs/cgroup/cpu.max"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "sender": {
+        "phase": "sender",
+        "pid": 1276,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1276  1273    6  4492 1260908 00:00:00 Rl  processing-fixt",
+        "fd": {
+          "0": "/dev/null",
+          "1": "pipe:[12852]",
+          "2": "/out/ipc-keep-writer-send.stderr",
+          "3": "/sys/fs/cgroup/cpu.max"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "after_sender_exit_extra_writer": {
+        "phase": "sender gone, parent fd retained",
+        "pid": 1272,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1272  1269    6  6928 1261164 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "pipe:[12852]",
+          "1": "/out/ipc-keep-writer-receive.stdout",
+          "2": "/out/ipc-keep-writer-receive.stderr",
+          "3": "/sys/fs/cgroup/cpu.max"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 1
+      },
+      "parent_copy": "pipe:[12852]",
+      "receiver_exit": 0,
+      "sender_exit": 0,
+      "receiver_frames": 2,
+      "read_calls_visible": 19
+    },
+    "close-receiver": {
+      "pipe": "pipe:[12893]",
+      "receiver": {
+        "phase": "receiver",
+        "pid": 1293,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1293  1290    6  6540 1260908 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "pipe:[12893]",
+          "1": "/out/ipc-close-receiver-receive.stdout",
+          "2": "/out/ipc-close-receiver-receive.stderr",
+          "3": "/sys/fs/cgroup/cpu.max"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "sender": {
+        "phase": "sender",
+        "pid": 1297,
+        "ps": "PID  PPID NLWP   RSS    VSZ     TIME STAT COMMAND\n 1297  1294    6  6796 1260908 00:00:00 Sl  processing-fixt",
+        "fd": {
+          "0": "/dev/null",
+          "1": "pipe:[12893]",
+          "2": "/out/ipc-close-receiver-send.stderr",
+          "3": "/sys/fs/cgroup/cpu.max",
+          "4": "/src/testdata/valid.json"
+        },
+        "utime_ticks": 0,
+        "stime_ticks": 0
+      },
+      "receiver_exit": 0,
+      "sender_exit": 2,
+      "receiver_frames": 1,
+      "read_calls_visible": 11
+    },
+    "invalid": {
+      "oversized": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "diagnostic": "FRAME_SIZE"
+      },
+      "half-header": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "diagnostic": "FRAME_TRUNCATED_HEADER"
+      },
+      "half-body": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "diagnostic": "FRAME_TRUNCATED_PAYLOAD"
+      },
+      "invalid-utf8": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "diagnostic": "FRAME_JSON"
+      },
+      "null-root": {
+        "exit": 2,
+        "stdout_bytes": 0,
+        "diagnostic": "FRAME_JSON"
+      }
+    }
+  }
+}

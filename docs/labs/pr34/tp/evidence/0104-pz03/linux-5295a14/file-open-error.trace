@@ -1,0 +1,21 @@
+1201  1795894774.572393 execve("/tmp/hit166/processing-contractcheck", ["/tmp/hit166/processing-contractcheck", "-fixture", "/out/missing.invalid", "-format", "json"], 0xffffef8f50e0 /* 11 vars */) = 0
+1201  1795894774.572812 openat(AT_FDCWD</src>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+1201  1795894774.573049 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+1201  1795894774.573216 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+1201  1795894774.575339 openat(AT_FDCWD</src>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/1201/cgroup>
+1201  1795894774.575494 read(3</proc/1201/cgroup>, "0::/\n", 65536) = 5
+1201  1795894774.575640 read(3</proc/1201/cgroup>, "", 65536) = 0
+1201  1795894774.575780 close(3</proc/1201/cgroup>) = 0
+1201  1795894774.575917 openat(AT_FDCWD</src>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/1201/mountinfo>
+1201  1795894774.576065 read(3</proc/1201/mountinfo>, "139 88 0:62 / / rw,relatime - overlay overlay rw,lowerdir=/var/l"..., 65536) = 3500
+1201  1795894774.576266 close(3</proc/1201/mountinfo>) = 0
+1201  1795894774.576404 openat(AT_FDCWD</src>, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3</sys/fs/cgroup/cpu.max>
+1201  1795894774.584424 write(2</out/file-open-error.stderr>, "start processing-contractcheck offline\n", 39) = 39
+1201  1795894774.584587 openat(AT_FDCWD</src>, "/out/missing.invalid", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+1201  1795894774.584725 write(2</out/file-open-error.stderr>, "FIXTURE_UNAVAILABLE\n", 20) = 20
+1201  1795894774.584842 exit_group(2)   = ?
+1205  1795894774.584982 +++ exited with 2 +++
+1203  1795894774.585025 +++ exited with 2 +++
+1202  1795894774.585064 +++ exited with 2 +++
+1204  1795894774.585197 +++ exited with 2 +++
+1201  1795894774.585236 +++ exited with 2 +++
