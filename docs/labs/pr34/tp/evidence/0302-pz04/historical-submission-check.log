@@ -1,0 +1,22 @@
+UTC 2026-11-29T11:05:27Z
+% git ls-remote --symref origin HEAD
+ref: refs/heads/main	HEAD
+ce771d37505e7770003d0796ae932556d06b7bab	HEAD
+% git ls-remote --exit-code origin refs/tags/0302-pz02-tp-*
+exit 2
+% git ls-remote --exit-code --heads origin refs/heads/*HIT-161*
+exit 2
+% gh api repos/hitpipe/hitpipe/contents/docs/labs/pr34/dk/pr02-protocol-index.md?ref=main
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+exit 1
+% gh api repos/hitpipe/hitpipe/contents/docs/labs/pr34/dk/pr02-protocol-index.md?ref=codex/pr34-methodics-20261128
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+exit 1
+% gh pr list --state all --search "HIT-161 in:title,body" --json number,title,headRefName,state,url
+[]
+exit 0
+% gh pr view 10 --json state,isDraft,headRefOid,mergeCommit,reviewDecision,url
+{"headRefOid":"945cd59b2c91dbb95df10611a18db1d8d23af37f","isDraft":false,"mergeCommit":null,"reviewDecision":"REVIEW_REQUIRED","state":"OPEN","url":"https://github.com/hitpipe/hitpipe/pull/10"}
+exit 0
+% python3 docs/labs/pr34/tp/evidence/0302-pz04/verify-mills.py | cmp - docs/labs/pr34/tp/evidence/0302-pz04/mills-audit.json
+exit 0, byte-for-byte match

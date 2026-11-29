@@ -36,6 +36,8 @@ jobs:
           cache: false
       - name: Package regression tests
         run: go test -count=1 -v ./internal/adapters/intake/sourcefacts
+      - name: Offline fixture resource regression
+        run: go test -count=1 -v ./internal/adapters/fixtures/input -run '^(TestReadClosesAfterPartialReadError|TestFixtureResourceLifecycleLinux)$'
       - name: Package go vet
         run: go vet ./internal/adapters/intake/sourcefacts
       - name: Package Staticcheck
