@@ -31,6 +31,11 @@ func Read(path string) (Scenario, error) {
 	if err != nil {
 		return Scenario{}, errors.New("FIXTURE_UNAVAILABLE")
 	}
+	return readScenario(f)
+}
+
+// readScenario owns the open resource and closes it before decoding.
+func readScenario(f io.ReadCloser) (Scenario, error) {
 	b, readErr := io.ReadAll(io.LimitReader(f, MaxBytes+1))
 	closeErr := f.Close()
 	if readErr != nil || closeErr != nil || len(b) > MaxBytes {
