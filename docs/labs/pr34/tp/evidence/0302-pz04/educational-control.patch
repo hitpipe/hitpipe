@@ -1,0 +1,9 @@
+diff --git a/services/processing/internal/adapters/fixtures/input/input.go b/services/processing/internal/adapters/fixtures/input/input.go
+index ed92034..659eac9 100644
+--- a/services/processing/internal/adapters/fixtures/input/input.go
++++ b/services/processing/internal/adapters/fixtures/input/input.go
+@@ -39,0 +40,4 @@ func readScenario(f io.ReadCloser) (Scenario, error) {
++	// Educational control: omit cleanup on the injected read error.
++	if readErr != nil {
++		return Scenario{}, errors.New("FIXTURE_SIZE_OR_READ")
++	}

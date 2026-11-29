@@ -1,0 +1,22 @@
+UTC 2026-11-29T10:38:33Z
+BEFORE 46b6e09bfc685c95f81a565c95da9e6fe6e143e3
+COMMAND git switch --detach a74049387a3b1fcb305ce1bcfb5918eb01224260
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  46b6e09 test(control): demonstrate omission of file cleanup in an isolated copy
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 46b6e09
+
+HEAD is now at a740493 test(processing): verify fixture descriptor cleanup after partial read failure
+AFTER a74049387a3b1fcb305ce1bcfb5918eb01224260
+COMMAND Docker Linux/arm64 from run.log, /src = restored Processing; go test -count=1 -v ./internal/adapters/fixtures/input -run ^TestReadClosesAfterPartialReadError$
+=== RUN   TestReadClosesAfterPartialReadError
+    read_fault_test.go:65: EIO injected after 32 bytes; descriptor closed; returned zero Scenario
+--- PASS: TestReadClosesAfterPartialReadError (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.001s
+EXIT 0

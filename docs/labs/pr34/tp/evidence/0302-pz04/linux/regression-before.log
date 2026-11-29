@@ -1,0 +1,15 @@
+CWD /control
+SOURCE 46b6e09bfc685c95f81a565c95da9e6fe6e143e3
+
+COMMAND [go] [version]
+go version go1.27.2 linux/arm64
+EXIT 0
+
+COMMAND [go] [test] [-count=1] [-v] [./internal/adapters/fixtures/input] [-run] [^TestReadClosesAfterPartialReadError$]
+=== RUN   TestReadClosesAfterPartialReadError
+    read_fault_test.go:63: fixture descriptor still open after partial read failure (stat error: <nil>)
+--- FAIL: TestReadClosesAfterPartialReadError (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.001s
+FAIL
+EXIT 1

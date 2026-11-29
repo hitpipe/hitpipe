@@ -1,0 +1,37 @@
+docker run --rm --network none -w /src -e GOTOOLCHAIN=local: mounts /src, /baseline, /control and /protocol.sh read-only, /out read-write
+SOURCE a74049387a3b1fcb305ce1bcfb5918eb01224260
+BASELINE 4060506b40f19683b99682781f182016226efcad
+CONTROL 46b6e09bfc685c95f81a565c95da9e6fe6e143e3
+PROTOCOL a5c728edffb5a649659087f4e402bacbb447a09a
+IMAGE sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
+2026-11-29T10:35:54Z
+
+COMMAND [uname] [-smr]
+Linux 6.12.54-linuxkit aarch64
+EXIT 0
+
+COMMAND [go] [version]
+go version go1.27.2 linux/arm64
+EXIT 0
+
+COMMAND [strace] [-V]
+strace -- version 6.1
+Copyright (c) 1991-2022 The strace developers <https://strace.io>.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Optional features enabled: no-m32-mpers
+EXIT 0
+
+COMMAND [sha256sum] [/src/testdata/valid.json]
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  /src/testdata/valid.json
+EXIT 0
+
+COMMAND [go] [test] [-c] [-o] [/tmp/hit168-input.test] [./internal/adapters/fixtures/input]
+EXIT 0
+
+COMMAND [sha256sum] [/tmp/hit168-input.test]
+78ab5f2441f01cf29165a8c594c8d0584abec50c2638d896f53ba8f7dcfefba0  /tmp/hit168-input.test
+EXIT 0
+HIT-168 checks complete
+DOCKER_EXIT 0

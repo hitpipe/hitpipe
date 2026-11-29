@@ -1,0 +1,14 @@
+CWD /src
+SOURCE a74049387a3b1fcb305ce1bcfb5918eb01224260
+
+COMMAND [go] [version]
+go version go1.27.2 linux/arm64
+EXIT 0
+
+COMMAND [go] [test] [-count=1] [-v] [./internal/adapters/fixtures/input] [-run] [^TestReadClosesAfterPartialReadError$]
+=== RUN   TestReadClosesAfterPartialReadError
+    read_fault_test.go:65: EIO injected after 32 bytes; descriptor closed; returned zero Scenario
+--- PASS: TestReadClosesAfterPartialReadError (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.001s
+EXIT 0
