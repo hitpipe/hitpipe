@@ -23,6 +23,22 @@ go test -c -o /tmp/hit168-input.test ./internal/adapters/fixtures/input
 go test -count=1 -v ./internal/adapters/fixtures/input -run '^TestReadClosesAfterPartialReadError$'
 ```
 
-Для воспроизведения ожидаемого FAIL использовать отдельную чистую рабочую копию на `a740493`, временно применить `git apply --unidiff-zero docs/labs/pr34/tp/evidence/0302-pz04/educational-control.patch`, выполнить только целевой тест и восстановить исходник. Рабочую ветку не менять. Ошибка EIO создаётся тестовой обёрткой после чтения реального первого фрагмента. В strace видны чтение 32 байтов и закрытие FD, а сам EIO фиксируется регрессионным тестом. Подготовка файлов и сверка их байтов выполняются отдельно от восьми диагностических попыток. В опубликованных логах префикс точки монтирования Docker заменён на `/out`. [Повторная проверка наблюдений](verify-observations.py) · [Четыре снимка Terminal](screens)
+Из корня PR с опубликованными доказательствами учебный FAIL можно воспроизвести в отдельном временном дереве:
+
+```sh
+control_dir=$(mktemp -d)
+git worktree add --detach "$control_dir" a740493
+git -C "$control_dir" apply --unidiff-zero < docs/labs/pr34/tp/evidence/0302-pz04/educational-control.patch
+(cd "$control_dir/services/processing" &&
+  go test -count=1 -v ./internal/adapters/fixtures/input -run '^TestReadClosesAfterPartialReadError$')
+# Проверить ожидаемый код 1 и сообщение о том, что дескриптор остался открыт.
+git -C "$control_dir" apply -R --unidiff-zero < docs/labs/pr34/tp/evidence/0302-pz04/educational-control.patch
+(cd "$control_dir/services/processing" &&
+  go test -count=1 -v ./internal/adapters/fixtures/input -run '^TestReadClosesAfterPartialReadError$')
+# Проверить ожидаемый код 0 после восстановления.
+git worktree remove "$control_dir"
+```
+
+Ошибка EIO создаётся тестовой обёрткой после чтения реального первого фрагмента. В strace видны чтение 32 байтов и закрытие FD, а сам EIO фиксируется регрессионным тестом. Подготовка файлов и сверка их байтов выполняются отдельно от восьми диагностических попыток. В опубликованных логах префикс точки монтирования Docker заменён на `/out`. [Повторная проверка наблюдений](verify-observations.py) · [Четыре снимка Terminal](screens)
 
 [Контрольные суммы отчёта и доказательств](sha256.json) рассчитаны от корня репозитория. Снимки сделаны в Terminal по сохранённым журналам. Из кадра убрана строка заголовка окна.
