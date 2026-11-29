@@ -1,0 +1,367 @@
+{
+  "samples": [
+    {
+      "experiment": "cpu",
+      "variant": "sequential",
+      "workers": 1,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        49993833,
+        49681708
+      ],
+      "samples_ns": [
+        51956042,
+        51309209,
+        49224917,
+        51389667,
+        50740875,
+        51887709,
+        49189041
+      ],
+      "min_ms": 49.189041,
+      "median_ms": 51.309209,
+      "max_ms": 51.956042,
+      "relative_range_pct": 5.392796057331541,
+      "speedup": 1.0,
+      "efficiency": 1.0,
+      "effective_serial_fraction": null
+    },
+    {
+      "experiment": "cpu",
+      "variant": "parallel",
+      "workers": 1,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        48353834,
+        47790458
+      ],
+      "samples_ns": [
+        49824208,
+        51078666,
+        51178291,
+        48348792,
+        51567376,
+        50527375,
+        47911000
+      ],
+      "min_ms": 47.911,
+      "median_ms": 50.527375,
+      "max_ms": 51.567376,
+      "relative_range_pct": 7.2364257988862475,
+      "speedup": 1.0154734735378594,
+      "efficiency": 1.0154734735378594,
+      "effective_serial_fraction": null
+    },
+    {
+      "experiment": "cpu",
+      "variant": "parallel",
+      "workers": 2,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        24245375,
+        24253875
+      ],
+      "samples_ns": [
+        24333333,
+        24305375,
+        24707375,
+        24553084,
+        24569625,
+        24551125,
+        24079792
+      ],
+      "min_ms": 24.079792,
+      "median_ms": 24.551125,
+      "max_ms": 24.707375,
+      "relative_range_pct": 2.556229093371485,
+      "speedup": 2.089892377640536,
+      "efficiency": 1.044946188820268,
+      "effective_serial_fraction": -0.04301292191037298
+    },
+    {
+      "experiment": "cpu",
+      "variant": "parallel",
+      "workers": 4,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        13705959,
+        13686084
+      ],
+      "samples_ns": [
+        13634333,
+        13411833,
+        13313334,
+        13294125,
+        13188542,
+        13310541,
+        13045833
+      ],
+      "min_ms": 13.045833,
+      "median_ms": 13.310541,
+      "max_ms": 13.634333,
+      "relative_range_pct": 4.421307894247123,
+      "speedup": 3.8547801325280466,
+      "efficiency": 0.9636950331320117,
+      "effective_serial_fraction": 0.012557557325300653
+    },
+    {
+      "experiment": "cpu",
+      "variant": "parallel",
+      "workers": 10,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        11138375,
+        10133917
+      ],
+      "samples_ns": [
+        10462125,
+        9463333,
+        9529292,
+        9321208,
+        10027042,
+        10124792,
+        9297750
+      ],
+      "min_ms": 9.29775,
+      "median_ms": 9.529292,
+      "max_ms": 10.462125,
+      "relative_range_pct": 12.218903565973212,
+      "speedup": 5.384367380073987,
+      "efficiency": 0.5384367380073987,
+      "effective_serial_fraction": 0.09524759970476254
+    },
+    {
+      "experiment": "io",
+      "variant": "sequential",
+      "workers": 1,
+      "items": 512,
+      "bytes": 2227968,
+      "warmup_ns": [
+        1327958,
+        1331125
+      ],
+      "samples_ns": [
+        1296625,
+        1326709,
+        1285541,
+        1282333,
+        1331209,
+        1870167,
+        1307334
+      ],
+      "min_ms": 1.282333,
+      "median_ms": 1.307334,
+      "max_ms": 1.870167,
+      "relative_range_pct": 44.9643319916716,
+      "mib_per_second": 1625.2586250912161
+    },
+    {
+      "experiment": "io",
+      "variant": "concurrent",
+      "workers": 1,
+      "items": 512,
+      "bytes": 2227968,
+      "warmup_ns": [
+        1374792,
+        1372333
+      ],
+      "samples_ns": [
+        1556458,
+        1368000,
+        1320041,
+        1301542,
+        1366125,
+        1463875,
+        1312334
+      ],
+      "min_ms": 1.301542,
+      "median_ms": 1.366125,
+      "max_ms": 1.556458,
+      "relative_range_pct": 18.659785890749383,
+      "mib_per_second": 1555.315845457041
+    },
+    {
+      "experiment": "io",
+      "variant": "concurrent",
+      "workers": 2,
+      "items": 512,
+      "bytes": 2227968,
+      "warmup_ns": [
+        873292,
+        829083
+      ],
+      "samples_ns": [
+        831083,
+        800166,
+        787875,
+        771333,
+        791875,
+        837791,
+        809166
+      ],
+      "min_ms": 0.771333,
+      "median_ms": 0.800166,
+      "max_ms": 0.837791,
+      "relative_range_pct": 8.30552660322983,
+      "mib_per_second": 2655.393829999025
+    },
+    {
+      "experiment": "io",
+      "variant": "concurrent",
+      "workers": 4,
+      "items": 512,
+      "bytes": 2227968,
+      "warmup_ns": [
+        532792,
+        498667
+      ],
+      "samples_ns": [
+        482166,
+        1286625,
+        456750,
+        455541,
+        471542,
+        588250,
+        453125
+      ],
+      "min_ms": 0.453125,
+      "median_ms": 0.471542,
+      "max_ms": 1.286625,
+      "relative_range_pct": 176.76050065529688,
+      "mib_per_second": 4505.97371893702
+    },
+    {
+      "experiment": "io",
+      "variant": "concurrent",
+      "workers": 10,
+      "items": 512,
+      "bytes": 2227968,
+      "warmup_ns": [
+        594875,
+        616417
+      ],
+      "samples_ns": [
+        560542,
+        1115042,
+        546250,
+        538792,
+        587042,
+        956334,
+        547500
+      ],
+      "min_ms": 0.538792,
+      "median_ms": 0.560542,
+      "max_ms": 1.115042,
+      "relative_range_pct": 102.80228778575022,
+      "mib_per_second": 3790.5381922764036
+    },
+    {
+      "experiment": "summary",
+      "variant": "mutex",
+      "workers": 4,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        63750000,
+        61700209
+      ],
+      "samples_ns": [
+        32080792,
+        40999167,
+        42551042,
+        64380083,
+        38321792,
+        42554417,
+        26913584
+      ],
+      "min_ms": 26.913584,
+      "median_ms": 40.999167,
+      "max_ms": 64.380083,
+      "relative_range_pct": 91.38356152455488
+    },
+    {
+      "experiment": "summary",
+      "variant": "local",
+      "workers": 4,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        1148625,
+        419125
+      ],
+      "samples_ns": [
+        675625,
+        458208,
+        824792,
+        428333,
+        667667,
+        415541,
+        969250
+      ],
+      "min_ms": 0.415541,
+      "median_ms": 0.667667,
+      "max_ms": 0.96925,
+      "relative_range_pct": 82.9319106680426
+    },
+    {
+      "experiment": "projection",
+      "variant": "copy",
+      "workers": 1,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        243776000,
+        247539834
+      ],
+      "samples_ns": [
+        247965333,
+        249734792,
+        252988917,
+        246838417,
+        247844084,
+        245910833,
+        244266709
+      ],
+      "min_ms": 244.266709,
+      "median_ms": 247.844084,
+      "max_ms": 252.988917,
+      "relative_range_pct": 3.519231873212677
+    },
+    {
+      "experiment": "projection",
+      "variant": "borrow",
+      "workers": 1,
+      "items": 1048576,
+      "bytes": 0,
+      "warmup_ns": [
+        48967917,
+        48583334
+      ],
+      "samples_ns": [
+        48312458,
+        47575875,
+        48041417,
+        47710542,
+        47602291,
+        47795625,
+        48246250
+      ],
+      "min_ms": 47.575875,
+      "median_ms": 47.795625,
+      "max_ms": 48.312458,
+      "relative_range_pct": 1.541109672694938
+    }
+  ],
+  "race": {
+    "unsafe": 29,
+    "trials": 30,
+    "mutex": 0,
+    "local": 0,
+    "race_detector": true
+  }
+}

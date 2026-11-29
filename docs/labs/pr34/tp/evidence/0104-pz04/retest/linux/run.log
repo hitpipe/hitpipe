@@ -1,0 +1,50 @@
+HOST_SAMPLE_COMMAND top -l 180 -s 1 -n 0 -stats cpu
+HOST_POWERSOURCE Now drawing from 'Battery Power'
+HOST_COMMAND docker run --rm --network none --mount type=bind,source=services/processing,target=/src,readonly --mount type=bind,source=linux,target=/out --mount type=bind,source=re-review,target=/protocol,readonly --tmpfs /tmp:rw,exec,size=134217728 -w /src -e GOTOOLCHAIN=local -e GOMAXPROCS=10 -e HIT167_SHA -e HIT167_PROTOCOL -e HIT167_IMAGE -e HIT167_HOST IMAGE sh /protocol/linux-retest.sh
+CODE_SHA 886df506f1f4a896df1ada06cd523b8359114b4e
+PROTOCOL_SHA bb2f2faa709749465193fa91a8087949539eba8d
+IMAGE sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
+HOST Darwin arm64, macOS 27.2.1, Mac16,12, logical CPUs 10, RAM 17179869184 bytes
+UTC 2026-11-28T21:30:40Z
+CWD /src
+
+COMMAND [uname] [-smr]
+Linux 6.12.54-linuxkit aarch64
+EXIT 0
+
+COMMAND [go] [version]
+go version go1.27.2 linux/arm64
+EXIT 0
+
+COMMAND [go] [env] [GOOS] [GOARCH] [GOTOOLCHAIN] [CGO_ENABLED]
+linux
+arm64
+local
+1
+EXIT 0
+
+COMMAND [cat] [/sys/fs/cgroup/cpu.max] [/sys/fs/cgroup/cpuset.cpus.effective] [/sys/fs/cgroup/memory.max]
+max 100000
+0-9
+max
+EXIT 0
+
+COMMAND [stat] [-f] [-c] [%T] [/tmp]
+tmpfs
+EXIT 0
+
+COMMAND [sha256sum] [testdata/valid.json]
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
+EXIT 0
+
+COMMAND [go] [test] [-c] [-o] [/tmp/hit167-measure.test] [./internal/experiments/execution]
+EXIT 0
+
+COMMAND [sha256sum] [/tmp/hit167-measure.test]
+5862ff455aa81ad3013d3b2827a7177444880c66d33384722142989dfe09b697  /tmp/hit167-measure.test
+EXIT 0
+
+COMMAND [env] [HIT167_MEASURE=1] [python3] [/protocol/observe-linux.py] [/out/guest-load.csv] [/out/samples.log] [/tmp/hit167-measure.test] [-test.v] [-test.run] [^TestMeasureExecution$]
+EXIT 0
+RETEST AND VERIFICATION COMPLETE
+DOCKER_EXIT 0

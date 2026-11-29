@@ -1,0 +1,13 @@
+
+COMMAND [go] [test] [-race] [-count=1] [-v] [./internal/experiments/execution] [-run] [^TestSummaryFullScaleInvariant$]
+=== RUN   TestSummaryFullScaleInvariant
+=== RUN   TestSummaryFullScaleInvariant/mutex
+    execution_test.go:278: size=1048576 p=4 passed=3/3 summary=[524288 262144 262144 0]
+=== RUN   TestSummaryFullScaleInvariant/local
+    execution_test.go:278: size=1048576 p=4 passed=3/3 summary=[524288 262144 262144 0]
+--- PASS: TestSummaryFullScaleInvariant (1.45s)
+    --- PASS: TestSummaryFullScaleInvariant/mutex (0.66s)
+    --- PASS: TestSummaryFullScaleInvariant/local (0.02s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	2.463s
+EXIT 0
