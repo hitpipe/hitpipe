@@ -15,7 +15,28 @@
 
 [Команды запуска](retest/linux/run.log) · [Положительный race](retest/linux/go-race.log) · [Отрицательный race](retest/linux/race-negative.log) · [Vet](retest/linux/go-vet.log) · [Сборка](retest/linux/go-build.log) · [GitHub Actions PR №104](https://github.com/hitpipe/hitpipe/pull/104/checks).
 
-Для повторения на macOS с Docker скопировать `launch.sh`, `linux-retest.sh` и `observe-linux.py` в отдельный каталог с пустой подпапкой `linux`. Из корня репозитория на `886df50` запустить `sh /путь/к/копии/launch.sh`. Linux-команды также доступны в журнале запуска. Для опубликованного CSV переводы строк приведены к LF. Содержимое строк не менялось.
+### Воспроизведение повторного прогона
+
+Запустить из корня рабочей копии PR №104 на macOS с Docker Desktop и десятью доступными логическими CPU. Образ собирается из [Dockerfile ПР №3](https://github.com/hitpipe/hitpipe/blob/0104-pz03-tp-v1/docs/labs/pr34/tp/evidence/0104-pz03/Dockerfile). Скрипты и результаты хранятся в отдельном каталоге, исходник эксперимента берётся из проверенного коммита.
+
+```sh
+retest_run=$(mktemp -d "$(dirname "$PWD")/hit167-retest.XXXXXX")
+evidence=docs/labs/pr34/tp/evidence/0104-pz04
+image=hit167-retest:local
+
+git fetch origin tag 0104-pz03-tp-v1
+git show 0104-pz03-tp-v1:docs/labs/pr34/tp/evidence/0104-pz03/Dockerfile > "$retest_run/Dockerfile.pr3"
+docker build -f "$retest_run/Dockerfile.pr3" -t "$image" "$retest_run"
+
+for file in launch.sh linux-retest.sh observe-linux.py; do
+  cp "$evidence/retest/$file" "$retest_run/"
+done
+mkdir "$retest_run/linux"
+git worktree add --detach "$retest_run/source" 886df506f1f4a896df1ada06cd523b8359114b4e
+(cd "$retest_run/source" && sh "$retest_run/launch.sh" "$image")
+```
+
+`launch.sh` принимает тег или ID локального образа. В новом `linux/run.log` поля `IMAGE_REF` и `IMAGE_ID` показывают переданный аргумент и фактический ID запущенного образа. Сборка Dockerfile устанавливает пакеты из текущего репозитория, поэтому новый ID может отличаться от исторического. Скрипт требует пустой каталог `linux`. Для опубликованного CSV переводы строк приведены к LF.
 
 ## Первичная серия
 
