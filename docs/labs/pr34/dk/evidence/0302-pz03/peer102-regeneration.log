@@ -1,0 +1,8 @@
+HIT-173 | PR #102 | локальное воспроизведение генерации
+2026-11-30T13:50:43Z
+06bf0a2a3b6e73a89e153d3082bb3ecac694bd4a
+$ sha256sum ../../../peer102-openapi.json
+a0c65940c8175de884bd404bc1187ace3be3c009737cc40b047e550e3f2c2b9e  ../../../peer102-openapi.json
+$ python3 tools/sourcefacts/generate.py ../../../peer102-openapi.json
+$ git diff --exit-code -- internal/adapters/intake/sourcefacts/schema_generated.go
+exit=0
