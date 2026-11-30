@@ -1,0 +1,31 @@
+name: PR34 Intake execution checks
+on:
+  pull_request:
+    paths:
+      - docs/labs/pr34/nb/evidence/0104-pz04/**
+      - docs/labs/pr34/nb/reports/0104-pz04-nb.docx
+      - deploy/edu/provider-demo/school_stripe_ingress.py
+      - .github/workflows/pr34-nb-intake-execution.yml
+  push:
+    branches: [codex/HIT-177-intake-execution]
+
+permissions:
+  contents: read
+
+jobs:
+  intake-execution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: ${{ github.workspace }}/deploy/edu/provider-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.11'
+      - name: Check equivalence of execution models and counter outcomes
+        working-directory: docs/labs/pr34/nb/evidence/0104-pz04
+        run: python -B -m unittest -v test_benchmark
+      - name: Check existing Intake adapter tests
+        working-directory: deploy/edu/provider-demo
+        run: python -B -m unittest -v test_school_stripe_ingress
