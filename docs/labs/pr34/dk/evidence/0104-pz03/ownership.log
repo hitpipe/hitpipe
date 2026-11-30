@@ -1,0 +1,32 @@
++ date -Is
+2026-11-30T16:49:41+03:00
++ uname -srmo
+Linux 7.0.0-44-generic x86_64 GNU/Linux
++ rg '^PRETTY_NAME=' /etc/os-release
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
++ go version
+go version go1.27.2 linux/amd64
++ head -1
++ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace --version
+strace -- version 6.19
++ sha256sum /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/iam-contractcheck /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources
+2d1a4a8b981c1204b18bd7367b3c2841fe0df74494a08eb1de6fad5f699a368e  /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/iam-contractcheck
+a2367132c9441c4af0ee908e2558b60ac6aab96f108a9662bd54572968747d7a  /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources
++ go test -c -o /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/ownership-test ./internal/adapters/fixtures/sessionlookup
++ cd internal/adapters/fixtures/sessionlookup
++ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -f -tt -y -s 0 -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ownership.strace -e trace=openat,read,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/ownership-test -test.run '^TestFileDescriptorOwnership$' -test.count=1 -test.v
+=== RUN   TestFileDescriptorOwnership
+=== RUN   TestFileDescriptorOwnership/success
+    ownership_linux_test.go:97: pid=67340 target_fd before=0 during=1 after=0 context_checks=3 empty=false error=<nil>
+=== RUN   TestFileDescriptorOwnership/missing_path
+    ownership_linux_test.go:97: pid=67340 target_fd before=0 during=0 after=0 context_checks=1 empty=true error=lookup_unavailable
+=== RUN   TestFileDescriptorOwnership/read_error
+    ownership_linux_test.go:97: pid=67340 target_fd before=0 during=1 after=0 context_checks=2 empty=true error=lookup_unavailable
+=== RUN   TestFileDescriptorOwnership/early_cancellation
+    ownership_linux_test.go:97: pid=67340 target_fd before=0 during=1 after=0 context_checks=2 empty=true error=lookup_unavailable
+--- PASS: TestFileDescriptorOwnership (0.02s)
+    --- PASS: TestFileDescriptorOwnership/success (0.01s)
+    --- PASS: TestFileDescriptorOwnership/missing_path (0.00s)
+    --- PASS: TestFileDescriptorOwnership/read_error (0.00s)
+    --- PASS: TestFileDescriptorOwnership/early_cancellation (0.01s)
+PASS

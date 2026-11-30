@@ -1,0 +1,23 @@
+58585 16:47:40.828246 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+58585 16:47:40.828772 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+58585 16:47:40.828909 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+58585 16:47:40.831740 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/58585/cgroup>
+58585 16:47:40.831875 read(3</proc/58585/cgroup>, "0::/user.slice/user-1000.slice/u"..., 65536) = 96
+58585 16:47:40.831990 read(3</proc/58585/cgroup>, "", 65536) = 0
+58585 16:47:40.832067 close(3</proc/58585/cgroup>) = 0
+58585 16:47:40.832143 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/58585/mountinfo>
+58585 16:47:40.832244 read(3</proc/58585/mountinfo>, "28 34 0:25 / /sys rw,nosuid,node"..., 65536) = 4013
+58585 16:47:40.832500 close(3</proc/58585/mountinfo>) = 0
+58585 16:47:40.832578 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-5723.scope/cpu.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+58585 16:47:40.837945 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=58585, si_uid=1000} ---
+58585 16:47:40.838828 read(0<pipe:[231917]>, "\0\3", 2) = 2
+58585 16:47:40.840282 read(0<pipe:[231917]>, "one", 3) = 3
+58585 16:47:40.840428 write(1<pipe:[231918]>, "frame=\"one\"\n", 12) = 12
+58585 16:47:40.840591 read(0<pipe:[231917]>, "", 2) = 0
+58585 16:47:41.092508 write(2<pipe:[231919]>, "receive: eof\n", 13) = 13
+58585 16:47:41.092982 close(0<pipe:[231917]>) = 0
+58593 16:47:41.093537 +++ exited with 0 +++
+58596 16:47:41.093596 +++ exited with 0 +++
+58594 16:47:41.093632 +++ exited with 0 +++
+58595 16:47:41.094179 +++ exited with 0 +++
+58585 16:47:41.094221 +++ exited with 0 +++
