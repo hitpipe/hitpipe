@@ -1,0 +1,59 @@
+HIT-173. Ручная разметка исходного run на 260326693405b28746a92e596fea52467582f506
+Поля: строка | операторы | операнды. Заглавные метки обозначают отдельные строковые литералы.
+Повторяются EMPTY (""), FIXTURE ("fixture"), TEXT ("text"), JSON ("json"), FILE ("file"), FIXED ("fixed"), SYSTEM ("system"). Идентификаторы Go сохранены как есть.
+24 | | fmt Fprintln stderr START
+25 | := func return | fail int fmt Fprintln stderr INVALID 2
+26 | := | flags flag NewFlagSet IAM flag ContinueOnError
+27 | | flags SetOutput io Discard
+28 | := | path flags String FIXTURE EMPTY SYNTHETIC
+29 | := | format flags String FORMAT TEXT FORMATCHOICE
+30 | := | showVersion flags Bool VERSION false BUILDMETA
+31 | := | lookupMode flags String LOOKUP FILE LOOKUPCHOICE
+32 | := | clockMode flags String CLOCK FIXTURE CLOCKCHOICE
+33 | if := != | err flags Parse args err nil
+34 | if | errors Is err flag ErrHelp
+35 | | fmt Fprintln stdout HELP
+36 | | fmt Fprintln stderr HELPEVENT
+37 | return | 0
+39 | return | fail
+41 | if != || * != && * != || | flags NArg 0 format TEXT format JSON
+42 | * != && * != || * != && * != | lookupMode FILE lookupMode FIXED clockMode FIXTURE clockMode SYSTEM
+43 | return | fail
+45 | if * | showVersion
+46 | := | _ err fmt Fprintf stdout VERSIONLINE version commit dirty buildMode
+47 | if != | err nil
+48 | return | fail
+50 | | fmt Fprintln stderr VERSIONEVENT
+51 | return | 0
+53 | if * == | path EMPTY
+54 | return | fail
+56 | := * | file err os Open path
+57 | if != | err nil
+58 | return | fail
+60 | defer | file Close
+61 | := | snapshot observation err sessionlookup Decode file
+62 | if != | err nil
+63 | return | fail
+65 | var | lookup authenticatesession SessionLookup
+66 | if * == | lookupMode FIXED
+67 | = | lookup sessionlookup NewFixed snapshot false
+68 | else |
+69 | = * | lookup err sessionlookup NewFile path
+70 | if != | err nil
+71 | return | fail
+74 | var = | clock authenticatesession Clock sessionlookup NewFixedClock observation
+75 | if * == | clockMode SYSTEM
+76 | = | clock systemclock New nil
+78 | := | service err authenticatesession New lookup clock
+79 | if != | err nil
+80 | return | fail
+82 | := | decision service Execute context Background DIAGNOSTIC
+83 | if * == | format JSON
+84 | if != | json NewEncoder stdout Encode decision nil
+85 | return | fail
+87 | else if := != | _ err fmt Fprintf stdout STATELINE decision State decision Reason err nil
+88 | return | fail
+90 | | fmt Fprintf stderr DECISIONEVENT decision State
+91 | if == | decision State UNAVAILABLE
+92 | return | 3
+94 | return | 0

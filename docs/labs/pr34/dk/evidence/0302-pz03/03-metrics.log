@@ -1,0 +1,14 @@
+HIT-173 | run: Halstead and cyclomatic complexity
+2026-11-30T13:46:05Z
+go version go1.27.2 linux/amd64
+Input before: 260326693405b28746a92e596fea52467582f506 (blob 89a2eaeb28714d12dc0927bf65814e77a5f59401)
+Input after:  5513c5c9ea6df620d65e8cb20517fae04bed4643 (blob f4051672f6c07f2856f85c82302c50be536a7a56)
+$ go run metrics.go ../173-scratch/before.txt ../173-scratch/after.txt
+../173-scratch/before.txt: run, lines 23–95
+n1=13  n2=93  N1=94  N2=207  n=106  N=301
+V=2025.104  D=14.468  E=29298.683  B=0.675
+Cyclomatic: 1 + 16 decisions + 6 short-circuit operators = 23
+../173-scratch/after.txt: run, lines 23–102
+n1=13  n2=93  N1=105  N2=223  n=106  N=328
+V=2206.758  D=15.586  E=34394.576  B=0.736
+Cyclomatic: 1 + 17 decisions + 6 short-circuit operators = 24
