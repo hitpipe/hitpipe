@@ -1,0 +1,80 @@
+{
+  "after_directory_close": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "/lab/evidence/diagnostic-trace.json",
+      "2": "/lab/evidence/runtime.txt"
+    },
+    "pid": 20,
+    "rss": "32648 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 12380
+  },
+  "after_trials": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "/lab/evidence/diagnostic-trace.json",
+      "2": "/lab/evidence/runtime.txt",
+      "3": "/lab/fixture"
+    },
+    "pid": 20,
+    "rss": "32648 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 12507
+  },
+  "all_expected": true,
+  "fixture_bytes": 42,
+  "observation_samples": {
+    "missing": {
+      "errno": 2,
+      "error": "FileNotFoundError",
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 0,
+      "prefix_bytes": 0,
+      "scenario": "missing",
+      "threads_restored": true
+    },
+    "partial-eio": {
+      "errno": 5,
+      "error": "OSError",
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 0,
+      "prefix_bytes": 8,
+      "scenario": "partial-eio",
+      "threads_restored": true
+    },
+    "success": {
+      "errno": null,
+      "error": null,
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 42,
+      "prefix_bytes": 0,
+      "scenario": "success",
+      "threads_restored": true
+    }
+  },
+  "passed": {
+    "missing": 1,
+    "partial-eio": 1,
+    "success": 1
+  },
+  "process_start": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "/lab/evidence/diagnostic-trace.json",
+      "2": "/lab/evidence/runtime.txt",
+      "3": "/lab/fixture"
+    },
+    "pid": 20,
+    "rss": "32648 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 10240
+  },
+  "trials_per_scenario": 1
+}

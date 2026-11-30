@@ -1,0 +1,31 @@
+Combined KT-5 check on the same adapter revision
+{"case": "ok", "error": null, "fd_after": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-uk60dvkr"}, "fd_before": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-uk60dvkr"}, "input_unchanged": true, "output": true, "output_content_ok": true, "pass_check": true, "pid": 92}
+{"case": "missing", "error": "FileNotFoundError", "fd_after": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-6j8b4tb9"}, "fd_before": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-6j8b4tb9"}, "input_unchanged": true, "output": false, "output_content_ok": true, "pass_check": true, "pid": 92}
+{"case": "wrap-error", "error": "OSError", "fd_after": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-zkv0dhv5"}, "fd_before": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-zkv0dhv5"}, "input_unchanged": true, "output": false, "output_content_ok": true, "pass_check": true, "pid": 92}
+{"case": "read-error", "error": "OSError", "fd_after": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-2xddq7mn"}, "fd_before": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-2xddq7mn"}, "input_unchanged": true, "output": false, "output_content_ok": true, "pass_check": true, "pid": 92}
+{"case": "early", "error": "ValueError", "fd_after": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-gsgpizkq"}, "fd_before": {"0": "/dev/null", "1": "/lab/evidence/kt05-combined.txt", "2": "/lab/evidence/kt05-combined.txt", "3": "/tmp/hit176-file-gsgpizkq"}, "input_unchanged": true, "output": false, "output_content_ok": true, "pass_check": true, "pid": 92}
+case=normal sender PID=95 fd=1 pipe:[157839]
+case=normal receiver PID=94 fd=0 pipe:[157839]
+case=normal exit sender=0 receiver=0 receiver_stdout=['FRAME 616c706861', 'FRAME 78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', 'FRAME 6f6d656761', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=fragment sender PID=97 fd=1 pipe:[157850]
+case=fragment receiver PID=96 fd=0 pipe:[157850]
+case=fragment exit sender=0 receiver=0 receiver_stdout=['FRAME 68656c6c6f21', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=oversize sender PID=99 fd=1 pipe:[157870]
+case=oversize receiver PID=98 fd=0 pipe:[157870]
+case=oversize exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='frame length 65 outside 1..64' sender_stderr='' check=OK
+case=short-header sender PID=101 fd=1 pipe:[157882]
+case=short-header receiver PID=100 fd=0 pipe:[157882]
+case=short-header exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='truncated input: 2/4 bytes' sender_stderr='' check=OK
+case=short-body sender PID=103 fd=1 pipe:[156407]
+case=short-body receiver PID=102 fd=0 pipe:[156407]
+case=short-body exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='truncated input: 1/3 bytes' sender_stderr='' check=OK
+case=writer-copy sender PID=105 fd=1 pipe:[156418]
+case=writer-copy receiver PID=104 fd=0 pipe:[156418]
+case=writer-copy controller PID=93 duplicate fd=6
+receiver still alive after sender exit, EOF pending
+controller closed the last write end
+case=writer-copy exit sender=0 receiver=0 receiver_stdout=['FRAME 616c706861', 'FRAME 78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', 'FRAME 6f6d656761', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=reader-close sender PID=107 fd=1 pipe:[157891]
+case=reader-close receiver PID=106 exited before sender was released
+case=reader-close exit sender=3 receiver=0 receiver_stdout=[] receiver_stderr='' sender_stderr='BrokenPipeError: all read ends closed' check=OK
+exit=0
