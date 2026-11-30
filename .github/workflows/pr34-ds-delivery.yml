@@ -1,0 +1,42 @@
+name: PR34 Delivery DS
+
+on:
+  pull_request:
+    paths:
+      - 'deploy/edu/provider-demo/**'
+      - 'docs/labs/pr34/ds/**'
+      - '.github/workflows/pr34-ds-delivery.yml'
+  push:
+    branches:
+      - 'work/HIT-164-179-180-181-pr34'
+      - 'work/HIT-164-ruff-negative'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  delivery-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static analysis
+        run: |
+          python -m pip install ruff==0.14.6
+          ruff --version
+          ruff check --select E4,E7,E9,F,I,B,SIM deploy/edu/provider-demo/provider_egress.py deploy/edu/provider-demo/test_provider_egress.py
+      - name: Provider demo tests with fixtures
+        working-directory: deploy/edu/provider-demo
+        run: python -B -m unittest discover -v
+      - name: Lifecycle, IPC and publication
+        run: |
+          evidence=docs/labs/pr34/ds/evidence/0104-pz03
+          for phase in lifecycle exchange publication; do
+            python -B "$evidence/resources.py" "$phase"
+          done
+      - name: Repeat fault diagnostics
+        run: python -B docs/labs/pr34/ds/evidence/0302-pz04/diagnostics.py

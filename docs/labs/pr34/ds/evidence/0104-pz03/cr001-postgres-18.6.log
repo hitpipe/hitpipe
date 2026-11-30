@@ -1,0 +1,121 @@
+docker run --network none --tmpfs /var/lib/postgresql --env POSTGRES_HOST_AUTH_METHOD=trust postgres:18.6 postgres -c listen_addresses=''
+docker exec -i <container> psql -X -U postgres -v ON_ERROR_STOP=1
+postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+BEGIN
+CREATE SCHEMA
+REVOKE
+GRANT
+SET
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+GRANT
+GRANT
+GRANT
+ERROR:  new row for relation "destination_connections" violates check constraint "destination_connections_security_epoch_check"
+GRANT
+GRANT
+REVOKE
+GRANT
+GRANT
+COMMIT
+            version            | fsync | full_page_writes | synchronous_commit
+-------------------------------+-------+------------------+--------------------
+ 18.6 (Debian 18.6-1.pgdg13+2) | on    | on               | on
+(1 row)
+
+DO
+BEGIN
+SET
+SET
+INSERT 0 1
+DO
+COMMIT
+BEGIN
+SET
+SET
+DO
+ROLLBACK
+BEGIN
+SET
+SET
+SAVEPOINT
+UPDATE 1
+ROLLBACK
+ rollback_verified
+-------------------
+                 1
+(1 row)
+
+COMMIT
+ scope_released
+----------------
+              1
+(1 row)
+
+                             outcome
+------------------------------------------------------------------
+ migration, role separation, scope, rollback and release verified
+(1 row)
+
+exit=0
