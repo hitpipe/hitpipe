@@ -1,0 +1,80 @@
+{
+  "after_directory_close": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "pipe:[148765]",
+      "2": "pipe:[148766]"
+    },
+    "pid": 1,
+    "rss": "32296 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 12643
+  },
+  "after_trials": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "pipe:[148765]",
+      "2": "pipe:[148766]",
+      "3": "/tmp/hit178-4ii34o3m"
+    },
+    "pid": 1,
+    "rss": "32296 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 12812
+  },
+  "all_expected": true,
+  "fixture_bytes": 42,
+  "observation_samples": {
+    "missing": {
+      "errno": 2,
+      "error": "FileNotFoundError",
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 0,
+      "prefix_bytes": 0,
+      "scenario": "missing",
+      "threads_restored": true
+    },
+    "partial-eio": {
+      "errno": 5,
+      "error": "OSError",
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 0,
+      "prefix_bytes": 8,
+      "scenario": "partial-eio",
+      "threads_restored": true
+    },
+    "success": {
+      "errno": null,
+      "error": null,
+      "fd_restored": true,
+      "file_intact": true,
+      "files_restored": true,
+      "output_bytes": 42,
+      "prefix_bytes": 0,
+      "scenario": "success",
+      "threads_restored": true
+    }
+  },
+  "passed": {
+    "missing": 50,
+    "partial-eio": 50,
+    "success": 50
+  },
+  "process_start": {
+    "fd": {
+      "0": "/dev/null",
+      "1": "pipe:[148765]",
+      "2": "pipe:[148766]",
+      "3": "/tmp/hit178-4ii34o3m"
+    },
+    "pid": 1,
+    "rss": "32296 kB",
+    "threads": 1,
+    "tracemalloc_bytes": 10363
+  },
+  "trials_per_scenario": 50
+}
