@@ -19,8 +19,9 @@
 ```sh
 go test -count=1 -v ./tools/pr34/dk/diagnostics -run '^TestFixtureDescriptorLifecycle$'
 go test -c -o /tmp/hit175-diagnostics.test ./tools/pr34/dk/diagnostics
-strace -f -yy -s 64 -e trace=openat,read,close,readlinkat -o lifecycle.strace \
-  /tmp/hit175-diagnostics.test -test.v -test.run '^TestFixtureDescriptorLifecycle$'
+(cd tools/pr34/dk/diagnostics &&
+  strace -f -yy -s 64 -e trace=openat,read,close,readlinkat -o /tmp/lifecycle.strace \
+    /tmp/hit175-diagnostics.test -test.v -test.run '^TestFixtureDescriptorLifecycle$')
 go test -count=1 -v ./...
 go test -race -count=1 ./...
 go vet -tags=integration ./...

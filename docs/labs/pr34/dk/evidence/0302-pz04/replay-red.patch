@@ -1,0 +1,12 @@
+diff --git b/services/iam/tools/pr34/dk/diagnostics/lifecycle_linux_test.go a/services/iam/tools/pr34/dk/diagnostics/lifecycle_linux_test.go
+index b63d66a..2b8f7df 100644
+--- b/services/iam/tools/pr34/dk/diagnostics/lifecycle_linux_test.go
++++ a/services/iam/tools/pr34/dk/diagnostics/lifecycle_linux_test.go
+@@ -50,7 +50,6 @@ func (f *readFaultLookup) Lookup(_ context.Context, _ string) (sessionpolicy.Sna
+ 	}
+ 	// Keep objects reachable until the assertion so GC cannot hide a leak.
+ 	f.opened = append(f.opened, file)
+-	defer file.Close()
+ 	reader := &readAfterFragment{file: file}
+ 	snapshot, _, err := fixtures.Decode(reader)
+ 	if reader.read == firstChunk && reader.injected && err != nil {
