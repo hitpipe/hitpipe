@@ -1,0 +1,20 @@
++ go version
+go version go1.27.2 linux/amd64
++ go test -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/iam/cmd/iam-contractcheck	0.014s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/clock/system	0.005s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup	0.012s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/postgres/sessionlookup	0.008s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/application/authenticatesession	0.005s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/domain/sessionpolicy	0.007s
+?   	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/resources	[no test files]
++ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/iam/cmd/iam-contractcheck	1.056s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/clock/system	1.020s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup	1.050s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/postgres/sessionlookup	1.026s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/application/authenticatesession	1.021s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/domain/sessionpolicy	1.029s
+?   	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/resources	[no test files]
++ go vet ./...
++ go test -tags=integration -race -c -o /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/postgres/iam-pg-test ./internal/adapters/postgres/sessionlookup

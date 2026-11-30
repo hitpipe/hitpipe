@@ -1,0 +1,42 @@
+2026-11-30T16:47:37+03:00 7.0.0-44-generic
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/iam-contractcheck.strace -e trace=openat,read,write,close -s 0 -e inject=openat:delay_enter=200ms:delay_exit=200ms /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/iam-contractcheck --fixture testdata/valid.json --format json
+strace delays openat observation only; CPU samples use /proc ticks.
+startup {"pid": 57624, "name": "iam-contractche", "threads": 5, "rss": "3624 kB", "vms": "1228424 kB", "cpu_user_s": 0.0, "cpu_system_s": 0.01, "fds": {"0": "/dev/null", "1": "pipe:[228840]", "2": "pipe:[228841]"}}
+during {"pid": 57624, "name": "iam-contractche", "threads": 5, "rss": "4008 kB", "vms": "1228424 kB", "cpu_user_s": 0.0, "cpu_system_s": 0.02, "fds": {"0": "/dev/null", "1": "pipe:[228840]", "2": "pipe:[228841]", "3": "/home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam/testdata/valid.json", "4": "anon_inode:[eventpoll]", "5": "anon_inode:[eventfd]", "6": "/home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam/testdata/valid.json"}}
+finished pid=57624 proc_exists=False exit=0 cpu_user_s=0.006603 cpu_system_s=0.023314
+stdout: {"state":"valid","reason":"session_valid"}
+stderr: iam-contractcheck event=start | iam-contractcheck event=end status=valid
+case=split channel=pipe:[243839]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-split-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-split-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send --split one two three
+send pid=58543 fd=1 target=pipe:[243839]
+receive pid=58542 fd=0 target=pipe:[243839]
+send pid=58543 exit=0 stdout='<channel>' stderr=''
+receive pid=58542 exit=0 stdout='frame="one"\nframe="two"\nframe="three"\n' stderr='receive: eof\n'
+case=held-writer channel=pipe:[231917]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-held-writer-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-held-writer-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send one
+send pid=58586 exit=0 stdout='<channel>' stderr=''
+last_writer_held parent_pid=57562 fd=4 receiver_waiting=True
+parent_closed_last_writer=True
+receive pid=58585 exit=0 stdout='frame="one"\n' stderr='receive: eof\n'
+case=closed-reader channel=pipe:[221143]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-closed-reader-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive --stop-after-one
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-closed-reader-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send --split one two
+send pid=58603 exit=1 stdout='<channel>' stderr='send: write /dev/stdout: broken pipe\n'
+receive pid=58602 exit=0 stdout='frame="one"\n' stderr='receive: closed after one frame\n'
+case=oversize channel=pipe:[230925]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-oversize-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-oversize-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send --fault oversize
+send pid=58619 exit=0 stdout='<channel>' stderr=''
+receive pid=58618 exit=1 stdout='' stderr='receive: invalid frame length 1025 (allowed 1..1024)\n'
+case=truncated-header channel=pipe:[230929]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-truncated-header-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-truncated-header-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send --fault truncated-header
+send pid=58636 exit=0 stdout='<channel>' stderr=''
+receive pid=58635 exit=1 stdout='' stderr='receive: frame header: unexpected EOF\n'
+case=truncated-body channel=pipe:[230933]
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-truncated-body-receive.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources receive
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/strace-package/usr/bin/strace -D -f -tt -y -o /home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/docs/labs/pr34/dk/evidence/0104-pz03/ipc-truncated-body-send.strace -e trace=openat,read,write,close /home/dkar/workspace/hitpipe-codex/pr34-lab/172-scratch/resources send --fault truncated-body
+send pid=58657 exit=0 stdout='<channel>' stderr=''
+receive pid=58656 exit=1 stdout='' stderr='receive: frame body: unexpected EOF\n'

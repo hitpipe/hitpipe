@@ -1,0 +1,35 @@
+58542 16:47:40.124752 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+58542 16:47:40.125354 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+58542 16:47:40.125591 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+58542 16:47:40.128585 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/58542/cgroup>
+58542 16:47:40.128766 read(3</proc/58542/cgroup>, "0::/user.slice/user-1000.slice/u"..., 65536) = 96
+58542 16:47:40.128907 read(3</proc/58542/cgroup>, "", 65536) = 0
+58542 16:47:40.129033 close(3</proc/58542/cgroup>) = 0
+58542 16:47:40.129140 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/58542/mountinfo>
+58542 16:47:40.129259 read(3</proc/58542/mountinfo>, "28 34 0:25 / /sys rw,nosuid,node"..., 65536) = 4013
+58542 16:47:40.129455 close(3</proc/58542/mountinfo>) = 0
+58542 16:47:40.129527 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-5723.scope/cpu.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+58542 16:47:40.134637 read(0<pipe:[243839]>, "\0", 2) = 1
+58542 16:47:40.134758 read(0<pipe:[243839]>, "\3", 1) = 1
+58542 16:47:40.209502 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=58542, si_uid=1000} ---
+58542 16:47:40.209767 read(0<pipe:[243839]>, 0x268b4ea00000, 3) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+58542 16:47:40.210183 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=58542, si_uid=1000} ---
+58542 16:47:40.210285 read(0<pipe:[243839]>, "one", 3) = 3
+58542 16:47:40.285427 write(1<pipe:[243841]>, "frame=\"one\"\n", 12) = 12
+58542 16:47:40.285985 read(0<pipe:[243839]>, "\0", 2) = 1
+58542 16:47:40.361156 read(0<pipe:[243839]>, "\3", 1) = 1
+58542 16:47:40.437510 read(0<pipe:[243839]>, "two", 3) = 3
+58542 16:47:40.514432 write(1<pipe:[243841]>, "frame=\"two\"\n", 12) = 12
+58542 16:47:40.514644 read(0<pipe:[243839]>, "\0", 2) = 1
+58542 16:47:40.590031 read(0<pipe:[243839]>, "\5", 1) = 1
+58542 16:47:40.665822 read(0<pipe:[243839]>, "three", 5) = 5
+58542 16:47:40.742108 write(1<pipe:[243841]>, "frame=\"three\"\n", 14) = 14
+58542 16:47:40.742390 read(0<pipe:[243839]>, "", 2) = 0
+58542 16:47:40.818514 write(2<pipe:[243842]>, "receive: eof\n", 13) = 13
+58542 16:47:40.818773 close(0<pipe:[243839]>) = 0
+58555 16:47:40.819144 ???( <unfinished ...>
+58555 16:47:40.819284 +++ exited with 0 +++
+58558 16:47:40.819386 +++ exited with 0 +++
+58556 16:47:40.819406 +++ exited with 0 +++
+58557 16:47:40.819842 +++ exited with 0 +++
+58542 16:47:40.819861 +++ exited with 0 +++
