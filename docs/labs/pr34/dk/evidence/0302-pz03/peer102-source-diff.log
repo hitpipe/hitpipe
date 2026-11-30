@@ -1,0 +1,17 @@
+HIT-173 | PR #102 | сопоставление точных исходников
+2026-11-30T13:50:43Z
+base=260326693405b28746a92e596fea52467582f506
+head=06bf0a2a3b6e73a89e153d3082bb3ecac694bd4a
+$ git diff --ignore-blank-lines --exit-code BASE HEAD -- schema_generated.go
+exit=0
+$ git diff --exit-code BASE HEAD -- projection.go
+exit=0
+$ go run peer102-metrics.go peer102-before.txt peer102-after.txt
+../173-scratch/peer102-before.txt: decodeFields, lines 95–136
+n1=13  n2=45  N1=53  N2=120  n=58  N=173
+V=1013.431  D=17.333  E=17566.132  B=0.338
+Cyclomatic: 1 + 10 decisions + 5 short-circuit operators = 16
+../173-scratch/peer102-after.txt: decodeFields, lines 95–136
+n1=13  n2=45  N1=53  N2=120  n=58  N=173
+V=1013.431  D=17.333  E=17566.132  B=0.338
+Cyclomatic: 1 + 10 decisions + 5 short-circuit operators = 16
