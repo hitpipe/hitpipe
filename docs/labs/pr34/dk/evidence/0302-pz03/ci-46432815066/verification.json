@@ -1,0 +1,104 @@
+{
+  "task": "HIT-68",
+  "schema_version": 1,
+  "started_at_utc": "2026-11-30T13:52:32Z",
+  "source_commit": "9de0e547bd4d503910a73e7e78038142de8f0342",
+  "source_tree_sha256": "dc55cba41151aa383b5e985de920f430ef47015287fef669813fd3a30633a85f",
+  "go_version": "go version go1.27.2 linux/amd64",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "execution_limits": {
+    "GOMAXPROCS": 1,
+    "GOGC": 50,
+    "go_build_parallelism": 1,
+    "postgres_memory_mib": 256,
+    "postgres_cpus": 0.5
+  },
+  "postgres_image": "postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+  "iam_sql_sha256": "604d693ff49ccde71755d2b7afccaa0e9b96f03fef2d2c0e420c08c7ab59bef7",
+  "scope": "Isolated adapter and existing consumer tests, not login, authorization, trusted time or deployment qualification",
+  "checks": [
+    {
+      "name": "diagnostic-errcheck",
+      "command": [
+        "go",
+        "run",
+        "github.com/kisielk/errcheck@v1.30.0",
+        "-excludeonly",
+        "-ignoretests",
+        "./cmd/iam-contractcheck"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 84.101,
+      "log": "diagnostic-errcheck.log",
+      "log_sha256": "d6c79ebcfb992652ef4c0df6112b774fce5dd2550a1b919ea0573bda56422c93"
+    },
+    {
+      "name": "unit",
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-count=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 31.988,
+      "log": "unit.log",
+      "log_sha256": "02cd927ef67347ebf65ca0f80cdbac15912c2bbf97c8038b62bc9a053766b869"
+    },
+    {
+      "name": "postgres-race",
+      "command": [
+        "go",
+        "test",
+        "-p",
+        "1",
+        "-tags=integration",
+        "-race",
+        "-count=1",
+        "-v",
+        "./..."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 57.823,
+      "log": "postgres-race.log",
+      "log_sha256": "0763382deb08aa5fbf2a6fecec19891814301eacbd2a7a92b8e9b377e497ead9"
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "-p",
+        "1",
+        "-tags=integration",
+        "./..."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.443,
+      "log": "vet.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build",
+      "command": [
+        "go",
+        "build",
+        "-p",
+        "1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.535,
+      "log": "build.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "state": "PASSED",
+  "postgres_version": "18.6",
+  "test_container_removed": true,
+  "test_network_removed": true,
+  "finished_at_utc": "2026-11-30T13:55:44Z"
+}

@@ -31,6 +31,13 @@
 
 Workflow `pr12-dk.yml` запускает общий `check_postgres_session_lookup.py`. В общий список добавлена проверка `diagnostic-errcheck` перед тестами. Отрицательная ветка `07348f3b00a20f0a9490f0753b44831d96d81c0a` сохраняет эту проверку и содержит одно контрольное нарушение A1. На ноутбуке подтверждены команды Go. Запуск контейнерного wrapper и фактический статус GitHub Actions фиксируются отдельно по их собственным артефактам. [Workflow](https://github.com/hitpipe/hitpipe/blob/260326693405b28746a92e596fea52467582f506/.github/workflows/pr12-dk.yml) · [риски IAM](https://github.com/hitpipe/hitpipe/blob/e8f6415dc30169de18b9c971d440f790eb6da583/docs/labs/pr12/dk/risk-registry.md) · [расширенный локальный прогон](05-local-extended-fuzz.log)
 
+## Проверки GitHub Actions
+
+- Контрольный `07348f3b00a20f0a9490f0753b44831d96d81c0a`. `pr12-iam` завершился неуспехом на `diagnostic-errcheck` с кодом 1. В первичном журнале указан неявный пропуск ошибки stdout. [PR №107](https://github.com/hitpipe/hitpipe/pull/107) · [Actions](https://github.com/hitpipe/hitpipe/actions/runs/46432389973) · [артефакт](ci-46432389973)
+- Рабочий `9de0e547bd4d503910a73e7e78038142de8f0342` с исправлением `5513c5c`. Все четыре обязательных проверки прошли. В артефакте `pr12-iam` есть успешные errcheck, unit, PostgreSQL integration под race, vet и build. Временная БД использовала PostgreSQL 18.6. Точный статус коммита с Word проверяется в PR. [PR №108](https://github.com/hitpipe/hitpipe/pull/108) · [Actions](https://github.com/hitpipe/hitpipe/actions/runs/46432815066) · [артефакт](ci-46432815066)
+
+Подлинность журналов проверена по SHA-256 из `verification.json`. Выполнены `gh run view RUN --repo hitpipe/hitpipe --json conclusion,headSha,event,displayTitle,name,url,status,jobs` и `gh run download RUN --repo hitpipe/hitpipe --name iam-postgres-SHA`. Значения RUN и SHA соответствуют ссылкам и полным идентификаторам выше. Снимки 1 и 3 показывают первичные локальные журналы в терминале. Снимки 2 и 4 показывают проверенные сводки скачанных артефактов. [Снимки](screens) · [контрольные суммы](SHA256SUMS) · [отчёт](../../reports/0302-pz03-dk.docx)
+
 ## Метрики
 
 Считается тело `run` вместе с вложенной функцией `fail`. Заголовок, комментарии и разделители `(){}[],.;:` исключены. Операнды — идентификаторы и литералы по лексеру Go, включая `_`, `nil` и части селекторов. Остальные значащие токены — операторы. Сложность — 1 плюс ветвления `if`, `for`, `range`, непустые `case` и операции короткого замыкания `&&` и `||`.
