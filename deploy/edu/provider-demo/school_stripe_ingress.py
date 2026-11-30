@@ -38,15 +38,19 @@ class Rejected(Exception):
 
 def private_file(directory, name):
     flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
-    with os.fdopen(os.open(name, flags, dir_fd=directory), "rb") as source:
-        info = os.fstat(source.fileno())
-        if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
-                or stat.S_IMODE(info.st_mode) != 0o600 or not 0 < info.st_size <= MAX_METADATA):
-            raise ValueError("Unexpected Intake readiness file ownership, mode or size")
-        data = source.read(MAX_METADATA + 1)
-        if len(data) != info.st_size:
-            raise ValueError("Intake readiness file changed while reading")
-        return data
+    fd = os.open(name, flags, dir_fd=directory)
+    try:
+        with os.fdopen(fd, "rb", closefd=False) as source:
+            info = os.fstat(source.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
+                    or stat.S_IMODE(info.st_mode) != 0o600 or not 0 < info.st_size <= MAX_METADATA):
+                raise ValueError("Unexpected Intake readiness file ownership, mode or size")
+            data = source.read(MAX_METADATA + 1)
+            if len(data) != info.st_size:
+                raise ValueError("Intake readiness file changed while reading")
+            return data
+    finally:
+        os.close(fd)
 
 
 def unique_object(pairs):
