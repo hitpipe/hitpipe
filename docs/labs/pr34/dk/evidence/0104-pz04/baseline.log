@@ -1,0 +1,8 @@
+2026-11-30T16:50:16+03:00
+5.71 5.03 3.70 1/2322 68357
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/execution -mode baseline -fixtures testdata
+mode=baseline go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+file-loop raw=[351.526932ms 351.73187ms 340.227858ms 390.416392ms 307.688434ms 278.716971ms 277.191941ms] median=340.227858ms min=277.191941ms max=390.416392ms throughput=24078/s speedup=1.000x
+fixed-loop raw=[3.154904ms 2.892176ms 2.7219ms 2.747251ms 2.567093ms 2.5308ms 2.511483ms] median=2.7219ms min=2.511483ms max=3.154904ms throughput=3009662/s speedup=124.996x
+exact ordered state/reason equality: 8192 results per run, 1 paths; samples [{valid session_valid}]
+exit=0
