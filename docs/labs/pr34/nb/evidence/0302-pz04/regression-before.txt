@@ -1,0 +1,23 @@
+revision=31dfd7d64ed9ca48a12184a5336fa1a9f014219a
+python -B -X dev -m unittest -v test_diagnostics.LocalDiagnosticsTests.test_failed_attempts_are_not_counted_as_success
+test_failed_attempts_are_not_counted_as_success (test_diagnostics.LocalDiagnosticsTests.test_failed_attempts_are_not_counted_as_success) ... FAIL
+
+======================================================================
+FAIL: test_failed_attempts_are_not_counted_as_success (test_diagnostics.LocalDiagnosticsTests.test_failed_attempts_are_not_counted_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/repo/docs/labs/pr34/nb/evidence/0302-pz04/test_diagnostics.py", line 16, in test_failed_attempts_are_not_counted_as_success
+    self.assertEqual(summarize(observations), {"successful": 1, "failed": 2})
+AssertionError: {'successful': 3, 'failed': 2} != {'successful': 1, 'failed': 2}
+- {'failed': 2, 'successful': 3}
+?                             ^
+
++ {'failed': 2, 'successful': 1}
+?                             ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+exit=1

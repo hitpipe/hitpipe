@@ -3,11 +3,13 @@ on:
   pull_request:
     paths:
       - deploy/edu/provider-demo/**
+      - docs/labs/pr34/nb/evidence/0302-pz04/**
       - .github/workflows/pr34-nb-stripe-quality.yml
   push:
     branches:
       - codex/HIT-163-stripe-quality
       - codex/HIT-163-stripe-quality-negative
+      - codex/HIT-178-intake-diagnostics
   schedule:
     - cron: '23 3 * * 1'
   workflow_dispatch:
@@ -41,6 +43,13 @@ jobs:
       - name: Test Stripe ingress on Linux
         working-directory: deploy/edu/provider-demo
         run: python -B -m unittest -v test_school_stripe_ingress
+
+      - name: Check HIT-178 fault outcomes and diagnostic summary
+        if: hashFiles('docs/labs/pr34/nb/evidence/0302-pz04/test_diagnostics.py') != ''
+        working-directory: docs/labs/pr34/nb/evidence/0302-pz04
+        env:
+          PYTHONPATH: ${{ github.workspace }}/deploy/edu/provider-demo
+        run: python -B -X dev -m unittest -v test_diagnostics
 
   extended:
     name: Full provider-demo checks

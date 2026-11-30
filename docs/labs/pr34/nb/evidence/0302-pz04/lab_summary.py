@@ -3,4 +3,4 @@
 
 def summarize(observations):
     failed = sum(row.error is not None for row in observations)
-    return {"successful": len(observations), "failed": failed}
+    return {"successful": len(observations) - failed, "failed": failed}
