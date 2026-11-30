@@ -23,7 +23,7 @@ func NewFile(path string) (*File, error) {
 	return &File{path: path}, nil
 }
 
-func (f *File) Lookup(ctx context.Context, _ string) (sessionpolicy.Snapshot, error) {
+func (f *File) Lookup(ctx context.Context, _ string) (snapshot sessionpolicy.Snapshot, lookupErr error) {
 	if f == nil || ctx == nil || ctx.Err() != nil {
 		return sessionpolicy.Snapshot{}, errLookup
 	}
@@ -31,8 +31,16 @@ func (f *File) Lookup(ctx context.Context, _ string) (sessionpolicy.Snapshot, er
 	if err != nil {
 		return sessionpolicy.Snapshot{}, errLookup
 	}
-	defer file.Close()
-	snapshot, _, err := Decode(file)
+	// Lookup owns the descriptor. Decode borrows it and only a value leaves Lookup.
+	defer func() {
+		if err := file.Close(); err != nil {
+			snapshot, lookupErr = sessionpolicy.Snapshot{}, errLookup
+		}
+	}()
+	if ctx.Err() != nil {
+		return sessionpolicy.Snapshot{}, errLookup
+	}
+	snapshot, _, err = Decode(file)
 	if err != nil || ctx.Err() != nil {
 		return sessionpolicy.Snapshot{}, errLookup
 	}
