@@ -4,11 +4,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
-	"github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup"
 )
 
 const fixture = `{"version":1,"session":{"found":true,"revoked":false,"created_at":"2026-10-18T00:00:00Z","expires_at":"2026-10-19T00:00:00Z","idle_expires_at":"2026-10-18T08:00:00Z"},"clock":{"trusted":true,"now":"2026-10-18T07:59:59Z"}}`
@@ -133,5 +134,44 @@ func TestOutputFailureReturnsErrorWithoutLeaking(t *testing.T) {
 		if code := run(args, brokenOutput{}, &diag); code != 2 || strings.Contains(diag.String(), "SYNTHETIC_OUTPUT_SECRET") {
 			t.Fatal("write failure mishandled", code)
 		}
+	}
+}
+
+func TestHelpOutputFailureReturnsErrorWithoutLeaking(t *testing.T) {
+	var diagnostics bytes.Buffer
+	if code := run([]string{"--help"}, brokenOutput{}, &diagnostics); code != 2 {
+		t.Errorf("help output exit = %d, want 2", code)
+	}
+	got := diagnostics.String()
+	if !strings.Contains(got, "event=end status=invalid_config") ||
+		strings.Contains(got, "event=end status=help") || strings.Contains(got, "SYNTHETIC_OUTPUT_SECRET") {
+		t.Errorf("unexpected diagnostics: %q", got)
+	}
+}
+
+func TestDiagnosticDoesNotDependOnStderr(t *testing.T) {
+	path := fixtureFile(t, fixture)
+	cases := []struct {
+		name string
+		args []string
+		code int
+		want string
+	}{
+		{"help", []string{"--help"}, 0, "--fixture"},
+		{"version", []string{"--version"}, 0, "version="},
+		{"valid", []string{"--fixture", path}, 0, "session_valid"},
+		{"unavailable", []string{"--fixture", path, "--clock", "system"}, 3, "clock_unavailable"},
+		{"invalid", nil, 2, ""},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var out bytes.Buffer
+			if code := run(tc.args, &out, brokenOutput{}); code != tc.code {
+				t.Errorf("exit = %d, want %d", code, tc.code)
+			}
+			if got := out.String(); (tc.want == "" && got != "") || !strings.Contains(got, tc.want) {
+				t.Errorf("stdout = %q, want %q", got, tc.want)
+			}
+		})
 	}
 }

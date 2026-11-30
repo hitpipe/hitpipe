@@ -21,8 +21,12 @@ var dirty = "unknown"
 var buildMode = "source"
 
 func run(args []string, stdout, stderr io.Writer) int {
-	fmt.Fprintln(stderr, "iam-contractcheck event=start")
-	fail := func() int { fmt.Fprintln(stderr, "iam-contractcheck event=end status=invalid_config"); return 2 }
+	// Stderr events are best-effort and do not determine the command's exit code.
+	_, _ = fmt.Fprintln(stderr, "iam-contractcheck event=start")
+	fail := func() int {
+		_, _ = fmt.Fprintln(stderr, "iam-contractcheck event=end status=invalid_config")
+		return 2
+	}
 	flags := flag.NewFlagSet("iam-contractcheck", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	path := flags.String("fixture", "", "synthetic fixture path")
@@ -33,7 +37,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			fmt.Fprintln(stdout, "iam-contractcheck --fixture PATH --format text|json [--lookup file|fixed] [--clock fixture|system] | --version")
-			fmt.Fprintln(stderr, "iam-contractcheck event=end status=help")
+			_, _ = fmt.Fprintln(stderr, "iam-contractcheck event=end status=help")
 			return 0
 		}
 		return fail()
@@ -47,7 +51,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		if err != nil {
 			return fail()
 		}
-		fmt.Fprintln(stderr, "iam-contractcheck event=end status=version")
+		_, _ = fmt.Fprintln(stderr, "iam-contractcheck event=end status=version")
 		return 0
 	}
 	if *path == "" {
@@ -57,7 +61,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	if err != nil {
 		return fail()
 	}
-	defer file.Close()
+	// No buffered writes need to be flushed on closing this read-only fixture.
+	defer func() { _ = file.Close() }()
 	snapshot, observation, err := sessionlookup.Decode(file)
 	if err != nil {
 		return fail()
@@ -87,7 +92,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	} else if _, err := fmt.Fprintf(stdout, "state=%s reason=%s\n", decision.State, decision.Reason); err != nil {
 		return fail()
 	}
-	fmt.Fprintf(stderr, "iam-contractcheck event=end status=%s\n", decision.State)
+	_, _ = fmt.Fprintf(stderr, "iam-contractcheck event=end status=%s\n", decision.State)
 	if decision.State == "unavailable" {
 		return 3
 	}

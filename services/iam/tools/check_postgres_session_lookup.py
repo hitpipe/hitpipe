@@ -105,6 +105,8 @@ def main():
         environment["HITPIPE_IAM_TEST_ADMIN_DSN"] = f"postgres://postgres@{address}/{database}?sslmode=disable"
         environment["HITPIPE_IAM_TEST_DSN"] = f"postgres://hp_hit68_lookup@{address}/{database}?sslmode=disable"
         commands = [
+            ("diagnostic-errcheck", [args.go, "run", "github.com/kisielk/errcheck@v1.30.0",
+                                     "-excludeonly", "-ignoretests", "./cmd/iam-contractcheck"]),
             ("unit", [args.go, "test", "-p", "1", "-count=1", "./..."]),
             ("postgres-race", [args.go, "test", "-p", "1", "-tags=integration", "-race", "-count=1", "-v", "./..."]),
             ("vet", [args.go, "vet", "-p", "1", "-tags=integration", "./..."]),
