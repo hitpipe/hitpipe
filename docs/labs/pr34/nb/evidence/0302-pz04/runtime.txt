@@ -1,0 +1,6 @@
+revision=0d503a50fdf8ff632e0197519949a26a577b660a
+Python 3.12.11
+strace -- version 6.13
+Linux 6.12.54-linuxkit aarch64
+python -B -X dev diagnose.py --trials 50
+strace -f -yy -e trace=openat,read,close,newfstatat -P /lab/fixture/ready.json -P /lab/fixture/absent.json -o trace.txt python -B -X dev diagnose.py --trials 1 --directory /lab/fixture

@@ -1,0 +1,67 @@
+name: PR34 Stripe ingress quality
+on:
+  pull_request:
+    paths:
+      - deploy/edu/provider-demo/**
+      - docs/labs/pr34/nb/evidence/0302-pz04/**
+      - .github/workflows/pr34-nb-stripe-quality.yml
+  push:
+    branches:
+      - codex/HIT-163-stripe-quality
+      - codex/HIT-163-stripe-quality-negative
+      - codex/HIT-178-intake-diagnostics
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stripe-ingress:
+    name: Stripe ingress quality gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.11'
+      - name: Install pinned analyzer
+        run: python -m pip install ruff==0.15.7
+      - name: Run blocking Ruff rules
+        run: |
+          ruff --version
+          ruff check --isolated --target-version py312 \
+            --select E4,E7,E9,F,B,BLE001,SIM115,RET505,SIM105 \
+            deploy/edu/provider-demo/school_stripe_ingress.py
+      - name: Report complexity and magic values
+        run: |
+          ruff check --isolated --target-version py312 --exit-zero \
+            --select C90,PLR0912,PLR2004 \
+            deploy/edu/provider-demo/school_stripe_ingress.py
+      - name: Test Stripe ingress on Linux
+        working-directory: deploy/edu/provider-demo
+        run: python -B -m unittest -v test_school_stripe_ingress
+
+      - name: Check HIT-178 fault outcomes and diagnostic summary
+        if: hashFiles('docs/labs/pr34/nb/evidence/0302-pz04/test_diagnostics.py') != ''
+        working-directory: docs/labs/pr34/nb/evidence/0302-pz04
+        env:
+          PYTHONPATH: ${{ github.workspace }}/deploy/edu/provider-demo
+        run: python -B -X dev -m unittest -v test_diagnostics
+
+  extended:
+    name: Full provider-demo checks
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: stripe-ingress
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.11'
+      - name: Run all provider-demo tests
+        working-directory: deploy/edu/provider-demo
+        run: python -B -m unittest discover -v

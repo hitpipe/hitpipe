@@ -1,7 +1,7 @@
 """Relay one public Stripe webhook route to the dedicated school workspace."""
 
 import argparse
-from contextlib import closing, contextmanager
+from contextlib import closing, contextmanager, suppress
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -160,10 +160,8 @@ def make_server(address, connectors, public_host, intake):
         def handle(self):
             # An absolute deadline applies even when the peer trickles bytes.
             def abort():
-                try:
+                with suppress(OSError):
                     self.request.shutdown(socket.SHUT_RDWR)
-                except OSError:
-                    pass
 
             deadline = Timer(REQUEST_TIMEOUT, abort)
             deadline.daemon = True
