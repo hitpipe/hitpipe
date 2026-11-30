@@ -1,11 +1,11 @@
 """Exercise the single-workspace provider boundary without a real account."""
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from contextlib import closing
+from pathlib import Path
 
-from provider_egress import Application, CLICKUP, STRIPE, stripe_allowed
-
+from provider_egress import CLICKUP, STRIPE, Application, stripe_allowed
 
 BINDING = {
     "sourceAccount": "acct_abcd1234",
@@ -73,6 +73,24 @@ class EgressTests(unittest.TestCase):
                      "/v1/refunds?charge=ch_demo&charge=ch_other", "/v1/refunds?charge=ch_demo&limit=101",
                      "//api.evil.example/v1/account"):
             self.assertFalse(stripe_allowed(path, BINDING["sourcePrice"]), path)
+
+    def test_create_rejects_malformed_success_without_journal_write(self):
+        path = "/api/v2/list/200/task"
+        body = json.dumps({"name": "Fixture", "description": "Synthetic", "assignees": [300]}).encode()
+        calls = []
+
+        def fake_provider(url, _token, *, method, body):
+            calls.append((url, method, body))
+            return 201, {}, upstream
+
+        self.app.send = fake_provider
+        for upstream in (b'{"id":', b'[]'):
+            with self.subTest(upstream=upstream):
+                self.assertEqual(self.app.clickup_action("POST", path, body), (502, {}, b""))
+        self.assertEqual(calls, [(CLICKUP + path, "POST", body)] * 2)
+        self.assertEqual(self.app.clickup_action("GET", "/api/v2/task/fixture-id", b""), (404, {}, b""))
+        with closing(self.app.database()) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM created").fetchone(), (0,))
 
 
 if __name__ == "__main__":
