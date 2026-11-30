@@ -50,6 +50,7 @@ func (f *readFaultLookup) Lookup(_ context.Context, _ string) (sessionpolicy.Sna
 	}
 	// Keep objects reachable until the assertion so GC cannot hide a leak.
 	f.opened = append(f.opened, file)
+	defer file.Close()
 	reader := &readAfterFragment{file: file}
 	snapshot, _, err := fixtures.Decode(reader)
 	if reader.read == firstChunk && reader.injected && err != nil {
