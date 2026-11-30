@@ -21,6 +21,7 @@ FILES = 24
 FILE_SIZE = 2 * 1024 * 1024
 PROFILE_REUSES = 1000
 TRIALS = 100
+LOCK_STEPS = 200_000
 
 
 def transform(source):
@@ -69,6 +70,19 @@ def prepare(source):
     return reply["id"], reply["status"], tuple(reply["labels"])
 
 
+def lock_cost(guarded):
+    value = 0
+    if guarded:
+        lock = Lock()
+        for _ in range(LOCK_STEPS):
+            with lock:
+                value += 1
+    else:
+        for _ in range(LOCK_STEPS):
+            value += 1
+    return value
+
+
 def project(record):
     identifier, status, labels = record
     return json_data({"id": identifier, "status": status, "labels": labels})
@@ -108,6 +122,8 @@ def main():
 
     race = measure({"unguarded": lambda: shared_state(False), "locked": lambda: shared_state(True)},
                    {"unguarded": TRIALS, "locked": 0})
+    cost = measure({"plain": lambda: lock_cost(False), "locked": lambda: lock_cost(True)},
+                   {"plain": LOCK_STEPS, "locked": LOCK_STEPS})
     source = json_data({"id": "fixture", "status": "known", "labels": ["a", "b"], "items": list(range(300))})
     representation = prepare(source)
     expected = project(representation)
@@ -122,8 +138,8 @@ def main():
                                      "warmups": WARMUPS, "repeats": REPEATS, "input_count": FILES,
                                      "cpu_input_bytes": sum(map(len, batch)), "io_bytes": FILES * FILE_SIZE,
                                      "race_trials": TRIALS, "unguarded_errors": TRIALS, "locked_errors": 0,
-                                     "profile_reuses": PROFILE_REUSES},
-                      "cpu": cpu, "io": io, "race": race, "profile": profile}, indent=2))
+                                     "lock_steps": LOCK_STEPS, "profile_reuses": PROFILE_REUSES},
+                      "cpu": cpu, "io": io, "race": race, "lock_cost": cost, "profile": profile}, indent=2))
 
 
 if __name__ == "__main__":
