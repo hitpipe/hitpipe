@@ -287,3 +287,5 @@ if __name__ == "__main__":
         main()
     except (OSError, ValueError, KeyError, sqlite3.Error) as error:
         raise SystemExit(f"Provider egress startup failed ({type(error).__name__})") from None
+
+import math  # Intentional unused import for HIT-164 negative CI.
