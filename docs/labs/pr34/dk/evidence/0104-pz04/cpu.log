@@ -1,0 +1,37 @@
+2026-11-30T16:50:11+03:00
+6.03 5.08 3.71 1/2322 68274
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/execution -mode cpu -fixtures testdata
+mode=cpu go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+pool-2 chunk=0 range=[0,262144)
+pool-2 chunk=1 range=[262144,524288)
+pool-4 chunk=0 range=[0,131072)
+pool-4 chunk=1 range=[131072,262144)
+pool-4 chunk=2 range=[262144,393216)
+pool-4 chunk=3 range=[393216,524288)
+pool-20 chunk=0 range=[0,26214)
+pool-20 chunk=1 range=[26214,52428)
+pool-20 chunk=2 range=[52428,78643)
+pool-20 chunk=3 range=[78643,104857)
+pool-20 chunk=4 range=[104857,131072)
+pool-20 chunk=5 range=[131072,157286)
+pool-20 chunk=6 range=[157286,183500)
+pool-20 chunk=7 range=[183500,209715)
+pool-20 chunk=8 range=[209715,235929)
+pool-20 chunk=9 range=[235929,262144)
+pool-20 chunk=10 range=[262144,288358)
+pool-20 chunk=11 range=[288358,314572)
+pool-20 chunk=12 range=[314572,340787)
+pool-20 chunk=13 range=[340787,367001)
+pool-20 chunk=14 range=[367001,393216)
+pool-20 chunk=15 range=[393216,419430)
+pool-20 chunk=16 range=[419430,445644)
+pool-20 chunk=17 range=[445644,471859)
+pool-20 chunk=18 range=[471859,498073)
+pool-20 chunk=19 range=[498073,524288)
+loop raw=[67.384968ms 66.290458ms 63.848486ms 65.398499ms 64.184785ms 67.348342ms 66.892476ms] median=66.290458ms min=63.848486ms max=67.384968ms throughput=7908951/s speedup=1.000x
+pool-2 raw=[32.810635ms 34.863363ms 32.287401ms 40.798479ms 31.387319ms 32.64299ms 36.06614ms] median=32.810635ms min=31.387319ms max=40.798479ms throughput=15979209/s speedup=2.020x efficiency=1.010 sequential_estimate=-0.010 (outside model bounds)
+pool-4 raw=[18.312226ms 18.807723ms 22.3524ms 22.943627ms 16.841158ms 18.295586ms 25.665808ms] median=18.807723ms min=16.841158ms max=25.665808ms throughput=27876208/s speedup=3.525x efficiency=0.881 sequential_estimate=0.045
+pool-20 raw=[9.223134ms 7.040919ms 9.160815ms 7.231262ms 7.375268ms 9.683805ms 8.049018ms] median=8.049018ms min=7.040919ms max=9.683805ms throughput=65136890/s speedup=8.236x efficiency=0.412 sequential_estimate=0.075
+exact ordered state/reason equality: 524288 results per run
+first four: [{valid session_valid} {denied unknown_session} {denied revoked_session} {denied idle_expired}]
+exit=0
