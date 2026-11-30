@@ -16,3 +16,7 @@
 Наблюдения выполнены в контейнере Linux aarch64 с Python 3.12.11 и strace 6.13. Для повторения соберите образ из `python:3.12.11-slim` с пакетом Debian `strace`. Скопируйте файлы из этого каталога и Python-файлы `deploy/edu/provider-demo/` в отдельные доступные для записи каталоги контейнера, укажите путь второго каталога в `PYTHONPATH`. В контейнере с `--network none` выполните `sh record.sh` в первом каталоге. Сценарий пишет протоколы рядом с собой.
 
 Для первичного прогона использовался тот же `resource_probe.py`, вызов `python -B resource_probe.py all` и доработки ещё не было. Для PostgreSQL запустите из проверенной рабочей копии `sh docs/labs/pr34/nb/evidence/0104-pz03/postgres-check.sh`. Скрипту нужен объект Git `838e8b17e6bf8e6a392b154370948f7685a25d9e` со штатной миграцией, а также Docker. Контейнер БД создаётся без сетевого доступа и удаляется по окончании. [CR-001](https://github.com/hitpipe/hitpipe/blob/260326693405b28746a92e596fea52467582f506/docs/labs/pr34/CR-001.md).
+
+## Снимки для отчёта
+
+[Процесс](screenshot-01.jpg), [системные вызовы файла](screenshot-02.jpg), [контракт и код](screenshot-03.jpg), [дробное чтение](screenshot-04.jpg), [закрытие канала](screenshot-05.jpg), [поведение при отказе ресурса](screenshot-06.jpg).
