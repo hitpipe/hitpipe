@@ -24,3 +24,7 @@ python3 "$evidence/summarize.py" "$evidence/raw-series.json" > "$evidence/summar
 ```
 
 Для проверки без замеров в той же среде выполните `python -B -m unittest -v test_benchmark` из каталога доказательств и `python -B -m unittest -v test_school_stripe_ingress` из каталога адаптера. Для нового прогона сохраняйте отдельный протокол среды. Состояние кэша — тёплое после генерации, предварительного чтения и прогревов, принудительной очистки не было.
+
+## Снимки для отчёта
+
+[Версии CPU](screenshot-01.jpg), [замеры CPU](screenshot-02.jpg), [замеры I/O](screenshot-03.jpg), [воспроизведение гонки](screenshot-04.jpg), [стоимость исправлений](screenshot-05.jpg), [базовая линия](screenshot-06.jpg), [повторный замер](screenshot-07.jpg).
