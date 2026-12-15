@@ -1,0 +1,44 @@
+warning: Missing auto-load script at offset 0 in section .debug_gdb_scripts
+of file /out/release.
+Use `info auto-load python-scripts [REGEXP]' to list them.
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at runtime/rt0_linux_amd64.s:8
+8	runtime/rt0_linux_amd64.s: No such file or directory.
+Breakpoint 1 at 0x52ac45: file github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go, line 68.
+start processing-contractcheck offline
+[New Thread 1.1270]
+[New Thread 1.1271]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go:68
+68	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go: No such file or directory.
+#0  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go:68
+#1  0x000000000052a8de in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.readScenario (f=..., ~r0=..., ~r1=...) at github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go:45
+#2  0x000000000052a60f in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.Read (path=..., ~r0=..., ~r1=...) at github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go:34
+#3  0x000000000052ca06 in main.run (args=..., out=..., diagnostics=..., ~r0=...) at github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck/main.go:44
+#4  0x000000000052c67e in main.main () at github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck/main.go:22
+err = <optimized out>
+d = 0x117327516210
+body = <optimized out>
+$1 = (encoding/json.Decoder *) 0x117327516210
+$2 = (encoding/json.Decoder **) 0x1173274fb3c0
+Stack level 0, frame at 0x1173274fb3e8:
+ rip = 0x52ac45 in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input/input.go:68); saved rip = 0x52a8de
+ called by frame at 0x1173274fb450
+ source language unknown.
+ Arglist at 0x1173274fb390, args: b=..., out=..., ~r0=...
+ Locals at 0x1173274fb390, Previous frame's sp is 0x1173274fb3e8
+ Saved registers:
+  rip at 0x1173274fb3e0
+Dump of assembler code from 0x52ac45 to 0x52ac69:
+=> 0x000000000052ac45 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+549>:	48 8b 44 24 28     	mov    0x28(%rsp),%rax
+   0x000000000052ac4a <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+554>:	48 8b 5c 24 68     	mov    0x68(%rsp),%rbx
+   0x000000000052ac4f <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+559>:	48 8b 4c 24 70     	mov    0x70(%rsp),%rcx
+   0x000000000052ac54 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+564>:	e8 07 9a ff ff     	call   0x524660 <encoding/json.(*Decoder).Decode>
+   0x000000000052ac59 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+569>:	48 85 c0           	test   %rax,%rax
+   0x000000000052ac5c <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+572>:	74 38              	je     0x52ac96 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+630>
+   0x000000000052ac5e <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+574>:	b8 10 00 00 00     	mov    $0x10,%eax
+   0x000000000052ac63 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+579>:	48 8d 1d 6e 9b 13 00	lea    0x139b6e(%rip),%rbx        # 0x6647d8
+End of assembler dump.
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+[Inferior 1 (process 1) exited normally]

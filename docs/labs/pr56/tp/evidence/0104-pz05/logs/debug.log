@@ -1,0 +1,49 @@
+warning: File "/usr/local/go/src/runtime/runtime-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /usr/local/go/src/runtime/runtime-gdb.py
+line to your configuration file "/root/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/root/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x5b2425: file /src/internal/adapters/fixtures/input/input.go, line 68.
+start processing-contractcheck offline
+[New Thread 1.1246]
+[New Thread 1.1247]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at /src/internal/adapters/fixtures/input/input.go:68
+68		if err := d.Decode(out); err != nil {
+#0  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at /src/internal/adapters/fixtures/input/input.go:68
+#1  0x00000000005b200d in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.readScenario (f=..., ~r0=..., ~r1=...) at /src/internal/adapters/fixtures/input/input.go:45
+#2  0x00000000005b1aca in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.Read (path=..., ~r0=..., ~r1=...) at /src/internal/adapters/fixtures/input/input.go:34
+#3  0x00000000005b5911 in main.run (args=..., out=..., diagnostics=..., ~r0=...) at /src/cmd/processing-contractcheck/main.go:44
+#4  0x00000000005b50d9 in main.main () at /src/cmd/processing-contractcheck/main.go:22
+err = {tab = 0x42468f <runtime.mallocgcSmallScanNoHeader+495>, data = 0x4000803108}
+body = {array = 0x1429f6ca4500 "{\n  \"policy\": {\n    \"config_id\": \"config_synthetic\",\n    \"schema_version\": \"1.0\",\n    \"evaluator_version\": \"paid-order-v1\",\n    \"account_id\": \"acct_synthetic\",\n    \"connection_id\": \"connection_synthet"..., len = 1200, cap = 1280}
+d = 0x1429f6c8a210
+$1 = (encoding/json.Decoder *) 0x1429f6c8a210
+$2 = (encoding/json.Decoder **) 0x1429f6c6ec18
+Stack level 0, frame at 0x1429f6c6eca8:
+ rip = 0x5b2425 in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (/src/internal/adapters/fixtures/input/input.go:68); saved rip = 0x5b200d
+ called by frame at 0x1429f6c6ede8
+ source language unknown.
+ Arglist at 0x1429f6c6eb98, args: b=..., out=..., ~r0=...
+ Locals at 0x1429f6c6eb98, Previous frame's sp is 0x1429f6c6eca8
+ Saved registers:
+  rip at 0x1429f6c6eca0
+Dump of assembler code from 0x5b2425 to 0x5b2449:
+=> 0x00000000005b2425 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+741>:	48 8b 9c 24 20 01 00 00	mov    0x120(%rsp),%rbx
+   0x00000000005b242d <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+749>:	48 8b 8c 24 28 01 00 00	mov    0x128(%rsp),%rcx
+   0x00000000005b2435 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+757>:	48 8b 44 24 78     	mov    0x78(%rsp),%rax
+   0x00000000005b243a <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+762>:	e8 21 3e ff ff     	call   0x5a6260 <encoding/json.(*Decoder).Decode>
+   0x00000000005b243f <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+767>:	48 89 44 24 48     	mov    %rax,0x48(%rsp)
+   0x00000000005b2444 <github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode+772>:	48 89 5c 24 50     	mov    %rbx,0x50(%rsp)
+End of assembler dump.
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+[Inferior 1 (process 1) exited normally]

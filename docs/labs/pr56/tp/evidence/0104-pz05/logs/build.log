@@ -1,0 +1,17 @@
++ go version
+go version go1.27.2 linux/arm64
++ go env GOARCH GOOS
+amd64
+linux
++ uname -a
+Linux 77eae864b31e 6.12.54-linuxkit #1 SMP Tue Nov  4 21:21:47 UTC 2025 aarch64 GNU/Linux
++ head -1
++ gdb-multiarch --version
+GNU gdb (Debian 13.1-3) 13.1
++ qemu-x86_64 --version
++ head -1
+qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
++ go build '-gcflags=all=-N -l' -o /out/debug ./cmd/processing-contractcheck
++ go build -trimpath -o /out/release ./cmd/processing-contractcheck
++ file /out/debug /out/release
+/out/build.sh: line 9: file: command not found

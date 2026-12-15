@@ -1,0 +1,26 @@
+/out/debug: go1.27.2
+	path	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck
+	mod	github.com/hitpipe/hitpipe/services/processing	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-gcflags="all=-N -l"
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+/out/release: go1.27.2
+	path	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck
+	mod	github.com/hitpipe/hitpipe/services/processing	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+45ac93b0dad865b06e4b6dfbb31592aab7bc48a6f16e5cfb179e9b8a62a64da7  /out/bad.json
+0bc9bae0b129a73e0864e78405fcf1c6dd7798882dc40a9d8726df9c8c226009  /out/debug
+378ca5ebd8bd12e821e72a5849e16963f6bd0cbae1de28697ce4c2297c452eea  /out/release
+a49f14cfc29ec223528a95c5f07f8af48a63a70a9e5d77f5a05b3a9e4bc3dfb4  /out/fixed
+3fe7e4f2c8a3a94feac70d4de0f39b67c56bae19942cb23723dae3b44438eab0  /out/fixed-release
+  Machine:                           Advanced Micro Devices X86-64
