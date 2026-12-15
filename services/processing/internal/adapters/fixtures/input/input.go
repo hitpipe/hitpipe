@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"reflect"
+	"regexp"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -70,6 +71,11 @@ func StrictDecode(b []byte, out any) error {
 	}
 	return nil
 }
+
+// Go's fallback time parser normalizes offsets such as +00:60 to +01:00.
+// Check the original token before decoding it into a time.Time.
+var fixtureZone = regexp.MustCompile(`(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$`)
+
 func walk(d *json.Decoder, shape reflect.Type) error {
 	for shape != nil && shape.Kind() == reflect.Pointer {
 		shape = shape.Elem()
@@ -77,6 +83,9 @@ func walk(d *json.Decoder, shape reflect.Type) error {
 	t, err := d.Token()
 	if err != nil {
 		return err
+	}
+	if stamp, ok := t.(string); ok && shape == reflect.TypeFor[time.Time]() && !fixtureZone.MatchString(stamp) {
+		return errors.New("invalid timestamp offset")
 	}
 	delim, ok := t.(json.Delim)
 	if !ok {
