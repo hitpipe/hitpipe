@@ -1,0 +1,852 @@
+WORK=/tmp/go-build97020955
+mkdir -p $WORK/b006/
+mkdir -p $WORK/b008/
+echo '# import config' > $WORK/b006/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b006/_pkg_.a -trimpath "$WORK/b006=>" -p internal/goarch -lang=go1.27 -std -complete -buildid 8RC-HyLBlRODLjmyabfF/8RC-HyLBlRODLjmyabfF -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b006/importcfg -pack /usr/local/go/src/internal/goarch/goarch.go /usr/local/go/src/internal/goarch/goarch_amd64.go /usr/local/go/src/internal/goarch/zgoarch_amd64.go
+echo '# import config' > $WORK/b008/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b008/_pkg_.a -trimpath "$WORK/b008=>" -p internal/unsafeheader -lang=go1.27 -std -complete -buildid G_iOPe6wJIH1jMQNdu7J/G_iOPe6wJIH1jMQNdu7J -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b008/importcfg -pack /usr/local/go/src/internal/unsafeheader/unsafeheader.go
+go tool buildid -w $WORK/b006/_pkg_.a # internal
+go tool buildid -w $WORK/b008/_pkg_.a # internal
+cp $WORK/b006/_pkg_.a /root/.cache/go-build/19/19ad78a7702da793463a7cc27ecdb2ac16ecd68ddbb0368e814a33626c2d86d0-d # internal
+cp $WORK/b008/_pkg_.a /root/.cache/go-build/4d/4dc91ee9c2c8a0dd4fb3600d42c2ee7c219b3e5c9769562ef188972d13e2253a-d # internal
+mkdir -p $WORK/b011/
+mkdir -p $WORK/b005/
+echo -n > $WORK/b005/go_asm.h # internal
+cd /usr/local/go/src/internal/abi
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/abi -trimpath "$WORK/b005=>" -I $WORK/b005/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b005/symabis ./abi_test.s ./stub.s
+echo -n > $WORK/b011/go_asm.h # internal
+cd /usr/local/go/src/internal/cpu
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/cpu -trimpath "$WORK/b011=>" -I $WORK/b011/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b011/symabis ./cpu.s ./cpu_x86.s
+cat >/tmp/go-build97020955/b005/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+echo '# import config' > $WORK/b011/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b011/_pkg_.a -trimpath "$WORK/b011=>" -p internal/cpu -lang=go1.27 -std -buildid -f_pZqcq6NN9pREhUfTo/-f_pZqcq6NN9pREhUfTo -goversion go1.27.2 -symabis $WORK/b011/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b011/importcfg -pack -asmhdr $WORK/b011/go_asm.h /usr/local/go/src/internal/cpu/cpu.go /usr/local/go/src/internal/cpu/cpu_x86.go /usr/local/go/src/internal/cpu/cpu_x86_other.go /usr/local/go/src/internal/cpu/datacache_x86.go
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b005/_pkg_.a -trimpath "$WORK/b005=>" -p internal/abi -lang=go1.27 -std -buildid X5WxmTLV2l_0QfurThU3/X5WxmTLV2l_0QfurThU3 -goversion go1.27.2 -symabis $WORK/b005/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b005/importcfg -pack -asmhdr $WORK/b005/go_asm.h /usr/local/go/src/internal/abi/abi.go /usr/local/go/src/internal/abi/abi_amd64.go /usr/local/go/src/internal/abi/bounds.go /usr/local/go/src/internal/abi/compiletype.go /usr/local/go/src/internal/abi/escape.go /usr/local/go/src/internal/abi/funcpc.go /usr/local/go/src/internal/abi/iface.go /usr/local/go/src/internal/abi/map.go /usr/local/go/src/internal/abi/rangefuncconsts.go /usr/local/go/src/internal/abi/runtime.go /usr/local/go/src/internal/abi/stack.go /usr/local/go/src/internal/abi/switch.go /usr/local/go/src/internal/abi/symtab.go /usr/local/go/src/internal/abi/type.go
+cd /usr/local/go/src/internal/cpu
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/cpu -trimpath "$WORK/b011=>" -I $WORK/b011/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b011/cpu.o ./cpu.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/cpu -trimpath "$WORK/b011=>" -I $WORK/b011/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b011/cpu_x86.o ./cpu_x86.s
+go tool pack r $WORK/b011/_pkg_.a $WORK/b011/cpu.o $WORK/b011/cpu_x86.o # internal
+go tool buildid -w $WORK/b011/_pkg_.a # internal
+cp $WORK/b011/_pkg_.a /root/.cache/go-build/7a/7a3a6ef0d918fd93376d851f8e99385ca61da8123d62f7d6653db758f18ccd15-d # internal
+mkdir -p $WORK/b010/
+echo -n > $WORK/b010/go_asm.h # internal
+cd /usr/local/go/src/internal/bytealg
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b010/symabis ./compare_amd64.s ./count_amd64.s ./equal_amd64.s ./index_amd64.s ./indexbyte_amd64.s
+cat >/tmp/go-build97020955/b010/importcfg << 'EOF' # internal
+# import config
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b010/_pkg_.a -trimpath "$WORK/b010=>" -p internal/bytealg -lang=go1.27 -std -buildid Y7IxtaJMUwl_d2K3ifCU/Y7IxtaJMUwl_d2K3ifCU -goversion go1.27.2 -symabis $WORK/b010/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b010/importcfg -pack -asmhdr $WORK/b010/go_asm.h /usr/local/go/src/internal/bytealg/bytealg.go /usr/local/go/src/internal/bytealg/compare_native.go /usr/local/go/src/internal/bytealg/count_native.go /usr/local/go/src/internal/bytealg/equal_generic.go /usr/local/go/src/internal/bytealg/equal_native.go /usr/local/go/src/internal/bytealg/index_amd64.go /usr/local/go/src/internal/bytealg/index_native.go /usr/local/go/src/internal/bytealg/indexbyte_native.go /usr/local/go/src/internal/bytealg/lastindexbyte_generic.go
+cd /usr/local/go/src/internal/bytealg
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b010/compare_amd64.o ./compare_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b010/count_amd64.o ./count_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b010/equal_amd64.o ./equal_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b010/index_amd64.o ./index_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/bytealg -trimpath "$WORK/b010=>" -I $WORK/b010/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b010/indexbyte_amd64.o ./indexbyte_amd64.s
+go tool pack r $WORK/b010/_pkg_.a $WORK/b010/compare_amd64.o $WORK/b010/count_amd64.o $WORK/b010/equal_amd64.o $WORK/b010/index_amd64.o $WORK/b010/indexbyte_amd64.o # internal
+go tool buildid -w $WORK/b010/_pkg_.a # internal
+cp $WORK/b010/_pkg_.a /root/.cache/go-build/61/613fe7f2c172cf28b02e2537252fbad4fed407713c8c0b5d4a89656a0450e259-d # internal
+mkdir -p $WORK/b012/
+echo '# import config' > $WORK/b012/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b012/_pkg_.a -trimpath "$WORK/b012=>" -p internal/byteorder -lang=go1.27 -std -complete -buildid 1LjnRe9f7aGISOB_ijF3/1LjnRe9f7aGISOB_ijF3 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b012/importcfg -pack /usr/local/go/src/internal/byteorder/byteorder.go
+go tool buildid -w $WORK/b012/_pkg_.a # internal
+cp $WORK/b012/_pkg_.a /root/.cache/go-build/d8/d8b9414bf5b71df98871c6672c214b6e4ee47084e2d7f4f07f544f6b8f069638-d # internal
+mkdir -p $WORK/b013/
+echo -n > $WORK/b013/go_asm.h # internal
+cd /usr/local/go/src/internal/chacha8rand
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/chacha8rand -trimpath "$WORK/b013=>" -I $WORK/b013/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b013/symabis ./chacha8_amd64.s
+cat >/tmp/go-build97020955/b013/importcfg << 'EOF' # internal
+# import config
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b013/_pkg_.a -trimpath "$WORK/b013=>" -p internal/chacha8rand -lang=go1.27 -std -buildid HkfJ33v4MK_VD8YZmykI/HkfJ33v4MK_VD8YZmykI -goversion go1.27.2 -symabis $WORK/b013/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b013/importcfg -pack -asmhdr $WORK/b013/go_asm.h /usr/local/go/src/internal/chacha8rand/chacha8.go /usr/local/go/src/internal/chacha8rand/chacha8_generic.go
+cd /usr/local/go/src/internal/abi
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/abi -trimpath "$WORK/b005=>" -I $WORK/b005/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b005/abi_test.o ./abi_test.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/abi -trimpath "$WORK/b005=>" -I $WORK/b005/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b005/stub.o ./stub.s
+go tool pack r $WORK/b005/_pkg_.a $WORK/b005/abi_test.o $WORK/b005/stub.o # internal
+go tool buildid -w $WORK/b005/_pkg_.a # internal
+cp $WORK/b005/_pkg_.a /root/.cache/go-build/3a/3a5a795000b2943bbc2adae293dbd419a9b9f0673b6741210a5a0167e09555aa-d # internal
+mkdir -p $WORK/b014/
+echo '# import config' > $WORK/b014/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b014/_pkg_.a -trimpath "$WORK/b014=>" -p internal/coverage/rtcov -lang=go1.27 -std -complete -buildid Tu9xKqZlW6NcTsElKsLq/Tu9xKqZlW6NcTsElKsLq -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b014/importcfg -pack /usr/local/go/src/internal/coverage/rtcov/rtcov.go
+cd /usr/local/go/src/internal/chacha8rand
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/chacha8rand -trimpath "$WORK/b013=>" -I $WORK/b013/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b013/chacha8_amd64.o ./chacha8_amd64.s
+go tool pack r $WORK/b013/_pkg_.a $WORK/b013/chacha8_amd64.o # internal
+go tool buildid -w $WORK/b013/_pkg_.a # internal
+cp $WORK/b013/_pkg_.a /root/.cache/go-build/ff/ffb60205632b2ddc09ea30a0d88550bcf4280c410ac04d1e1534d3f75f37b948-d # internal
+mkdir -p $WORK/b015/
+echo '# import config' > $WORK/b015/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b015/_pkg_.a -trimpath "$WORK/b015=>" -p internal/godebugs -lang=go1.27 -std -complete -buildid M4H322O6vqSZ77P9IxNL/M4H322O6vqSZ77P9IxNL -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b015/importcfg -pack /usr/local/go/src/internal/godebugs/table.go
+go tool buildid -w $WORK/b014/_pkg_.a # internal
+cp $WORK/b014/_pkg_.a /root/.cache/go-build/c0/c0b1f96180ca4e5783c8fd73602cb4b708dc37d5b307536aed3a885cf86af937-d # internal
+mkdir -p $WORK/b016/
+echo '# import config' > $WORK/b016/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b016/_pkg_.a -trimpath "$WORK/b016=>" -p internal/goexperiment -lang=go1.27 -std -complete -buildid Jio_sI_Ypk1tYH_iw0EO/Jio_sI_Ypk1tYH_iw0EO -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b016/importcfg -pack /usr/local/go/src/internal/goexperiment/exp_arenas_off.go /usr/local/go/src/internal/goexperiment/exp_boringcrypto_off.go /usr/local/go/src/internal/goexperiment/exp_cgocheck2_off.go /usr/local/go/src/internal/goexperiment/exp_dwarf5_on.go /usr/local/go/src/internal/goexperiment/exp_fieldtrack_off.go /usr/local/go/src/internal/goexperiment/exp_greenteagc_on.go /usr/local/go/src/internal/goexperiment/exp_heapminimum512kib_off.go /usr/local/go/src/internal/goexperiment/exp_jsonv2_on.go /usr/local/go/src/internal/goexperiment/exp_loopvar_off.go /usr/local/go/src/internal/goexperiment/exp_mapsplitgroup_off.go /usr/local/go/src/internal/goexperiment/exp_newinliner_off.go /usr/local/go/src/internal/goexperiment/exp_preemptibleloops_off.go /usr/local/go/src/internal/goexperiment/exp_randomizedheapbase64_on.go /usr/local/go/src/internal/goexperiment/exp_regabiargs_on.go /usr/local/go/src/internal/goexperiment/exp_regabiwrappers_on.go /usr/local/go/src/internal/goexperiment/exp_runtimefreegc_off.go /usr/local/go/src/internal/goexperiment/exp_runtimesecret_off.go /usr/local/go/src/internal/goexperiment/exp_simd_off.go /usr/local/go/src/internal/goexperiment/exp_sizespecializedmalloc_on.go /usr/local/go/src/internal/goexperiment/exp_staticlockranking_off.go /usr/local/go/src/internal/goexperiment/flags.go
+go tool buildid -w $WORK/b016/_pkg_.a # internal
+go tool buildid -w $WORK/b015/_pkg_.a # internal
+cp $WORK/b016/_pkg_.a /root/.cache/go-build/d0/d036b03a903c8beaf4ebb446ca4bf55e2b76d5ea6aa07b402205505400824584-d # internal
+mkdir -p $WORK/b017/
+cp $WORK/b015/_pkg_.a /root/.cache/go-build/a2/a2477cdd44490c2dbec951acf4c9266892db49156268ff0edf9c3629f794f1bf-d # internal
+mkdir -p $WORK/b018/
+echo '# import config' > $WORK/b017/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b017/_pkg_.a -trimpath "$WORK/b017=>" -p internal/goos -lang=go1.27 -std -complete -buildid h7sktS3ceIt7OSXjdItz/h7sktS3ceIt7OSXjdItz -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b017/importcfg -pack /usr/local/go/src/internal/goos/goos.go /usr/local/go/src/internal/goos/unix.go /usr/local/go/src/internal/goos/zgoos_linux.go
+echo '# import config' > $WORK/b018/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b018/_pkg_.a -trimpath "$WORK/b018=>" -p internal/profilerecord -lang=go1.27 -std -complete -buildid kbbel1_k2Fn88Rv3tdrj/kbbel1_k2Fn88Rv3tdrj -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b018/importcfg -pack /usr/local/go/src/internal/profilerecord/profilerecord.go
+go tool buildid -w $WORK/b017/_pkg_.a # internal
+cp $WORK/b017/_pkg_.a /root/.cache/go-build/e6/e6f4979002feb2493c2a3e7c1b78944415030fb5c811525dc6424de2b1410be5-d # internal
+mkdir -p $WORK/b019/
+echo -n > $WORK/b019/go_asm.h # internal
+cd /usr/local/go/src/internal/runtime/atomic
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/atomic -trimpath "$WORK/b019=>" -I $WORK/b019/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b019/symabis ./atomic_amd64.s
+go tool buildid -w $WORK/b018/_pkg_.a # internal
+cp $WORK/b018/_pkg_.a /root/.cache/go-build/89/89b93cdaa5fd5e42e71d8f653df8d6ce3bef0d534b637b0f0ed1f7ddbee47efe-d # internal
+mkdir -p $WORK/b021/
+echo -n > $WORK/b021/go_asm.h # internal
+cd /usr/local/go/src/internal/runtime/syscall/linux
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/syscall/linux -trimpath "$WORK/b021=>" -I $WORK/b021/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b021/symabis ./asm_linux_amd64.s
+cat >/tmp/go-build97020955/b019/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b019/_pkg_.a -trimpath "$WORK/b019=>" -p internal/runtime/atomic -lang=go1.27 -std -buildid SxO2UT18fsFuO70VrqXN/SxO2UT18fsFuO70VrqXN -goversion go1.27.2 -symabis $WORK/b019/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b019/importcfg -pack -asmhdr $WORK/b019/go_asm.h /usr/local/go/src/internal/runtime/atomic/atomic_amd64.go /usr/local/go/src/internal/runtime/atomic/doc.go /usr/local/go/src/internal/runtime/atomic/linkname.go /usr/local/go/src/internal/runtime/atomic/stubs.go /usr/local/go/src/internal/runtime/atomic/types.go /usr/local/go/src/internal/runtime/atomic/types_64bit.go /usr/local/go/src/internal/runtime/atomic/unaligned.go /usr/local/go/src/internal/runtime/atomic/xchg8.go
+cat >/tmp/go-build97020955/b021/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b021/_pkg_.a -trimpath "$WORK/b021=>" -p internal/runtime/syscall/linux -lang=go1.27 -std -buildid Po0ItLwIvaS9pcg0A4bW/Po0ItLwIvaS9pcg0A4bW -goversion go1.27.2 -symabis $WORK/b021/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b021/importcfg -pack -asmhdr $WORK/b021/go_asm.h /usr/local/go/src/internal/runtime/syscall/linux/defs_linux.go /usr/local/go/src/internal/runtime/syscall/linux/defs_linux_amd64.go /usr/local/go/src/internal/runtime/syscall/linux/syscall_linux.go
+cd /usr/local/go/src/internal/runtime/syscall/linux
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/syscall/linux -trimpath "$WORK/b021=>" -I $WORK/b021/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b021/asm_linux_amd64.o ./asm_linux_amd64.s
+go tool pack r $WORK/b021/_pkg_.a $WORK/b021/asm_linux_amd64.o # internal
+go tool buildid -w $WORK/b021/_pkg_.a # internal
+cp $WORK/b021/_pkg_.a /root/.cache/go-build/e3/e35cd69323e539f10749082867f348c1d12a310daedbe2786f8e50408e455fa6-d # internal
+mkdir -p $WORK/b023/
+echo '# import config' > $WORK/b023/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b023/_pkg_.a -trimpath "$WORK/b023=>" -p math/bits -lang=go1.27 -std -complete -buildid T51-bUqJmEyGh0SOL83n/T51-bUqJmEyGh0SOL83n -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b023/importcfg -pack /usr/local/go/src/math/bits/bits.go /usr/local/go/src/math/bits/bits_errors.go /usr/local/go/src/math/bits/bits_tables.go
+cd /usr/local/go/src/internal/runtime/atomic
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/atomic -trimpath "$WORK/b019=>" -I $WORK/b019/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b019/atomic_amd64.o ./atomic_amd64.s
+go tool pack r $WORK/b019/_pkg_.a $WORK/b019/atomic_amd64.o # internal
+go tool buildid -w $WORK/b019/_pkg_.a # internal
+cp $WORK/b019/_pkg_.a /root/.cache/go-build/22/222013d1f59168cc8725382f69cc4e8eae5cac265e514f51e6cabd59333c2cf7-d # internal
+mkdir -p $WORK/b024/
+cat >/tmp/go-build97020955/b024/importcfg << 'EOF' # internal
+# import config
+packagefile internal/runtime/atomic=/tmp/go-build97020955/b019/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b024/_pkg_.a -trimpath "$WORK/b024=>" -p internal/runtime/exithook -lang=go1.27 -std -complete -buildid iK6Ze3Pglithu2bZAzEP/iK6Ze3Pglithu2bZAzEP -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b024/importcfg -pack /usr/local/go/src/internal/runtime/exithook/hooks.go
+go tool buildid -w $WORK/b023/_pkg_.a # internal
+cp $WORK/b023/_pkg_.a /root/.cache/go-build/b9/b91bcdf92b1b2689ebd626ebcd519737e9bf04d24f0004695c928511a4313c40-d # internal
+mkdir -p $WORK/b022/
+cat >/tmp/go-build97020955/b022/importcfg << 'EOF' # internal
+# import config
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b022/_pkg_.a -trimpath "$WORK/b022=>" -p internal/strconv -lang=go1.27 -std -complete -buildid 3gl9j_I5nIUZxOxJ1cx5/3gl9j_I5nIUZxOxJ1cx5 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b022/importcfg -pack /usr/local/go/src/internal/strconv/atob.go /usr/local/go/src/internal/strconv/atoc.go /usr/local/go/src/internal/strconv/atof.go /usr/local/go/src/internal/strconv/atoi.go /usr/local/go/src/internal/strconv/ctoa.go /usr/local/go/src/internal/strconv/decimal.go /usr/local/go/src/internal/strconv/deps.go /usr/local/go/src/internal/strconv/ftoa.go /usr/local/go/src/internal/strconv/itoa.go /usr/local/go/src/internal/strconv/pow10tab.go /usr/local/go/src/internal/strconv/uscale.go
+go tool buildid -w $WORK/b024/_pkg_.a # internal
+cp $WORK/b024/_pkg_.a /root/.cache/go-build/d9/d96c488bdb74eeb95d67a8997fb339c51177883e85e8032874cf7535e318893b-d # internal
+mkdir -p $WORK/b025/
+cat >/tmp/go-build97020955/b025/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b025/_pkg_.a -trimpath "$WORK/b025=>" -p internal/runtime/gc -lang=go1.27 -std -complete -buildid SJJtQMUBJ1s1EkGN7K7w/SJJtQMUBJ1s1EkGN7K7w -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b025/importcfg -pack /usr/local/go/src/internal/runtime/gc/malloc.go /usr/local/go/src/internal/runtime/gc/scan.go /usr/local/go/src/internal/runtime/gc/sizeclasses.go
+go tool buildid -w $WORK/b025/_pkg_.a # internal
+cp $WORK/b025/_pkg_.a /root/.cache/go-build/ea/ea2161f51a951e929b3ad88ae805737552ade2d9e8c750324889ac4555930d49-d # internal
+mkdir -p $WORK/b027/
+echo -n > $WORK/b027/go_asm.h # internal
+cd /usr/local/go/src/internal/runtime/sys
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/sys -trimpath "$WORK/b027=>" -I $WORK/b027/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b027/symabis ./empty.s
+cat >/tmp/go-build97020955/b027/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/goos=/tmp/go-build97020955/b017/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b027/_pkg_.a -trimpath "$WORK/b027=>" -p internal/runtime/sys -lang=go1.27 -std -buildid 0BHRpOCp_GJwI-6F-bY3/0BHRpOCp_GJwI-6F-bY3 -goversion go1.27.2 -symabis $WORK/b027/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b027/importcfg -pack -asmhdr $WORK/b027/go_asm.h /usr/local/go/src/internal/runtime/sys/consts.go /usr/local/go/src/internal/runtime/sys/consts_norace.go /usr/local/go/src/internal/runtime/sys/intrinsics.go /usr/local/go/src/internal/runtime/sys/nih.go /usr/local/go/src/internal/runtime/sys/no_dit.go /usr/local/go/src/internal/runtime/sys/sys.go /usr/local/go/src/internal/runtime/sys/zversion.go
+cd /usr/local/go/src/internal/runtime/sys
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/sys -trimpath "$WORK/b027=>" -I $WORK/b027/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b027/empty.o ./empty.s
+go tool pack r $WORK/b027/_pkg_.a $WORK/b027/empty.o # internal
+go tool buildid -w $WORK/b027/_pkg_.a # internal
+cp $WORK/b027/_pkg_.a /root/.cache/go-build/4f/4fc6cadbab20987f17e1565b490959f35addaa45d8a775cce31b05d5e0943ace-d # internal
+mkdir -p $WORK/b026/
+echo -n > $WORK/b026/go_asm.h # internal
+cd /usr/local/go/src/internal/runtime/gc/scan
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/gc/scan -trimpath "$WORK/b026=>" -I $WORK/b026/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b026/symabis ./expand_amd64.s ./filter_amd64.s ./scan_amd64.s
+cat >/tmp/go-build97020955/b026/importcfg << 'EOF' # internal
+# import config
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/runtime/gc=/tmp/go-build97020955/b025/_pkg_.a
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b026/_pkg_.a -trimpath "$WORK/b026=>" -p internal/runtime/gc/scan -lang=go1.27 -std -buildid WtzsQM0QSR0flzpO-Nle/WtzsQM0QSR0flzpO-Nle -goversion go1.27.2 -symabis $WORK/b026/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b026/importcfg -pack -asmhdr $WORK/b026/go_asm.h /usr/local/go/src/internal/runtime/gc/scan/expand_amd64.go /usr/local/go/src/internal/runtime/gc/scan/expand_reference.go /usr/local/go/src/internal/runtime/gc/scan/filter.go /usr/local/go/src/internal/runtime/gc/scan/filter_amd64.go /usr/local/go/src/internal/runtime/gc/scan/scan_amd64.go /usr/local/go/src/internal/runtime/gc/scan/scan_go.go /usr/local/go/src/internal/runtime/gc/scan/scan_reference.go
+cd /usr/local/go/src/internal/runtime/gc/scan
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/gc/scan -trimpath "$WORK/b026=>" -I $WORK/b026/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b026/expand_amd64.o ./expand_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/gc/scan -trimpath "$WORK/b026=>" -I $WORK/b026/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b026/filter_amd64.o ./filter_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/gc/scan -trimpath "$WORK/b026=>" -I $WORK/b026/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b026/scan_amd64.o ./scan_amd64.s
+go tool pack r $WORK/b026/_pkg_.a $WORK/b026/expand_amd64.o $WORK/b026/filter_amd64.o $WORK/b026/scan_amd64.o # internal
+go tool buildid -w $WORK/b026/_pkg_.a # internal
+cp $WORK/b026/_pkg_.a /root/.cache/go-build/7d/7d061eaeca6cdc0f3eec5decfcdc0eaead3b3f503e4d674eaed3a8d519ba7b6b-d # internal
+mkdir -p $WORK/b029/
+echo '# import config' > $WORK/b029/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b029/_pkg_.a -trimpath "$WORK/b029=>" -p internal/asan -lang=go1.27 -std -complete -buildid EkvFBBgE6y6zaVyWEXro/EkvFBBgE6y6zaVyWEXro -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b029/importcfg -pack /usr/local/go/src/internal/asan/doc.go /usr/local/go/src/internal/asan/noasan.go
+go tool buildid -w $WORK/b029/_pkg_.a # internal
+cp $WORK/b029/_pkg_.a /root/.cache/go-build/45/4584b2aabb3f98c262d00e3e0db10a5c682d6e710b664c2e18d6e68f9827df24-d # internal
+mkdir -p $WORK/b030/
+echo '# import config' > $WORK/b030/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b030/_pkg_.a -trimpath "$WORK/b030=>" -p internal/msan -lang=go1.27 -std -complete -buildid VmTEmsisn_gzEwfAGv20/VmTEmsisn_gzEwfAGv20 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b030/importcfg -pack /usr/local/go/src/internal/msan/doc.go /usr/local/go/src/internal/msan/nomsan.go
+go tool buildid -w $WORK/b030/_pkg_.a # internal
+cp $WORK/b030/_pkg_.a /root/.cache/go-build/58/5843a1824181a837d60fc4220986691cc10508eb85e81fb7047616c70185818c-d # internal
+mkdir -p $WORK/b031/
+cat >/tmp/go-build97020955/b031/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b031/_pkg_.a -trimpath "$WORK/b031=>" -p internal/race -lang=go1.27 -std -complete -buildid 46kzysY-UPAYoLsxSVp_/46kzysY-UPAYoLsxSVp_ -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b031/importcfg -pack /usr/local/go/src/internal/race/doc.go /usr/local/go/src/internal/race/norace.go
+go tool buildid -w $WORK/b022/_pkg_.a # internal
+cp $WORK/b022/_pkg_.a /root/.cache/go-build/b4/b46058c8371d5feaba9e92ac980a09d4a61c18eddad6e8416b06e2ffdfeff137-d # internal
+mkdir -p $WORK/b020/
+cat >/tmp/go-build97020955/b020/importcfg << 'EOF' # internal
+# import config
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/runtime/syscall/linux=/tmp/go-build97020955/b021/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b020/_pkg_.a -trimpath "$WORK/b020=>" -p internal/runtime/cgroup -lang=go1.27 -std -complete -buildid AzW6Q7jf7aMAE7-hFVh1/AzW6Q7jf7aMAE7-hFVh1 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b020/importcfg -pack /usr/local/go/src/internal/runtime/cgroup/cgroup.go /usr/local/go/src/internal/runtime/cgroup/cgroup_linux.go /usr/local/go/src/internal/runtime/cgroup/line_reader.go /usr/local/go/src/internal/runtime/cgroup/runtime.go
+go tool buildid -w $WORK/b031/_pkg_.a # internal
+cp $WORK/b031/_pkg_.a /root/.cache/go-build/1d/1da9c72c8484569003f9d6a7ec0df3fc7e832f36e7c61821f85150e2f9662be1-d # internal
+mkdir -p $WORK/b032/
+cat >/tmp/go-build97020955/b032/importcfg << 'EOF' # internal
+# import config
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b032/_pkg_.a -trimpath "$WORK/b032=>" -p internal/runtime/math -lang=go1.27 -std -complete -buildid qfe4hUv4uSelZP1ogegD/qfe4hUv4uSelZP1ogegD -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b032/importcfg -pack /usr/local/go/src/internal/runtime/math/math.go
+go tool buildid -w $WORK/b032/_pkg_.a # internal
+cp $WORK/b032/_pkg_.a /root/.cache/go-build/22/22967e94fb30e3b839146cbbbd187d85909049396df67e3675f9cd298c338a7b-d # internal
+mkdir -p $WORK/b028/
+echo -n > $WORK/b028/go_asm.h # internal
+cd /usr/local/go/src/internal/runtime/maps
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/maps -trimpath "$WORK/b028=>" -I $WORK/b028/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b028/symabis ./memhash_amd64.s ./memhash_nosimd_amd64.s
+cat >/tmp/go-build97020955/b028/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/asan=/tmp/go-build97020955/b029/_pkg_.a
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/goexperiment=/tmp/go-build97020955/b016/_pkg_.a
+packagefile internal/msan=/tmp/go-build97020955/b030/_pkg_.a
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile internal/runtime/math=/tmp/go-build97020955/b032/_pkg_.a
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b028/_pkg_.a -trimpath "$WORK/b028=>" -p internal/runtime/maps -lang=go1.27 -std -buildid e505GAm6oaSrdFmnJmPr/e505GAm6oaSrdFmnJmPr -goversion go1.27.2 -symabis $WORK/b028/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b028/importcfg -pack -asmhdr $WORK/b028/go_asm.h /usr/local/go/src/internal/runtime/maps/group.go /usr/local/go/src/internal/runtime/maps/map.go /usr/local/go/src/internal/runtime/maps/memhash_aes.go /usr/local/go/src/internal/runtime/maps/memhash_aes_asm.go /usr/local/go/src/internal/runtime/maps/memhash_align_check.go /usr/local/go/src/internal/runtime/maps/runtime.go /usr/local/go/src/internal/runtime/maps/runtime_alg.go /usr/local/go/src/internal/runtime/maps/runtime_fast32.go /usr/local/go/src/internal/runtime/maps/runtime_fast64.go /usr/local/go/src/internal/runtime/maps/runtime_faststr.go /usr/local/go/src/internal/runtime/maps/runtime_hash64.go /usr/local/go/src/internal/runtime/maps/table.go /usr/local/go/src/internal/runtime/maps/table_debug.go
+go tool buildid -w $WORK/b020/_pkg_.a # internal
+cp $WORK/b020/_pkg_.a /root/.cache/go-build/7f/7ff5c85bde61f5e5657a01976053b9f88861bb3645ce5fa9d50a273dd1a951a7-d # internal
+mkdir -p $WORK/b033/
+echo '# import config' > $WORK/b033/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b033/_pkg_.a -trimpath "$WORK/b033=>" -p internal/runtime/pprof/label -lang=go1.27 -std -complete -buildid e2vopCDqxIek9YQtBijv/e2vopCDqxIek9YQtBijv -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b033/importcfg -pack /usr/local/go/src/internal/runtime/pprof/label/labelset.go
+go tool buildid -w $WORK/b033/_pkg_.a # internal
+cp $WORK/b033/_pkg_.a /root/.cache/go-build/5a/5a37c19e5add8d04ae0838717b679e14e1e4443c76a0ca51cedf15f75651b9ac-d # internal
+mkdir -p $WORK/b034/
+cat >/tmp/go-build97020955/b034/importcfg << 'EOF' # internal
+# import config
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b034/_pkg_.a -trimpath "$WORK/b034=>" -p internal/stringslite -lang=go1.27 -std -complete -buildid daQNXbpJ2_hiHxgjpQNC/daQNXbpJ2_hiHxgjpQNC -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b034/importcfg -pack /usr/local/go/src/internal/stringslite/strings.go
+go tool buildid -w $WORK/b034/_pkg_.a # internal
+cp $WORK/b034/_pkg_.a /root/.cache/go-build/c0/c0d7e006da48c81497f6fa157b6346df1bad826f2457022669dfe321424202c1-d # internal
+mkdir -p $WORK/b035/
+echo '# import config' > $WORK/b035/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b035/_pkg_.a -trimpath "$WORK/b035=>" -p internal/trace/tracev2 -lang=go1.27 -std -complete -buildid 4lagkxbHvTyUt_y9DVIu/4lagkxbHvTyUt_y9DVIu -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b035/importcfg -pack /usr/local/go/src/internal/trace/tracev2/doc.go /usr/local/go/src/internal/trace/tracev2/events.go /usr/local/go/src/internal/trace/tracev2/spec.go
+go tool buildid -w $WORK/b035/_pkg_.a # internal
+cp $WORK/b035/_pkg_.a /root/.cache/go-build/83/8316131f4fd6109eddc0407f857c5c8f1edb10ec54c982c56f382bac3e2da1e1-d # internal
+mkdir -p $WORK/b037/
+echo '# import config' > $WORK/b037/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b037/_pkg_.a -trimpath "$WORK/b037=>" -p cmp -lang=go1.27 -std -complete -buildid VJ4T13H_Rvu4IR4tSkct/VJ4T13H_Rvu4IR4tSkct -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b037/importcfg -pack /usr/local/go/src/cmp/cmp.go
+go tool buildid -w $WORK/b037/_pkg_.a # internal
+cp $WORK/b037/_pkg_.a /root/.cache/go-build/4a/4a2718d573646c3f622e46dbf519a5c190b77653f1ee4b5fea1049517afbedba-d # internal
+mkdir -p $WORK/b040/
+echo -n > $WORK/b040/go_asm.h # internal
+cd /usr/local/go/src/math
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b040/symabis ./dim_amd64.s ./exp_amd64.s ./floor_amd64.s ./hypot_amd64.s ./log_amd64.s
+cat >/tmp/go-build97020955/b040/importcfg << 'EOF' # internal
+# import config
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b040/_pkg_.a -trimpath "$WORK/b040=>" -p math -lang=go1.27 -std -buildid rYL5cnzaWxLIZqfA3tmz/rYL5cnzaWxLIZqfA3tmz -goversion go1.27.2 -symabis $WORK/b040/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b040/importcfg -pack -asmhdr $WORK/b040/go_asm.h /usr/local/go/src/math/abs.go /usr/local/go/src/math/acosh.go /usr/local/go/src/math/asin.go /usr/local/go/src/math/asinh.go /usr/local/go/src/math/atan.go /usr/local/go/src/math/atan2.go /usr/local/go/src/math/atanh.go /usr/local/go/src/math/bits.go /usr/local/go/src/math/cbrt.go /usr/local/go/src/math/const.go /usr/local/go/src/math/copysign.go /usr/local/go/src/math/dim.go /usr/local/go/src/math/dim_asm.go /usr/local/go/src/math/erf.go /usr/local/go/src/math/erfinv.go /usr/local/go/src/math/exp.go /usr/local/go/src/math/exp2_noasm.go /usr/local/go/src/math/exp_amd64.go /usr/local/go/src/math/exp_asm.go /usr/local/go/src/math/expm1.go /usr/local/go/src/math/floor.go /usr/local/go/src/math/floor_asm.go /usr/local/go/src/math/fma.go /usr/local/go/src/math/frexp.go /usr/local/go/src/math/gamma.go /usr/local/go/src/math/hypot.go /usr/local/go/src/math/hypot_asm.go /usr/local/go/src/math/j0.go /usr/local/go/src/math/j1.go /usr/local/go/src/math/jn.go /usr/local/go/src/math/ldexp.go /usr/local/go/src/math/lgamma.go /usr/local/go/src/math/log.go /usr/local/go/src/math/log10.go /usr/local/go/src/math/log1p.go /usr/local/go/src/math/log_asm.go /usr/local/go/src/math/logb.go /usr/local/go/src/math/mod.go /usr/local/go/src/math/modf.go /usr/local/go/src/math/nextafter.go /usr/local/go/src/math/pow.go /usr/local/go/src/math/pow10.go /usr/local/go/src/math/remainder.go /usr/local/go/src/math/signbit.go /usr/local/go/src/math/sin.go /usr/local/go/src/math/sincos.go /usr/local/go/src/math/sinh.go /usr/local/go/src/math/sqrt.go /usr/local/go/src/math/stubs.go /usr/local/go/src/math/tan.go /usr/local/go/src/math/tanh.go /usr/local/go/src/math/trig_reduce.go /usr/local/go/src/math/unsafe.go
+cd /usr/local/go/src/internal/runtime/maps
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/maps -trimpath "$WORK/b028=>" -I $WORK/b028/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b028/memhash_amd64.o ./memhash_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/runtime/maps -trimpath "$WORK/b028=>" -I $WORK/b028/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b028/memhash_nosimd_amd64.o ./memhash_nosimd_amd64.s
+go tool pack r $WORK/b028/_pkg_.a $WORK/b028/memhash_amd64.o $WORK/b028/memhash_nosimd_amd64.o # internal
+go tool buildid -w $WORK/b028/_pkg_.a # internal
+cp $WORK/b028/_pkg_.a /root/.cache/go-build/4a/4aa6e290cbaa26c510e7daefa3b7bd631efa937fb6bbd4c2d66fd8356103aa62-d # internal
+mkdir -p $WORK/b009/
+echo -n > $WORK/b009/go_asm.h # internal
+cd /usr/local/go/src/runtime
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b009/symabis ./asm.s ./asm_amd64.s ./ints.s ./memclr_amd64.s ./memmove_amd64.s ./preempt_amd64.s ./rt0_linux_amd64.s ./secret_amd64.s ./sys_linux_amd64.s ./test_amd64.s ./time_linux_amd64.s
+cd /usr/local/go/src/math
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b040/dim_amd64.o ./dim_amd64.s
+cat >/tmp/go-build97020955/b009/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/chacha8rand=/tmp/go-build97020955/b013/_pkg_.a
+packagefile internal/coverage/rtcov=/tmp/go-build97020955/b014/_pkg_.a
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/godebugs=/tmp/go-build97020955/b015/_pkg_.a
+packagefile internal/goexperiment=/tmp/go-build97020955/b016/_pkg_.a
+packagefile internal/goos=/tmp/go-build97020955/b017/_pkg_.a
+packagefile internal/profilerecord=/tmp/go-build97020955/b018/_pkg_.a
+packagefile internal/runtime/atomic=/tmp/go-build97020955/b019/_pkg_.a
+packagefile internal/runtime/cgroup=/tmp/go-build97020955/b020/_pkg_.a
+packagefile internal/runtime/exithook=/tmp/go-build97020955/b024/_pkg_.a
+packagefile internal/runtime/gc=/tmp/go-build97020955/b025/_pkg_.a
+packagefile internal/runtime/gc/scan=/tmp/go-build97020955/b026/_pkg_.a
+packagefile internal/runtime/maps=/tmp/go-build97020955/b028/_pkg_.a
+packagefile internal/runtime/math=/tmp/go-build97020955/b032/_pkg_.a
+packagefile internal/runtime/pprof/label=/tmp/go-build97020955/b033/_pkg_.a
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+packagefile internal/runtime/syscall/linux=/tmp/go-build97020955/b021/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile internal/trace/tracev2=/tmp/go-build97020955/b035/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b009/_pkg_.a -trimpath "$WORK/b009=>" -p runtime -lang=go1.27 -std -buildid CT3M8MIk1b0K1bbkJrtp/CT3M8MIk1b0K1bbkJrtp -goversion go1.27.2 -symabis $WORK/b009/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b009/importcfg -pack -asmhdr $WORK/b009/go_asm.h /usr/local/go/src/runtime/alg.go /usr/local/go/src/runtime/arena.go /usr/local/go/src/runtime/asan0.go /usr/local/go/src/runtime/atomic_pointer.go /usr/local/go/src/runtime/badlinkname.go /usr/local/go/src/runtime/badlinkname_linux.go /usr/local/go/src/runtime/cgo.go /usr/local/go/src/runtime/cgo_mmap.go /usr/local/go/src/runtime/cgo_sigaction.go /usr/local/go/src/runtime/cgocall.go /usr/local/go/src/runtime/cgocallback.go /usr/local/go/src/runtime/cgocheck.go /usr/local/go/src/runtime/cgroup_linux.go /usr/local/go/src/runtime/chan.go /usr/local/go/src/runtime/checkptr.go /usr/local/go/src/runtime/compiler.go /usr/local/go/src/runtime/complex.go /usr/local/go/src/runtime/coro.go /usr/local/go/src/runtime/covercounter.go /usr/local/go/src/runtime/covermeta.go /usr/local/go/src/runtime/cpuflags.go /usr/local/go/src/runtime/cpuflags_amd64.go /usr/local/go/src/runtime/cpuprof.go /usr/local/go/src/runtime/cputicks.go /usr/local/go/src/runtime/create_file_unix.go /usr/local/go/src/runtime/debug.go /usr/local/go/src/runtime/debugcall.go /usr/local/go/src/runtime/debuglog.go /usr/local/go/src/runtime/debuglog_off.go /usr/local/go/src/runtime/defs_linux_amd64.go /usr/local/go/src/runtime/dit.go /usr/local/go/src/runtime/env_posix.go /usr/local/go/src/runtime/error.go /usr/local/go/src/runtime/extern.go /usr/local/go/src/runtime/fastlog2.go /usr/local/go/src/runtime/fastlog2table.go /usr/local/go/src/runtime/fds_unix.go /usr/local/go/src/runtime/fipsbypass.go /usr/local/go/src/runtime/float.go /usr/local/go/src/runtime/heapdump.go /usr/local/go/src/runtime/hexdump.go /usr/local/go/src/runtime/histogram.go /usr/local/go/src/runtime/iface.go /usr/local/go/src/runtime/lfstack.go /usr/local/go/src/runtime/libinit.go /usr/local/go/src/runtime/linkname.go /usr/local/go/src/runtime/linkname_shim.go /usr/local/go/src/runtime/linkname_unix.go /usr/local/go/src/runtime/list.go /usr/local/go/src/runtime/list_manual.go /usr/local/go/src/runtime/lock_futex.go /usr/local/go/src/runtime/lock_spinbit.go /usr/local/go/src/runtime/lockrank.go /usr/local/go/src/runtime/lockrank_off.go /usr/local/go/src/runtime/malloc.go /usr/local/go/src/runtime/malloc_generated.go /usr/local/go/src/runtime/malloc_stubs.go /usr/local/go/src/runtime/malloc_tables_generated.go /usr/local/go/src/runtime/map.go /usr/local/go/src/runtime/map_fast32.go /usr/local/go/src/runtime/map_fast64.go /usr/local/go/src/runtime/map_faststr.go /usr/local/go/src/runtime/mbarrier.go /usr/local/go/src/runtime/mbitmap.go /usr/local/go/src/runtime/mcache.go /usr/local/go/src/runtime/mcentral.go /usr/local/go/src/runtime/mcheckmark.go /usr/local/go/src/runtime/mcleanup.go /usr/local/go/src/runtime/mem.go /usr/local/go/src/runtime/mem_linux.go /usr/local/go/src/runtime/mem_nonsbrk.go /usr/local/go/src/runtime/metrics.go /usr/local/go/src/runtime/mfinal.go /usr/local/go/src/runtime/mfixalloc.go /usr/local/go/src/runtime/mgc.go /usr/local/go/src/runtime/mgclimit.go /usr/local/go/src/runtime/mgcmark.go /usr/local/go/src/runtime/mgcmark_greenteagc.go /usr/local/go/src/runtime/mgcpacer.go /usr/local/go/src/runtime/mgcscavenge.go /usr/local/go/src/runtime/mgcstack.go /usr/local/go/src/runtime/mgcsweep.go /usr/local/go/src/runtime/mgcwork.go /usr/local/go/src/runtime/mheap.go /usr/local/go/src/runtime/minmax.go /usr/local/go/src/runtime/mpagealloc.go /usr/local/go/src/runtime/mpagealloc_64bit.go /usr/local/go/src/runtime/mpagecache.go /usr/local/go/src/runtime/mpallocbits.go /usr/local/go/src/runtime/mprof.go /usr/local/go/src/runtime/mranges.go /usr/local/go/src/runtime/msan0.go /usr/local/go/src/runtime/msize.go /usr/local/go/src/runtime/mspanset.go /usr/local/go/src/runtime/mstats.go /usr/local/go/src/runtime/mwbbuf.go /usr/local/go/src/runtime/nbpipe_pipe2.go /usr/local/go/src/runtime/netpoll.go /usr/local/go/src/runtime/netpoll_epoll.go /usr/local/go/src/runtime/nonwindows_stub.go /usr/local/go/src/runtime/note_other.go /usr/local/go/src/runtime/os_linux.go /usr/local/go/src/runtime/os_linux64.go /usr/local/go/src/runtime/os_linux_generic.go /usr/local/go/src/runtime/os_linux_noauxv.go /usr/local/go/src/runtime/os_nonopenbsd.go /usr/local/go/src/runtime/os_unix.go /usr/local/go/src/runtime/panic.go /usr/local/go/src/runtime/pinner.go /usr/local/go/src/runtime/plugin.go /usr/local/go/src/runtime/preempt.go /usr/local/go/src/runtime/preempt_amd64.go /usr/local/go/src/runtime/preempt_nonwindows.go /usr/local/go/src/runtime/preempt_xreg.go /usr/local/go/src/runtime/print.go /usr/local/go/src/runtime/proc.go /usr/local/go/src/runtime/profbuf.go /usr/local/go/src/runtime/proflabel.go /usr/local/go/src/runtime/race0.go /usr/local/go/src/runtime/rand.go /usr/local/go/src/runtime/rdebug.go /usr/local/go/src/runtime/retry.go /usr/local/go/src/runtime/runtime.go /usr/local/go/src/runtime/runtime1.go /usr/local/go/src/runtime/runtime2.go /usr/local/go/src/runtime/runtime_boring.go /usr/local/go/src/runtime/runtime_clearenv.go /usr/local/go/src/runtime/rwmutex.go /usr/local/go/src/runtime/secret.go /usr/local/go/src/runtime/secret_asm.go /usr/local/go/src/runtime/security_linux.go /usr/local/go/src/runtime/security_unix.go /usr/local/go/src/runtime/select.go /usr/local/go/src/runtime/sema.go /usr/local/go/src/runtime/set_vma_name_linux.go /usr/local/go/src/runtime/signal_amd64.go /usr/local/go/src/runtime/signal_linux_amd64.go /usr/local/go/src/runtime/signal_unix.go /usr/local/go/src/runtime/sigqueue.go /usr/local/go/src/runtime/sigqueue_note.go /usr/local/go/src/runtime/sigtab_linux_generic.go /usr/local/go/src/runtime/slice.go /usr/local/go/src/runtime/softfloat64.go /usr/local/go/src/runtime/stack.go /usr/local/go/src/runtime/stkframe.go /usr/local/go/src/runtime/string.go /usr/local/go/src/runtime/stubs.go /usr/local/go/src/runtime/stubs2.go /usr/local/go/src/runtime/stubs3.go /usr/local/go/src/runtime/stubs_amd64.go /usr/local/go/src/runtime/stubs_linux.go /usr/local/go/src/runtime/stubs_nonwasm.go /usr/local/go/src/runtime/symtab.go /usr/local/go/src/runtime/symtabinl.go /usr/local/go/src/runtime/synctest.go /usr/local/go/src/runtime/sys_nonppc64x.go /usr/local/go/src/runtime/sys_x86.go /usr/local/go/src/runtime/tagptr.go /usr/local/go/src/runtime/tagptr_64bit.go /usr/local/go/src/runtime/test_amd64.go /usr/local/go/src/runtime/time.go /usr/local/go/src/runtime/time_nofake.go /usr/local/go/src/runtime/timeasm.go /usr/local/go/src/runtime/tls_stub.go /usr/local/go/src/runtime/trace.go /usr/local/go/src/runtime/traceallocfree.go /usr/local/go/src/runtime/traceback.go /usr/local/go/src/runtime/tracebuf.go /usr/local/go/src/runtime/tracecpu.go /usr/local/go/src/runtime/traceevent.go /usr/local/go/src/runtime/tracemap.go /usr/local/go/src/runtime/traceregion.go /usr/local/go/src/runtime/traceruntime.go /usr/local/go/src/runtime/tracestack.go /usr/local/go/src/runtime/tracestatus.go /usr/local/go/src/runtime/tracestring.go /usr/local/go/src/runtime/tracetime.go /usr/local/go/src/runtime/tracetype.go /usr/local/go/src/runtime/type.go /usr/local/go/src/runtime/unsafe.go /usr/local/go/src/runtime/utf8.go /usr/local/go/src/runtime/valgrind0.go /usr/local/go/src/runtime/vdso_elf64.go /usr/local/go/src/runtime/vdso_linux.go /usr/local/go/src/runtime/vdso_linux_amd64.go /usr/local/go/src/runtime/vgetrandom_linux.go /usr/local/go/src/runtime/write_err.go
+cd /usr/local/go/src/math
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b040/exp_amd64.o ./exp_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b040/floor_amd64.o ./floor_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b040/hypot_amd64.o ./hypot_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p math -trimpath "$WORK/b040=>" -I $WORK/b040/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b040/log_amd64.o ./log_amd64.s
+go tool pack r $WORK/b040/_pkg_.a $WORK/b040/dim_amd64.o $WORK/b040/exp_amd64.o $WORK/b040/floor_amd64.o $WORK/b040/hypot_amd64.o $WORK/b040/log_amd64.o # internal
+go tool buildid -w $WORK/b040/_pkg_.a # internal
+cp $WORK/b040/_pkg_.a /root/.cache/go-build/a1/a18c858845f969b0ee66343dca47230ca904d1850acf6b76911b5aae93b30a96-d # internal
+mkdir -p $WORK/b042/
+echo '# import config' > $WORK/b042/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b042/_pkg_.a -trimpath "$WORK/b042=>" -p unicode/utf8 -lang=go1.27 -std -complete -buildid ldJ4mdTKudM0b-ob7FnA/ldJ4mdTKudM0b-ob7FnA -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b042/importcfg -pack /usr/local/go/src/unicode/utf8/utf8.go
+go tool buildid -w $WORK/b042/_pkg_.a # internal
+cp $WORK/b042/_pkg_.a /root/.cache/go-build/66/66719e27b118a28acf0c91365e71927f2ccfb7d181cc48d5811001201619df7b-d # internal
+mkdir -p $WORK/b045/
+echo -n > $WORK/b045/go_asm.h # internal
+cd /usr/local/go/src/sync/atomic
+/usr/local/go/pkg/tool/linux_arm64/asm -p sync/atomic -trimpath "$WORK/b045=>" -I $WORK/b045/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b045/symabis ./asm.s
+echo '# import config' > $WORK/b045/importcfg # internal
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b045/_pkg_.a -trimpath "$WORK/b045=>" -p sync/atomic -lang=go1.27 -std -buildid sSALY3OsTgGM6Iv6O6Dd/sSALY3OsTgGM6Iv6O6Dd -goversion go1.27.2 -symabis $WORK/b045/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b045/importcfg -pack -asmhdr $WORK/b045/go_asm.h /usr/local/go/src/sync/atomic/doc.go /usr/local/go/src/sync/atomic/doc_64.go /usr/local/go/src/sync/atomic/type.go /usr/local/go/src/sync/atomic/value.go
+cd /usr/local/go/src/sync/atomic
+/usr/local/go/pkg/tool/linux_arm64/asm -p sync/atomic -trimpath "$WORK/b045=>" -I $WORK/b045/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b045/asm.o ./asm.s
+go tool pack r $WORK/b045/_pkg_.a $WORK/b045/asm.o # internal
+go tool buildid -w $WORK/b045/_pkg_.a # internal
+cp $WORK/b045/_pkg_.a /root/.cache/go-build/c8/c8b6d20ab933305ccbcfa0a57509fb2d1e0573cf0f47032d2efa0a09b08c302e-d # internal
+mkdir -p $WORK/b044/
+cat >/tmp/go-build97020955/b044/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b044/_pkg_.a -trimpath "$WORK/b044=>" -p internal/sync -lang=go1.27 -std -complete -buildid eYKmg-GdXkfHOATiC92o/eYKmg-GdXkfHOATiC92o -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b044/importcfg -pack /usr/local/go/src/internal/sync/hashtriemap.go /usr/local/go/src/internal/sync/mutex.go /usr/local/go/src/internal/sync/runtime.go
+go tool buildid -w $WORK/b044/_pkg_.a # internal
+cp $WORK/b044/_pkg_.a /root/.cache/go-build/6f/6f86ec42abb8ed3d318a3e92d13e7add214a8eaf075c906b552cf64f9e0b9b8d-d # internal
+mkdir -p $WORK/b046/
+cat >/tmp/go-build97020955/b046/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b046/_pkg_.a -trimpath "$WORK/b046=>" -p internal/synctest -lang=go1.27 -std -complete -buildid 7rFbZZQdxDP6VxUEeB7B/7rFbZZQdxDP6VxUEeB7B -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b046/importcfg -pack /usr/local/go/src/internal/synctest/synctest.go
+go tool buildid -w $WORK/b046/_pkg_.a # internal
+cp $WORK/b046/_pkg_.a /root/.cache/go-build/b9/b9907a1fd2e060a8b7cc19f934b27a66de91332db365caf5349c84606a0d0038-d # internal
+mkdir -p $WORK/b047/
+echo '# import config' > $WORK/b047/importcfg # internal
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b047/_pkg_.a -trimpath "$WORK/b047=>" -p unicode -lang=go1.27 -std -complete -buildid iUBxOzl9Ji046FLEFxm6/iUBxOzl9Ji046FLEFxm6 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b047/importcfg -pack /usr/local/go/src/unicode/casetables.go /usr/local/go/src/unicode/digit.go /usr/local/go/src/unicode/graphic.go /usr/local/go/src/unicode/letter.go /usr/local/go/src/unicode/tables.go
+go tool buildid -w $WORK/b047/_pkg_.a # internal
+cp $WORK/b047/_pkg_.a /root/.cache/go-build/0d/0de7fc7414e1bb53647dccba1d8ae04ff61290924dcff65249dfb3724e1ee856-d # internal
+cp /usr/local/go/src/runtime/asm_amd64.h $WORK/b009/asm_GOARCH.h
+cd /usr/local/go/src/runtime
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/asm.o ./asm.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/asm_amd64.o ./asm_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/ints.o ./ints.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/memclr_amd64.o ./memclr_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/memmove_amd64.o ./memmove_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/preempt_amd64.o ./preempt_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/rt0_linux_amd64.o ./rt0_linux_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/secret_amd64.o ./secret_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/sys_linux_amd64.o ./sys_linux_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/test_amd64.o ./test_amd64.s
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime -trimpath "$WORK/b009=>" -I $WORK/b009/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b009/time_linux_amd64.o ./time_linux_amd64.s
+go tool pack r $WORK/b009/_pkg_.a $WORK/b009/asm.o $WORK/b009/asm_amd64.o $WORK/b009/ints.o $WORK/b009/memclr_amd64.o $WORK/b009/memmove_amd64.o $WORK/b009/preempt_amd64.o $WORK/b009/rt0_linux_amd64.o $WORK/b009/secret_amd64.o $WORK/b009/sys_linux_amd64.o $WORK/b009/test_amd64.o $WORK/b009/time_linux_amd64.o # internal
+go tool buildid -w $WORK/b009/_pkg_.a # internal
+cp $WORK/b009/_pkg_.a /root/.cache/go-build/aa/aae30eac0b98de7e9ce2f78aa48222efac5802a0bbfb74ed0d1eff06524d64fb-d # internal
+mkdir -p $WORK/b004/
+echo -n > $WORK/b004/go_asm.h # internal
+cd /usr/local/go/src/internal/reflectlite
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/reflectlite -trimpath "$WORK/b004=>" -I $WORK/b004/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b004/symabis ./asm.s
+mkdir -p $WORK/b039/
+cat >/tmp/go-build97020955/b039/importcfg << 'EOF' # internal
+# import config
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b039/_pkg_.a -trimpath "$WORK/b039=>" -p iter -lang=go1.27 -std -complete -buildid UC6gxV5Ib1Xc9rKG4oLK/UC6gxV5Ib1Xc9rKG4oLK -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b039/importcfg -pack /usr/local/go/src/iter/iter.go
+cat >/tmp/go-build97020955/b004/importcfg << 'EOF' # internal
+# import config
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/unsafeheader=/tmp/go-build97020955/b008/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b004/_pkg_.a -trimpath "$WORK/b004=>" -p internal/reflectlite -lang=go1.27 -std -buildid 9XCztVfGrX3X0KGBdf1Q/9XCztVfGrX3X0KGBdf1Q -goversion go1.27.2 -symabis $WORK/b004/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b004/importcfg -pack -asmhdr $WORK/b004/go_asm.h /usr/local/go/src/internal/reflectlite/swapper.go /usr/local/go/src/internal/reflectlite/type.go /usr/local/go/src/internal/reflectlite/value.go
+go tool buildid -w $WORK/b039/_pkg_.a # internal
+cp $WORK/b039/_pkg_.a /root/.cache/go-build/94/945b0128af0eb830400556d2b0fd882a8cbde8b7c6a6247934ceba4dd5198049-d # internal
+mkdir -p $WORK/b043/
+cat >/tmp/go-build97020955/b043/importcfg << 'EOF' # internal
+# import config
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile internal/runtime/atomic=/tmp/go-build97020955/b019/_pkg_.a
+packagefile internal/sync=/tmp/go-build97020955/b044/_pkg_.a
+packagefile internal/synctest=/tmp/go-build97020955/b046/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b043/_pkg_.a -trimpath "$WORK/b043=>" -p sync -lang=go1.27 -std -buildid 2EdQ-9VTMDCkaNOwOubR/2EdQ-9VTMDCkaNOwOubR -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b043/importcfg -pack /usr/local/go/src/sync/cond.go /usr/local/go/src/sync/map.go /usr/local/go/src/sync/mutex.go /usr/local/go/src/sync/once.go /usr/local/go/src/sync/oncefunc.go /usr/local/go/src/sync/pool.go /usr/local/go/src/sync/poolqueue.go /usr/local/go/src/sync/runtime.go /usr/local/go/src/sync/runtime2.go /usr/local/go/src/sync/rwmutex.go /usr/local/go/src/sync/waitgroup.go
+cd /usr/local/go/src/internal/reflectlite
+/usr/local/go/pkg/tool/linux_arm64/asm -p internal/reflectlite -trimpath "$WORK/b004=>" -I $WORK/b004/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b004/asm.o ./asm.s
+go tool pack r $WORK/b004/_pkg_.a $WORK/b004/asm.o # internal
+go tool buildid -w $WORK/b004/_pkg_.a # internal
+cp $WORK/b004/_pkg_.a /root/.cache/go-build/f4/f49a39e78c43fdc364ef874b6f8e6beb4ea590771190b08a7e04b41b7fbe4520-d # internal
+mkdir -p $WORK/b003/
+cat >/tmp/go-build97020955/b003/importcfg << 'EOF' # internal
+# import config
+packagefile internal/reflectlite=/tmp/go-build97020955/b004/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b003/_pkg_.a -trimpath "$WORK/b003=>" -p errors -lang=go1.27 -std -complete -buildid 93SGv5DemXpE1zy4bRDC/93SGv5DemXpE1zy4bRDC -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b003/importcfg -pack /usr/local/go/src/errors/errors.go /usr/local/go/src/errors/join.go /usr/local/go/src/errors/wrap.go
+go tool buildid -w $WORK/b003/_pkg_.a # internal
+cp $WORK/b003/_pkg_.a /root/.cache/go-build/62/629b62aab172f7399449726cf3c392093e8cf49b9804469a99bcbfba233b90c5-d # internal
+mkdir -p $WORK/b041/
+cat >/tmp/go-build97020955/b041/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b041/_pkg_.a -trimpath "$WORK/b041=>" -p strconv -lang=go1.27 -std -complete -buildid hqVA76crsK9jDvwZBPN3/hqVA76crsK9jDvwZBPN3 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b041/importcfg -pack /usr/local/go/src/strconv/bytealg.go /usr/local/go/src/strconv/doc.go /usr/local/go/src/strconv/isprint.go /usr/local/go/src/strconv/number.go /usr/local/go/src/strconv/quote.go
+go tool buildid -w $WORK/b043/_pkg_.a # internal
+cp $WORK/b043/_pkg_.a /root/.cache/go-build/06/06b291cd082865a3b6a6c974d7e3685dccb50ce1dd0fc9c7126a939f1e8b326e-d # internal
+mkdir -p $WORK/b048/
+cat >/tmp/go-build97020955/b048/importcfg << 'EOF' # internal
+# import config
+packagefile cmp=/tmp/go-build97020955/b037/_pkg_.a
+packagefile iter=/tmp/go-build97020955/b039/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b048/_pkg_.a -trimpath "$WORK/b048=>" -p slices -lang=go1.27 -std -complete -buildid 47rV1LtQ53s9gPRDNS_R/47rV1LtQ53s9gPRDNS_R -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b048/importcfg -pack /usr/local/go/src/slices/iter.go /usr/local/go/src/slices/slices.go /usr/local/go/src/slices/sort.go /usr/local/go/src/slices/zsortanyfunc.go /usr/local/go/src/slices/zsortordered.go
+go tool buildid -w $WORK/b048/_pkg_.a # internal
+cp $WORK/b048/_pkg_.a /root/.cache/go-build/22/2206621e89ab6ed74e2c09d2bd598f0e54be2e97906cb99d50c90166e94fc2d5-d # internal
+mkdir -p $WORK/b049/
+cat >/tmp/go-build97020955/b049/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b049/_pkg_.a -trimpath "$WORK/b049=>" -p io -lang=go1.27 -std -complete -buildid JVKjiKmlRCg112i-pJZF/JVKjiKmlRCg112i-pJZF -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b049/importcfg -pack /usr/local/go/src/io/io.go /usr/local/go/src/io/multi.go /usr/local/go/src/io/pipe.go
+go tool buildid -w $WORK/b041/_pkg_.a # internal
+cp $WORK/b041/_pkg_.a /root/.cache/go-build/3b/3b1c601c44b2801f1592c8cc7ba29f55dcaf3e094a46ec9f4b94c736947b4b87-d # internal
+mkdir -p $WORK/b038/
+echo -n > $WORK/b038/go_asm.h # internal
+cd /usr/local/go/src/reflect
+/usr/local/go/pkg/tool/linux_arm64/asm -p reflect -trimpath "$WORK/b038=>" -I $WORK/b038/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b038/symabis ./asm_amd64.s
+cat >/tmp/go-build97020955/b038/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/goexperiment=/tmp/go-build97020955/b016/_pkg_.a
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile internal/runtime/maps=/tmp/go-build97020955/b028/_pkg_.a
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/unsafeheader=/tmp/go-build97020955/b008/_pkg_.a
+packagefile iter=/tmp/go-build97020955/b039/_pkg_.a
+packagefile math=/tmp/go-build97020955/b040/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile strconv=/tmp/go-build97020955/b041/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile unicode=/tmp/go-build97020955/b047/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b038/_pkg_.a -trimpath "$WORK/b038=>" -p reflect -lang=go1.27 -std -buildid PTFFh-3Nfskt9ehhv7LZ/PTFFh-3Nfskt9ehhv7LZ -goversion go1.27.2 -symabis $WORK/b038/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b038/importcfg -pack -asmhdr $WORK/b038/go_asm.h /usr/local/go/src/reflect/abi.go /usr/local/go/src/reflect/badlinkname.go /usr/local/go/src/reflect/deepequal.go /usr/local/go/src/reflect/float32reg_generic.go /usr/local/go/src/reflect/iter.go /usr/local/go/src/reflect/makefunc.go /usr/local/go/src/reflect/map.go /usr/local/go/src/reflect/swapper.go /usr/local/go/src/reflect/type.go /usr/local/go/src/reflect/value.go /usr/local/go/src/reflect/visiblefields.go
+go tool buildid -w $WORK/b049/_pkg_.a # internal
+cp $WORK/b049/_pkg_.a /root/.cache/go-build/e1/e1bc5c6f944e57d694f4dd69b27c75e34c36aac77a2a83dc93f969837de7e3a3-d # internal
+mkdir -p $WORK/b053/
+cat >/tmp/go-build97020955/b053/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b053/_pkg_.a -trimpath "$WORK/b053=>" -p internal/oserror -lang=go1.27 -std -complete -buildid NUpNXvui01d2GfdwlngS/NUpNXvui01d2GfdwlngS -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b053/importcfg -pack /usr/local/go/src/internal/oserror/errors.go
+go tool buildid -w $WORK/b053/_pkg_.a # internal
+cp $WORK/b053/_pkg_.a /root/.cache/go-build/1d/1d33773ce9e9b6e36d92c7e882073127564cbbf5988db43f2223561c32e122b2-d # internal
+mkdir -p $WORK/b054/
+cat >/tmp/go-build97020955/b054/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b054/_pkg_.a -trimpath "$WORK/b054=>" -p path -lang=go1.27 -std -complete -buildid kYoqcswWWErZOa9NG6sE/kYoqcswWWErZOa9NG6sE -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b054/importcfg -pack /usr/local/go/src/path/match.go /usr/local/go/src/path/path.go
+go tool buildid -w $WORK/b054/_pkg_.a # internal
+cp $WORK/b054/_pkg_.a /root/.cache/go-build/a1/a198f7d8bc7c8adb0e800ae47baf09727d62dcd5e438d993dd9c95614f4bd8e4-d # internal
+mkdir -p $WORK/b056/
+echo -n > $WORK/b056/go_asm.h # internal
+cd /usr/local/go/src/syscall
+/usr/local/go/pkg/tool/linux_arm64/asm -p syscall -trimpath "$WORK/b056=>" -I $WORK/b056/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b056/symabis ./asm_linux_amd64.s
+cat >/tmp/go-build97020955/b056/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/asan=/tmp/go-build97020955/b029/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/msan=/tmp/go-build97020955/b030/_pkg_.a
+packagefile internal/oserror=/tmp/go-build97020955/b053/_pkg_.a
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile internal/runtime/syscall/linux=/tmp/go-build97020955/b021/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b056/_pkg_.a -trimpath "$WORK/b056=>" -p syscall -lang=go1.27 -std -buildid bbZ03aP9DjUG2mB1WoH2/bbZ03aP9DjUG2mB1WoH2 -goversion go1.27.2 -symabis $WORK/b056/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b056/importcfg -pack -asmhdr $WORK/b056/go_asm.h /usr/local/go/src/syscall/badlinkname_unix.go /usr/local/go/src/syscall/dirent.go /usr/local/go/src/syscall/env_unix.go /usr/local/go/src/syscall/exec_linux.go /usr/local/go/src/syscall/exec_unix.go /usr/local/go/src/syscall/flock_linux.go /usr/local/go/src/syscall/forkpipe2.go /usr/local/go/src/syscall/linkname_unix.go /usr/local/go/src/syscall/lsf_linux.go /usr/local/go/src/syscall/net.go /usr/local/go/src/syscall/netlink_linux.go /usr/local/go/src/syscall/rlimit.go /usr/local/go/src/syscall/rlimit_stub.go /usr/local/go/src/syscall/setuidgid_linux.go /usr/local/go/src/syscall/sockcmsg_linux.go /usr/local/go/src/syscall/sockcmsg_unix.go /usr/local/go/src/syscall/sockcmsg_unix_other.go /usr/local/go/src/syscall/syscall.go /usr/local/go/src/syscall/syscall_linux.go /usr/local/go/src/syscall/syscall_linux_amd64.go /usr/local/go/src/syscall/syscall_unix.go /usr/local/go/src/syscall/time_nofake.go /usr/local/go/src/syscall/timestruct.go /usr/local/go/src/syscall/zerrors_linux_amd64.go /usr/local/go/src/syscall/zsyscall_linux_amd64.go /usr/local/go/src/syscall/zsysnum_linux_amd64.go /usr/local/go/src/syscall/ztypes_linux_amd64.go
+cd /usr/local/go/src/syscall
+/usr/local/go/pkg/tool/linux_arm64/asm -p syscall -trimpath "$WORK/b056=>" -I $WORK/b056/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b056/asm_linux_amd64.o ./asm_linux_amd64.s
+go tool pack r $WORK/b056/_pkg_.a $WORK/b056/asm_linux_amd64.o # internal
+go tool buildid -w $WORK/b056/_pkg_.a # internal
+cp $WORK/b056/_pkg_.a /root/.cache/go-build/0a/0ace654f94b7d18301d39f922921faccdfaeb93131eb22dcfe18fa86460ce7bb-d # internal
+mkdir -p $WORK/b055/
+cat >/tmp/go-build97020955/b055/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b055/_pkg_.a -trimpath "$WORK/b055=>" -p time -lang=go1.27 -std -buildid u2pbR_xd5YqH6XuOXoGX/u2pbR_xd5YqH6XuOXoGX -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b055/importcfg -pack /usr/local/go/src/time/format.go /usr/local/go/src/time/format_rfc3339.go /usr/local/go/src/time/sleep.go /usr/local/go/src/time/sys_unix.go /usr/local/go/src/time/tick.go /usr/local/go/src/time/time.go /usr/local/go/src/time/zoneinfo.go /usr/local/go/src/time/zoneinfo_goroot.go /usr/local/go/src/time/zoneinfo_read.go /usr/local/go/src/time/zoneinfo_unix.go
+cd /usr/local/go/src/reflect
+/usr/local/go/pkg/tool/linux_arm64/asm -p reflect -trimpath "$WORK/b038=>" -I $WORK/b038/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b038/asm_amd64.o ./asm_amd64.s
+go tool pack r $WORK/b038/_pkg_.a $WORK/b038/asm_amd64.o # internal
+go tool buildid -w $WORK/b038/_pkg_.a # internal
+cp $WORK/b038/_pkg_.a /root/.cache/go-build/b5/b5956b34e5a5a0dc64df364b6fd9ea5ad853ee9b6747de2d3951e1219d63243f-d # internal
+mkdir -p $WORK/b036/
+cat >/tmp/go-build97020955/b036/importcfg << 'EOF' # internal
+# import config
+packagefile cmp=/tmp/go-build97020955/b037/_pkg_.a
+packagefile reflect=/tmp/go-build97020955/b038/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b036/_pkg_.a -trimpath "$WORK/b036=>" -p internal/fmtsort -lang=go1.27 -std -complete -buildid BCNKkJtodm7O25ckGt7d/BCNKkJtodm7O25ckGt7d -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b036/importcfg -pack /usr/local/go/src/internal/fmtsort/sort.go
+go tool buildid -w $WORK/b036/_pkg_.a # internal
+cp $WORK/b036/_pkg_.a /root/.cache/go-build/e4/e4d31376857bc99f8dd0de754c96c4ab9983dd175047cee91f0d6be312864b4f-d # internal
+mkdir -p $WORK/b058/
+cat >/tmp/go-build97020955/b058/importcfg << 'EOF' # internal
+# import config
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b058/_pkg_.a -trimpath "$WORK/b058=>" -p internal/syscall/unix -lang=go1.27 -std -complete -buildid X7DpBOA8upZkFQygQo5i/X7DpBOA8upZkFQygQo5i -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b058/importcfg -pack /usr/local/go/src/internal/syscall/unix/at.go /usr/local/go/src/internal/syscall/unix/at_fstatat.go /usr/local/go/src/internal/syscall/unix/at_sysnum_linux.go /usr/local/go/src/internal/syscall/unix/at_sysnum_newfstatat_linux.go /usr/local/go/src/internal/syscall/unix/constants.go /usr/local/go/src/internal/syscall/unix/copy_file_range_unix.go /usr/local/go/src/internal/syscall/unix/eaccess.go /usr/local/go/src/internal/syscall/unix/faccessat_syscall.go /usr/local/go/src/internal/syscall/unix/fchmodat_linux.go /usr/local/go/src/internal/syscall/unix/fcntl_unix.go /usr/local/go/src/internal/syscall/unix/getrandom.go /usr/local/go/src/internal/syscall/unix/getrandom_linux.go /usr/local/go/src/internal/syscall/unix/kernel_version_ge.go /usr/local/go/src/internal/syscall/unix/kernel_version_linux.go /usr/local/go/src/internal/syscall/unix/net.go /usr/local/go/src/internal/syscall/unix/nofollow_posix.go /usr/local/go/src/internal/syscall/unix/nonblocking_unix.go /usr/local/go/src/internal/syscall/unix/pidfd_linux.go /usr/local/go/src/internal/syscall/unix/renameat_sysnum_linux.go /usr/local/go/src/internal/syscall/unix/siginfo_linux.go /usr/local/go/src/internal/syscall/unix/siginfo_linux_other.go /usr/local/go/src/internal/syscall/unix/syscall.go /usr/local/go/src/internal/syscall/unix/sysnum_linux_amd64.go /usr/local/go/src/internal/syscall/unix/tcsetpgrp_linux.go /usr/local/go/src/internal/syscall/unix/utimes.go /usr/local/go/src/internal/syscall/unix/waitid_linux.go
+go tool buildid -w $WORK/b055/_pkg_.a # internal
+cp $WORK/b055/_pkg_.a /root/.cache/go-build/63/6303344cfc0517af085508b804b8e0e129f71678239f5193e6eb8ff3eed8f04e-d # internal
+mkdir -p $WORK/b052/
+cat >/tmp/go-build97020955/b052/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/oserror=/tmp/go-build97020955/b053/_pkg_.a
+packagefile io=/tmp/go-build97020955/b049/_pkg_.a
+packagefile path=/tmp/go-build97020955/b054/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+packagefile time=/tmp/go-build97020955/b055/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b052/_pkg_.a -trimpath "$WORK/b052=>" -p io/fs -lang=go1.27 -std -complete -buildid 99Xklr8gDJtoEPzf1sK9/99Xklr8gDJtoEPzf1sK9 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b052/importcfg -pack /usr/local/go/src/io/fs/format.go /usr/local/go/src/io/fs/fs.go /usr/local/go/src/io/fs/glob.go /usr/local/go/src/io/fs/readdir.go /usr/local/go/src/io/fs/readfile.go /usr/local/go/src/io/fs/readlink.go /usr/local/go/src/io/fs/stat.go /usr/local/go/src/io/fs/sub.go /usr/local/go/src/io/fs/walk.go
+go tool buildid -w $WORK/b058/_pkg_.a # internal
+cp $WORK/b058/_pkg_.a /root/.cache/go-build/eb/ebde667fe13c569a72f2a14d927a82b0b2e33d070022af8b6d0577c2c1f5be9b-d # internal
+mkdir -p $WORK/b057/
+cat >/tmp/go-build97020955/b057/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/syscall/unix=/tmp/go-build97020955/b058/_pkg_.a
+packagefile io=/tmp/go-build97020955/b049/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+packagefile time=/tmp/go-build97020955/b055/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b057/_pkg_.a -trimpath "$WORK/b057=>" -p internal/poll -lang=go1.27 -std -buildid Qf8_GlzzigwOeQMpLVuP/Qf8_GlzzigwOeQMpLVuP -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b057/importcfg -pack /usr/local/go/src/internal/poll/copy_file_range_linux.go /usr/local/go/src/internal/poll/copy_file_range_unix.go /usr/local/go/src/internal/poll/errno_unix.go /usr/local/go/src/internal/poll/fd.go /usr/local/go/src/internal/poll/fd_fsync_posix.go /usr/local/go/src/internal/poll/fd_mutex.go /usr/local/go/src/internal/poll/fd_poll_runtime.go /usr/local/go/src/internal/poll/fd_posix.go /usr/local/go/src/internal/poll/fd_unix.go /usr/local/go/src/internal/poll/fd_unixjs.go /usr/local/go/src/internal/poll/fd_writev_unix.go /usr/local/go/src/internal/poll/fstatat_unix.go /usr/local/go/src/internal/poll/hook_cloexec.go /usr/local/go/src/internal/poll/hook_unix.go /usr/local/go/src/internal/poll/iovec_unix.go /usr/local/go/src/internal/poll/sendfile.go /usr/local/go/src/internal/poll/sendfile_unix.go /usr/local/go/src/internal/poll/sock_cloexec.go /usr/local/go/src/internal/poll/sockopt.go /usr/local/go/src/internal/poll/sockopt_linux.go /usr/local/go/src/internal/poll/sockopt_unix.go /usr/local/go/src/internal/poll/sockoptip.go /usr/local/go/src/internal/poll/splice_linux.go /usr/local/go/src/internal/poll/writev.go
+go tool buildid -w $WORK/b052/_pkg_.a # internal
+cp $WORK/b052/_pkg_.a /root/.cache/go-build/45/453283c55fe12ef3a1b1ea1a4a6735d82a3cac9c84f8e0e52cd54ba25e134ea5-d # internal
+mkdir -p $WORK/b051/
+cat >/tmp/go-build97020955/b051/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile io/fs=/tmp/go-build97020955/b052/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b051/_pkg_.a -trimpath "$WORK/b051=>" -p internal/filepathlite -lang=go1.27 -std -complete -buildid IPxb_x848yTvpXl7hIFg/IPxb_x848yTvpXl7hIFg -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b051/importcfg -pack /usr/local/go/src/internal/filepathlite/path.go /usr/local/go/src/internal/filepathlite/path_nonwindows.go /usr/local/go/src/internal/filepathlite/path_unix.go
+go tool buildid -w $WORK/b051/_pkg_.a # internal
+cp $WORK/b051/_pkg_.a /root/.cache/go-build/88/88df82ad3f779257db4c319ed185fbbf12a7fb966856c31da87f523c7041ec24-d # internal
+mkdir -p $WORK/b059/
+cat >/tmp/go-build97020955/b059/importcfg << 'EOF' # internal
+# import config
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b059/_pkg_.a -trimpath "$WORK/b059=>" -p internal/syscall/execenv -lang=go1.27 -std -complete -buildid PwmapDkV-poveQYvEQL3/PwmapDkV-poveQYvEQL3 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b059/importcfg -pack /usr/local/go/src/internal/syscall/execenv/execenv_default.go
+go tool buildid -w $WORK/b059/_pkg_.a # internal
+cp $WORK/b059/_pkg_.a /root/.cache/go-build/dd/ddc2951e4a3d681c6c78585a5d86490b8d0f44a926a488cd6ead10fc311ed478-d # internal
+mkdir -p $WORK/b060/
+cat >/tmp/go-build97020955/b060/importcfg << 'EOF' # internal
+# import config
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b060/_pkg_.a -trimpath "$WORK/b060=>" -p internal/testlog -lang=go1.27 -std -complete -buildid yxyDgw15tx29nQE1D-E9/yxyDgw15tx29nQE1D-E9 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b060/importcfg -pack /usr/local/go/src/internal/testlog/exit.go /usr/local/go/src/internal/testlog/log.go
+go tool buildid -w $WORK/b060/_pkg_.a # internal
+cp $WORK/b060/_pkg_.a /root/.cache/go-build/9e/9ec95e1efef5655405a577feb3808e690fce37e6af7fd66d4ba4c72dc9ae7c3c-d # internal
+go tool buildid -w $WORK/b057/_pkg_.a # internal
+mkdir -p $WORK/b061/
+cd /usr/local/go/src/runtime/cgo
+TERM='dumb' CGO_LDFLAGS='' /usr/local/go/pkg/tool/linux_arm64/cgo -objdir $WORK/b061/ -importpath runtime/cgo -import_runtime_cgo=false -import_syscall=false "-ldflags=\"-O2\" \"-g\" \"-lpthread\"" -- -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 ./cgo.go
+cp $WORK/b057/_pkg_.a /root/.cache/go-build/91/91493d9ea2e7610a87491e4bc13260359bb6aee913a884f8f9904eb5d4796e3b-d # internal
+mkdir -p $WORK/b050/
+cat >/tmp/go-build97020955/b050/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/filepathlite=/tmp/go-build97020955/b051/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/poll=/tmp/go-build97020955/b057/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile internal/syscall/execenv=/tmp/go-build97020955/b059/_pkg_.a
+packagefile internal/syscall/unix=/tmp/go-build97020955/b058/_pkg_.a
+packagefile internal/testlog=/tmp/go-build97020955/b060/_pkg_.a
+packagefile io=/tmp/go-build97020955/b049/_pkg_.a
+packagefile io/fs=/tmp/go-build97020955/b052/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+packagefile time=/tmp/go-build97020955/b055/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b050/_pkg_.a -trimpath "$WORK/b050=>" -p os -lang=go1.27 -std -buildid WpV5Cl4GtTOmNJ0Uc6r-/WpV5Cl4GtTOmNJ0Uc6r- -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b050/importcfg -pack /usr/local/go/src/os/dir.go /usr/local/go/src/os/dir_unix.go /usr/local/go/src/os/dirent_linux.go /usr/local/go/src/os/eloop_other.go /usr/local/go/src/os/env.go /usr/local/go/src/os/error.go /usr/local/go/src/os/error_errno.go /usr/local/go/src/os/exec.go /usr/local/go/src/os/exec_linux.go /usr/local/go/src/os/exec_posix.go /usr/local/go/src/os/exec_unix.go /usr/local/go/src/os/executable.go /usr/local/go/src/os/executable_procfs.go /usr/local/go/src/os/file.go /usr/local/go/src/os/file_open_unix.go /usr/local/go/src/os/file_posix.go /usr/local/go/src/os/file_unix.go /usr/local/go/src/os/getwd.go /usr/local/go/src/os/path.go /usr/local/go/src/os/path_unix.go /usr/local/go/src/os/pidfd_linux.go /usr/local/go/src/os/pipe2_unix.go /usr/local/go/src/os/proc.go /usr/local/go/src/os/rawconn.go /usr/local/go/src/os/removeall_at.go /usr/local/go/src/os/removeall_unix.go /usr/local/go/src/os/root.go /usr/local/go/src/os/root_nonwindows.go /usr/local/go/src/os/root_openat.go /usr/local/go/src/os/root_unix.go /usr/local/go/src/os/stat.go /usr/local/go/src/os/stat_linux.go /usr/local/go/src/os/stat_unix.go /usr/local/go/src/os/statat.go /usr/local/go/src/os/statat_unix.go /usr/local/go/src/os/sticky_notbsd.go /usr/local/go/src/os/sys.go /usr/local/go/src/os/sys_linux.go /usr/local/go/src/os/sys_unix.go /usr/local/go/src/os/tempfile.go /usr/local/go/src/os/types.go /usr/local/go/src/os/types_unix.go /usr/local/go/src/os/wait_waitid.go /usr/local/go/src/os/zero_copy_linux.go /usr/local/go/src/os/zero_copy_posix.go
+cd $WORK
+x86_64-linux-gnu-gcc -fno-caret-diagnostics -O0 -g -c -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -Qunused-arguments -O0 -g -c -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -Wl,--no-gc-sections -O2 -g -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -fdebug-prefix-map=a=b -O0 -g -c -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -ffile-prefix-map=a=b -O0 -g -c -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -gno-record-gcc-switches -O0 -g -c -x c - -o /dev/null || true
+x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -frandom-seed=1 -O0 -g -c -x c - -o /dev/null || true
+cd $WORK/b061
+TERM='dumb' x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=_Ea0k6tke1bTUSGkL6OP -o $WORK/b061/_x001.o -c _cgo_export.c
+TERM='dumb' x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=7vD_4FgbtM_mUc7WDuEj -o $WORK/b061/_x002.o -c cgo.cgo2.c
+go tool buildid -w $WORK/b050/_pkg_.a # internal
+cd /usr/local/go/src/runtime/cgo
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=1hIoodjdM-sJ1-tP_Kdk -o $WORK/b061/_x003.o -c gcc_amd64.S
+cp $WORK/b050/_pkg_.a /root/.cache/go-build/09/09924184fd9ee17768396bb50919304e37dab3820de4fbdb147a0127f66c54f9-d # internal
+mkdir -p $WORK/b002/
+cat >/tmp/go-build97020955/b002/importcfg << 'EOF' # internal
+# import config
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/fmtsort=/tmp/go-build97020955/b036/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile io=/tmp/go-build97020955/b049/_pkg_.a
+packagefile math=/tmp/go-build97020955/b040/_pkg_.a
+packagefile os=/tmp/go-build97020955/b050/_pkg_.a
+packagefile reflect=/tmp/go-build97020955/b038/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+packagefile strconv=/tmp/go-build97020955/b041/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b002/_pkg_.a -trimpath "$WORK/b002=>" -p fmt -lang=go1.27 -std -complete -buildid sAwo4mtKRcgBqN4juEWv/sAwo4mtKRcgBqN4juEWv -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b002/importcfg -pack /usr/local/go/src/fmt/doc.go /usr/local/go/src/fmt/errors.go /usr/local/go/src/fmt/format.go /usr/local/go/src/fmt/print.go /usr/local/go/src/fmt/scan.go
+cd /usr/local/go/src/runtime/cgo
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=glc481LrDreebmrp72_0 -o $WORK/b061/_x004.o -c gcc_clearenv.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=7BI7yDYxMysJ4LaY-Xwq -o $WORK/b061/_x005.o -c gcc_context.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=KHU6Av8hrr58CjNo1K-X -o $WORK/b061/_x006.o -c gcc_fatalf.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=UkITpWR3sPCYItDu7GTA -o $WORK/b061/_x007.o -c gcc_libinit_unix.c
+go tool buildid -w $WORK/b002/_pkg_.a # internal
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=Wgp1Uf97e4yFJ-cLRV25 -o $WORK/b061/_x008.o -c gcc_mmap.c
+cp $WORK/b002/_pkg_.a /root/.cache/go-build/89/892e85a4722906c3396a69e63eb3d5dce23e508d75aed3d2564cbd6dc1aeba11-d # internal
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=h6ILoDgsEMOAmnPO3MHz -o $WORK/b061/_x009.o -c gcc_setenv.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=y_zqt1qo6a63_CJr0C3D -o $WORK/b061/_x010.o -c gcc_sigaction.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=L0rLRjV-KZVHqYUV_2Ck -o $WORK/b061/_x011.o -c gcc_traceback.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=o0bFUkyqaY1VX6fgyRnC -o $WORK/b061/_x012.o -c gcc_unix.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=VqRjd2V2jY5IF2IqK1fd -o $WORK/b061/_x013.o -c gcc_util.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=5t1H4Loxz_Da8p6FAFzI -o $WORK/b061/_x014.o -c linux_syscall.c
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=p4LbZtQLymRYthV4Fd6C -o $WORK/b061/_x015.o -c pthread_unix.c
+cd $WORK/b061
+TERM='dumb' x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -I $WORK/b061/ -O0 -g -Wall -Werror -fno-stack-protector -Wdeclaration-after-statement -std=gnu90 -ffile-prefix-map=/usr/local/go=/_/GOROOT -frandom-seed=ICb7luEKrzv-1nA0Hwlu -o $WORK/b061/_cgo_main.o -c _cgo_main.c
+cd /src
+TERM='dumb' x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -o $WORK/b061/_cgo_.o $WORK/b061/_cgo_main.o $WORK/b061/_x001.o $WORK/b061/_x002.o $WORK/b061/_x003.o $WORK/b061/_x004.o $WORK/b061/_x005.o $WORK/b061/_x006.o $WORK/b061/_x007.o $WORK/b061/_x008.o $WORK/b061/_x009.o $WORK/b061/_x010.o $WORK/b061/_x011.o $WORK/b061/_x012.o $WORK/b061/_x013.o $WORK/b061/_x014.o $WORK/b061/_x015.o -O2 -g -lpthread
+x86_64-linux-gnu-gcc -I /usr/local/go/src/runtime/cgo -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b061=/tmp/go-build -gno-record-gcc-switches -o $WORK/b061/_cgo_.o $WORK/b061/_cgo_main.o $WORK/b061/_x001.o $WORK/b061/_x002.o $WORK/b061/_x003.o $WORK/b061/_x004.o $WORK/b061/_x005.o $WORK/b061/_x006.o $WORK/b061/_x007.o $WORK/b061/_x008.o $WORK/b061/_x009.o $WORK/b061/_x010.o $WORK/b061/_x011.o $WORK/b061/_x012.o $WORK/b061/_x013.o $WORK/b061/_x014.o $WORK/b061/_x015.o -O2 -g -lpthread # test for internal linking errors (succeeded)
+TERM='dumb' /usr/local/go/pkg/tool/linux_arm64/cgo -dynpackage cgo -dynimport $WORK/b061/_cgo_.o -dynout $WORK/b061/_cgo_import.go -dynlinker
+echo -n > $WORK/b061/go_asm.h # internal
+cd /usr/local/go/src/runtime/cgo
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime/cgo -trimpath "$WORK/b061=>" -I $WORK/b061/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -gensymabis -o $WORK/b061/symabis ./asm_amd64.s
+cat >/tmp/go-build97020955/b061/importcfg << 'EOF' # internal
+# import config
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+EOF
+cd /src
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b061/_pkg_.a -trimpath "$WORK/b061=>" -p runtime/cgo -lang=go1.27 -std -buildid ICb7luEKrzv-1nA0Hwlu/ICb7luEKrzv-1nA0Hwlu -goversion go1.27.2 -symabis $WORK/b061/symabis -c=2 -N -l -nolocalimports -importcfg $WORK/b061/importcfg -pack -asmhdr $WORK/b061/go_asm.h /usr/local/go/src/runtime/cgo/callbacks.go /usr/local/go/src/runtime/cgo/callbacks_traceback.go /usr/local/go/src/runtime/cgo/callbacks_unix.go /usr/local/go/src/runtime/cgo/clearenv.go /usr/local/go/src/runtime/cgo/handle.go /usr/local/go/src/runtime/cgo/iscgo.go /usr/local/go/src/runtime/cgo/linux.go /usr/local/go/src/runtime/cgo/mmap.go /usr/local/go/src/runtime/cgo/setenv.go /usr/local/go/src/runtime/cgo/sigaction.go $WORK/b061/_cgo_gotypes.go $WORK/b061/cgo.cgo1.go $WORK/b061/_cgo_import.go
+cp /usr/local/go/src/runtime/cgo/abi_amd64.h $WORK/b061/abi_GOARCH.h
+cd /usr/local/go/src/runtime/cgo
+/usr/local/go/pkg/tool/linux_arm64/asm -p runtime/cgo -trimpath "$WORK/b061=>" -I $WORK/b061/ -I /usr/local/go/pkg/include -D GOOS_linux -D GOARCH_amd64 -std -D GOAMD64_v1 -o $WORK/b061/asm_amd64.o ./asm_amd64.s
+go tool pack r $WORK/b061/_pkg_.a $WORK/b061/asm_amd64.o $WORK/b061/_x001.o $WORK/b061/_x002.o $WORK/b061/_x003.o $WORK/b061/_x004.o $WORK/b061/_x005.o $WORK/b061/_x006.o $WORK/b061/_x007.o $WORK/b061/_x008.o $WORK/b061/_x009.o $WORK/b061/_x010.o $WORK/b061/_x011.o $WORK/b061/_x012.o $WORK/b061/_x013.o $WORK/b061/_x014.o $WORK/b061/_x015.o # internal
+go tool buildid -w $WORK/b061/_pkg_.a # internal
+cp $WORK/b061/_pkg_.a /root/.cache/go-build/3e/3ef5a5d5ad112d9adb794e1c89929e2deef5297b57ec17b42a7a274f6269adb3-d # internal
+mkdir -p $WORK/b001/
+cd /src/cmd/refund-count-lab
+TERM='dumb' CGO_LDFLAGS='' /usr/local/go/pkg/tool/linux_arm64/cgo -objdir $WORK/b001/ -importpath github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab "-ldflags=\"-O2\" \"-g\"" -- -I $WORK/b001/ -O0 -g ./main.go
+cd $WORK/b001
+TERM='dumb' x86_64-linux-gnu-gcc -I /src/cmd/refund-count-lab -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O0 -g -frandom-seed=YHpo_ifNAqoIoFd5pt11 -o $WORK/b001/_x001.o -c _cgo_export.c
+TERM='dumb' x86_64-linux-gnu-gcc -I /src/cmd/refund-count-lab -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O0 -g -frandom-seed=JFRTofC87NbkklQ9adsK -o $WORK/b001/_x002.o -c main.cgo2.c
+cd /src/cmd/refund-count-lab
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O0 -g -frandom-seed=iweCx0AVDh_JAWZ9Uzbg -o $WORK/b001/_x003.o -c count.S
+cd $WORK/b001
+TERM='dumb' x86_64-linux-gnu-gcc -I /src/cmd/refund-count-lab -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O0 -g -frandom-seed=L1JC9g4UT2_K6t6iaDH4 -o $WORK/b001/_cgo_main.o -c _cgo_main.c
+cd /src
+TERM='dumb' x86_64-linux-gnu-gcc -I ./cmd/refund-count-lab -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -o $WORK/b001/_cgo_.o $WORK/b001/_cgo_main.o $WORK/b001/_x001.o $WORK/b001/_x002.o $WORK/b001/_x003.o -O2 -g
+x86_64-linux-gnu-gcc -I /src/cmd/refund-count-lab -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -o $WORK/b001/_cgo_.o $WORK/b001/_cgo_main.o $WORK/b001/_x001.o $WORK/b001/_x002.o $WORK/b001/_x003.o -O2 -g # test for internal linking errors (succeeded)
+TERM='dumb' /usr/local/go/pkg/tool/linux_arm64/cgo -dynpackage main -dynimport $WORK/b001/_cgo_.o -dynout $WORK/b001/_cgo_import.go
+cat >/tmp/go-build97020955/b001/importcfg << 'EOF' # internal
+# import config
+packagefile fmt=/tmp/go-build97020955/b002/_pkg_.a
+packagefile runtime/cgo=/tmp/go-build97020955/b061/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+EOF
+/usr/local/go/pkg/tool/linux_arm64/compile -o $WORK/b001/_pkg_.a -trimpath "$WORK/b001=>" -p main -lang=go1.27 -buildid L1JC9g4UT2_K6t6iaDH4/L1JC9g4UT2_K6t6iaDH4 -goversion go1.27.2 -c=2 -N -l -nolocalimports -importcfg $WORK/b001/importcfg -pack $WORK/b001/_cgo_gotypes.go $WORK/b001/main.cgo1.go $WORK/b001/_cgo_import.go
+cd /src/cmd/refund-count-lab
+go tool pack r $WORK/b001/_pkg_.a $WORK/b001/_x001.o $WORK/b001/_x002.o $WORK/b001/_x003.o # internal
+go tool buildid -w $WORK/b001/_pkg_.a # internal
+cp $WORK/b001/_pkg_.a /root/.cache/go-build/fd/fd3d2df963019e52f7436be14975dd4e2d6b324bb1aea9e9a9aac10962c63f63-d # internal
+cat >/tmp/go-build97020955/b001/importcfg.link << 'EOF' # internal
+packagefile github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab=/tmp/go-build97020955/b001/_pkg_.a
+packagefile fmt=/tmp/go-build97020955/b002/_pkg_.a
+packagefile runtime/cgo=/tmp/go-build97020955/b061/_pkg_.a
+packagefile syscall=/tmp/go-build97020955/b056/_pkg_.a
+packagefile runtime=/tmp/go-build97020955/b009/_pkg_.a
+packagefile errors=/tmp/go-build97020955/b003/_pkg_.a
+packagefile internal/fmtsort=/tmp/go-build97020955/b036/_pkg_.a
+packagefile internal/stringslite=/tmp/go-build97020955/b034/_pkg_.a
+packagefile io=/tmp/go-build97020955/b049/_pkg_.a
+packagefile math=/tmp/go-build97020955/b040/_pkg_.a
+packagefile os=/tmp/go-build97020955/b050/_pkg_.a
+packagefile reflect=/tmp/go-build97020955/b038/_pkg_.a
+packagefile slices=/tmp/go-build97020955/b048/_pkg_.a
+packagefile strconv=/tmp/go-build97020955/b041/_pkg_.a
+packagefile sync=/tmp/go-build97020955/b043/_pkg_.a
+packagefile unicode/utf8=/tmp/go-build97020955/b042/_pkg_.a
+packagefile internal/runtime/sys=/tmp/go-build97020955/b027/_pkg_.a
+packagefile sync/atomic=/tmp/go-build97020955/b045/_pkg_.a
+packagefile internal/asan=/tmp/go-build97020955/b029/_pkg_.a
+packagefile internal/bytealg=/tmp/go-build97020955/b010/_pkg_.a
+packagefile internal/byteorder=/tmp/go-build97020955/b012/_pkg_.a
+packagefile internal/goarch=/tmp/go-build97020955/b006/_pkg_.a
+packagefile internal/msan=/tmp/go-build97020955/b030/_pkg_.a
+packagefile internal/oserror=/tmp/go-build97020955/b053/_pkg_.a
+packagefile internal/race=/tmp/go-build97020955/b031/_pkg_.a
+packagefile internal/runtime/syscall/linux=/tmp/go-build97020955/b021/_pkg_.a
+packagefile internal/strconv=/tmp/go-build97020955/b022/_pkg_.a
+packagefile internal/abi=/tmp/go-build97020955/b005/_pkg_.a
+packagefile internal/chacha8rand=/tmp/go-build97020955/b013/_pkg_.a
+packagefile internal/coverage/rtcov=/tmp/go-build97020955/b014/_pkg_.a
+packagefile internal/cpu=/tmp/go-build97020955/b011/_pkg_.a
+packagefile internal/godebugs=/tmp/go-build97020955/b015/_pkg_.a
+packagefile internal/goexperiment=/tmp/go-build97020955/b016/_pkg_.a
+packagefile internal/goos=/tmp/go-build97020955/b017/_pkg_.a
+packagefile internal/profilerecord=/tmp/go-build97020955/b018/_pkg_.a
+packagefile internal/runtime/atomic=/tmp/go-build97020955/b019/_pkg_.a
+packagefile internal/runtime/cgroup=/tmp/go-build97020955/b020/_pkg_.a
+packagefile internal/runtime/exithook=/tmp/go-build97020955/b024/_pkg_.a
+packagefile internal/runtime/gc=/tmp/go-build97020955/b025/_pkg_.a
+packagefile internal/runtime/gc/scan=/tmp/go-build97020955/b026/_pkg_.a
+packagefile internal/runtime/maps=/tmp/go-build97020955/b028/_pkg_.a
+packagefile internal/runtime/math=/tmp/go-build97020955/b032/_pkg_.a
+packagefile internal/runtime/pprof/label=/tmp/go-build97020955/b033/_pkg_.a
+packagefile internal/trace/tracev2=/tmp/go-build97020955/b035/_pkg_.a
+packagefile math/bits=/tmp/go-build97020955/b023/_pkg_.a
+packagefile internal/reflectlite=/tmp/go-build97020955/b004/_pkg_.a
+packagefile cmp=/tmp/go-build97020955/b037/_pkg_.a
+packagefile internal/filepathlite=/tmp/go-build97020955/b051/_pkg_.a
+packagefile internal/poll=/tmp/go-build97020955/b057/_pkg_.a
+packagefile internal/syscall/execenv=/tmp/go-build97020955/b059/_pkg_.a
+packagefile internal/syscall/unix=/tmp/go-build97020955/b058/_pkg_.a
+packagefile internal/testlog=/tmp/go-build97020955/b060/_pkg_.a
+packagefile io/fs=/tmp/go-build97020955/b052/_pkg_.a
+packagefile time=/tmp/go-build97020955/b055/_pkg_.a
+packagefile internal/unsafeheader=/tmp/go-build97020955/b008/_pkg_.a
+packagefile iter=/tmp/go-build97020955/b039/_pkg_.a
+packagefile unicode=/tmp/go-build97020955/b047/_pkg_.a
+packagefile internal/sync=/tmp/go-build97020955/b044/_pkg_.a
+packagefile internal/synctest=/tmp/go-build97020955/b046/_pkg_.a
+packagefile path=/tmp/go-build97020955/b054/_pkg_.a
+modinfo "0w\xaf\f\x92t\b\x02A\xe1\xc1\a\xe6\xd6\x18\xe6path\tgithub.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab\nmod\tgithub.com/hitpipe/hitpipe/services/processing\t(devel)\t\nbuild\t-buildmode=exe\nbuild\t-compiler=gc\nbuild\t-gcflags=\"all=-N -l\"\nbuild\t-ldflags=\"-linkmode=external -extldflags=-static\"\nbuild\tCGO_ENABLED=1\nbuild\tCGO_CFLAGS=\"-O0 -g\"\nbuild\tCGO_CPPFLAGS=\nbuild\tCGO_CXXFLAGS=\nbuild\tCGO_LDFLAGS=\nbuild\tGOARCH=amd64\nbuild\tGOOS=linux\nbuild\tGOAMD64=v1\n\xf92C1\x86\x18 r\x00\x82B\x10A\x16\xd8\xf2"
+EOF
+mkdir -p $WORK/b001/exe/
+cd .
+GOROOT='/usr/local/go' /usr/local/go/pkg/tool/linux_arm64/link -o $WORK/b001/exe/a.out -importcfg $WORK/b001/importcfg.link -buildmode=exe -buildid=EZrvGpFMyC3M2GWSVtiY/L1JC9g4UT2_K6t6iaDH4/UNkDiyMtqreJapiJCNsK/EZrvGpFMyC3M2GWSVtiY -linkmode=external -extldflags=-static -extld=x86_64-linux-gnu-gcc $WORK/b001/_pkg_.a
+go tool buildid -w $WORK/b001/exe/a.out # internal
+mkdir -p /out/
+cp $WORK/b001/exe/a.out /out/debug
