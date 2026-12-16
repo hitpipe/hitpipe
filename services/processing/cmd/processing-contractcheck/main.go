@@ -3,7 +3,9 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input"
@@ -44,7 +46,11 @@ func run(args []string, out, diagnostics io.Writer) int {
 	fmt.Fprintln(diagnostics, "start processing-contractcheck offline")
 	s, err := input.Read(*fixture)
 	if err != nil {
-		fmt.Fprintln(diagnostics, err)
+		if errors.Is(err, input.ErrTooLarge) {
+			fmt.Fprintf(diagnostics, "%s id=%s\n", input.ErrTooLarge, rand.Text())
+		} else {
+			fmt.Fprintln(diagnostics, err)
+		}
 		return 2
 	}
 	if !eligibility.ValidatePolicy(s.Policy) || s.Now.IsZero() {

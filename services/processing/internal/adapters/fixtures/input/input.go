@@ -19,6 +19,9 @@ import (
 
 const MaxBytes = 1 << 20
 
+// ErrTooLarge identifies a regular file rejected before reading its body.
+var ErrTooLarge = errors.New("FIXTURE_TOO_LARGE")
+
 // Scenario is an offline diagnostic envelope, not a canonical API request.
 type Scenario struct {
 	Policy eligibility.Policy `json:"policy"`
@@ -31,6 +34,23 @@ func Read(path string) (Scenario, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return Scenario{}, errors.New("FIXTURE_UNAVAILABLE")
+	}
+	return readOpened(f)
+}
+
+// readOpened owns f. Check the descriptor, never re-resolve the path.
+// Keep the bounded reader below for streams and changes after Stat.
+func readOpened(f *os.File) (Scenario, error) {
+	info, err := f.Stat()
+	if err != nil {
+		_ = f.Close()
+		return Scenario{}, errors.New("FIXTURE_UNAVAILABLE")
+	}
+	if info.Mode().IsRegular() && info.Size() > MaxBytes {
+		if err := f.Close(); err != nil {
+			return Scenario{}, errors.New("FIXTURE_SIZE_OR_READ")
+		}
+		return Scenario{}, ErrTooLarge
 	}
 	return readScenario(f)
 }
