@@ -1,0 +1,61 @@
++ date -u
+Wed Dec 16 12:09:00 UTC 2026
++ git rev-parse HEAD
+a58459d7ba34b84acacff5cc4fd8e2491928970f
++ git status --short -- docs/labs/pr56/tp/evidence/0302-pz07
++ echo eb10b6da121f6ee0445e60d2ac71073799a94ace
+eb10b6da121f6ee0445e60d2ac71073799a94ace
++ image=hit166-observer:go1.27.2
++ docker image inspect hit166-observer:go1.27.2 --format '{{.Id}}'
+sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
+++ mktemp -d
++ src=/var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.yFw0lhGuH7
++ trap 'rm -rf "$src"' EXIT
++ git archive eb10b6da121f6ee0445e60d2ac71073799a94ace:services/processing
++ tar -xf - -C /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.yFw0lhGuH7
++ cp docs/labs/pr56/tp/evidence/0302-pz07/check.py /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.yFw0lhGuH7/
++ docker run --rm --network none -e GOMAXPROCS=2 -v /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.yFw0lhGuH7:/src:ro -w /src -v /Users/tima/.codex/worktrees/0302-pz07-tp/before:/out hit166-observer:go1.27.2 bash -exc '
+uname -srm
+go version
+python3 -V
+strace -V
+go build -trimpath -buildvcs=false -o /tmp/check ./cmd/processing-contractcheck
+sha256sum /tmp/check testdata/valid.json check.py
+python3 check.py "$1" "$2" > /out/summary.log
+cat /out/summary.log
+if [[ $1 == after ]]; then
+ go test -v -count=1 ./internal/adapters/fixtures/input ./cmd/processing-contractcheck -run "Test(Preflight|FixtureBudget|ReadClosesAfterPartialReadError|StrictFixture|CLIConfiguration)"
+fi' bash before eb10b6da121f6ee0445e60d2ac71073799a94ace
++ uname -srm
+Linux 6.12.54-linuxkit aarch64
++ go version
+go version go1.27.2 linux/arm64
++ python3 -V
+Python 3.11.2
++ strace -V
+strace -- version 6.1
+Copyright (c) 1991-2022 The strace developers <https://strace.io>.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Optional features enabled: no-m32-mpers
++ go build -trimpath -buildvcs=false -o /tmp/check ./cmd/processing-contractcheck
++ sha256sum /tmp/check testdata/valid.json check.py
+1b47b5dc98a1db9705cdc5f7f9ef5bc5ea7e9ab99d778e80c95b23102e9dac1a  /tmp/check
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
+eed3f6196c1de9f7b6e454548f52ddb2290fad404b73d07f5e31696dfbdf2b88  check.py
++ python3 check.py before eb10b6da121f6ee0445e60d2ac71073799a94ace
++ cat /out/summary.log
+before eb10b6da121f6ee0445e60d2ac71073799a94ace
+case      bytes   exit   read_B  open/close  SHA256    result
+normal      1195   0       2390     2/2      same      VALID
+below    1048575   0    2097150     2/2      same      VALID
+edge     1048576   0    2097152     2/2      same      VALID
+over     1048577   2    1048577     1/1      same      FIXTURE_SIZE_OR_READ
+repeat   1048577   2    1048577     1/1      same      FIXTURE_SIZE_OR_READ
+control     1195   0       2390     2/2      same      VALID
+PASS: exact stdout/stderr allowlist, hashes and descriptor balance
++ [[ before == after ]]
++ echo exit=0
+exit=0
++ rm -rf /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.yFw0lhGuH7

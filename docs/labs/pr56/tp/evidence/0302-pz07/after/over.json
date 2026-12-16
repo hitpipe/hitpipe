@@ -1,0 +1,30 @@
+{
+  "case": "over",
+  "size": 1048577,
+  "argv": [
+    "strace",
+    "-f",
+    "-yy",
+    "-s",
+    "0",
+    "-e",
+    "trace=openat,read,close,fstat,newfstatat,statx",
+    "-P",
+    "/tmp/fixture.json",
+    "-o",
+    "/out/over.trace",
+    "/tmp/check",
+    "--fixture",
+    "/tmp/fixture.json",
+    "--format",
+    "json"
+  ],
+  "exit": 2,
+  "read_bytes": 0,
+  "opens": 1,
+  "closes": 1,
+  "sha_before": "f2625e56cdce9d45af1dabd6fe7376a980d13fe425b5ba169fe4f43e19684ad5",
+  "sha_after": "f2625e56cdce9d45af1dabd6fe7376a980d13fe425b5ba169fe4f43e19684ad5",
+  "result": "FIXTURE_TOO_LARGE",
+  "event_id": "6SGD55TAK2XQ3OHTCTI7D7HBQF"
+}
