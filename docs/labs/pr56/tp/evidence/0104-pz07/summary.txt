@@ -1,0 +1,32 @@
+Go 1.27.2 linux/arm64 | GOMAXPROCS=1 | warmup 3 + measured 11 | ms/batch
+SHA 0578feeaf5697bc9b02e6893198b47479845f88b
+N=262147 equal=true count=131178 rows_B=75498336 column_B=2097176 packed_B=32776
+rows          median=  0.772635  min=  0.671323  max=  0.978667
+project       median=  0.782083  min=  0.745802  max=  0.942552
+column        median=  0.068458  min=  0.066073  max=  0.070438
+project_scan  median=  0.861969  min=  0.795833  max=  1.065177
+pack          median=  0.740885  min=  0.699031  max=  0.795052
+bits          median=  0.001219  min=  0.001187  max=  0.001248
+pack_scan     median=  0.742448  min=  0.705542  max=  0.841427
+N=4099 equal=true count=2079 rows_B=1180512 column_B=32792 packed_B=520
+rows          median=  0.001760  min=  0.001647  max=  0.001867
+project       median=  0.015498  min=  0.014904  max=  0.015805
+column        median=  0.000971  min=  0.000928  max=  0.001011
+project_scan  median=  0.016304  min=  0.015109  max=  0.016841
+pack          median=  0.003511  min=  0.003397  max=  0.003916
+bits          median=  0.000017  min=  0.000017  max=  0.000019
+pack_scan     median=  0.003473  min=  0.003348  max=  0.003672
+objdump: packedCount / math/bits.OnesCount64
+performance_test.go:56  0x1942e8    0e205800    VCNT V0.B8, V0.B8
+performance_test.go:56  0x1942ec    2e303800    VUADDLV V0.B8, V0
+1000 calls: fresh File.Read vs reuse of second snapshot by path
+fresh         median=119.719041  min=118.028166  max=121.355458
+reuse         median= 59.927584  min= 59.597709  max= 61.358250
+static: stdout, stderr and exit identical on every request
+same path step=1 input=valid.json equal=true
+fresh {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+reuse {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+same path step=2 input=refunded.json equal=false
+fresh {"status":"INELIGIBLE","reason":"REFUND"}
+reuse {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+loadavg(1m) samples: 20 range 0.45 0.57

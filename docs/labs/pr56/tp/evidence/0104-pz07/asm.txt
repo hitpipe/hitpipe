@@ -1,0 +1,17 @@
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.packedCount(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:53	0x1942d0		f90007e0		MOVD R0, 8(RSP)		
+  performance_test.go:55	0x1942d4		aa1f03e2		MOVD ZR, R2		
+  performance_test.go:55	0x1942d8		aa1f03e3		MOVD ZR, R3		
+  performance_test.go:55	0x1942dc		14000008		JMP 8(PC)		
+  performance_test.go:55	0x1942e0		f8627804		MOVD (R0)(R2<<3), R4	
+  performance_test.go:56	0x1942e4		9e670080		FMOVD R4, F0		
+  performance_test.go:56	0x1942e8		0e205800		VCNT V0.B8, V0.B8	
+  performance_test.go:56	0x1942ec		2e303800		VUADDLV V0.B8, V0	
+  performance_test.go:56	0x1942f0		9e660004		FMOVD F0, R4		
+  performance_test.go:56	0x1942f4		8b030083		ADD R3, R4, R3		
+  performance_test.go:55	0x1942f8		91000442		ADD $1, R2, R2		
+  performance_test.go:55	0x1942fc		eb02003f		CMP R2, R1		
+  performance_test.go:55	0x194300		54ffff0c		BGT -8(PC)		
+  performance_test.go:58	0x194304		aa0303e0		MOVD R3, R0		
+  performance_test.go:58	0x194308		d65f03c0		RET			
+  performance_test.go:58	0x19430c		00000000		?			

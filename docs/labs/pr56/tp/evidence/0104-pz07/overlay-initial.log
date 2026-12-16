@@ -1,0 +1,18 @@
+0578feeaf5697bc9b02e6893198b47479845f88b
+Wed Dec 16 06:38:12 UTC 2026
++ echo 0578feeaf5697bc9b02e6893198b47479845f88b
++ date -u
++ go version
+go version go1.27.2 linux/arm64
+GOMAXPROCS=1 CGO_ENABLED=0
++ echo 'GOMAXPROCS=1 CGO_ENABLED=0'
++ cd cmd/processing-contractcheck
++ sed -n '1,/^)/p; /^func run(/,$p' main.go
++ sed 's/func run(/func runCached(/;s/sourcefacts.File{Path: \*fixture}/cached{sourcefacts.File{Path: *fixture}}/'
++ grep 'cached{' /out/control.go
+	r := evaluatepaidorder.EvaluatePaidOrder(context.Background(), evaluatepaidorder.Request{Policy: s.Policy, CaseID: s.Facts.CaseID, SessionID: s.Facts.SessionID, Now: s.Now}, cached{sourcefacts.File{Path: *fixture}})
++ echo '{"Replace":{"/src/cmd/processing-contractcheck/control_generated_test.go":"/out/control.go"}}'
++ go test -c -tags=pz07control -overlay=/out/overlay.json -o /out/series.test .
+# github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck [github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.test]
+/out/control.go:14:2: "os" imported and not used
+exit=1

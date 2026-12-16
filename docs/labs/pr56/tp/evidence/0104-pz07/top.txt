@@ -1,0 +1,24 @@
+f629f8c9f50d55e63001ac79e96afb4a2fd0ae4d
+File: flow.test
+Build ID: c52d7748b08ea5d5073b3369d1b7c4677b306f82
+Type: cpu
+Time: 2026-12-16 06:36:28 UTC
+Duration: 7.61s, Total samples = 3.75s (49.26%)
+Showing nodes accounting for 1.36s, 36.27% of 3.75s total
+Dropped 94 nodes (cum <= 0.02s)
+Showing top 14 nodes out of 189
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      3.75s   100%  cmd/processing-contractcheck.TestOrderFlow
+         0     0%     0%      3.75s   100%  testing.tRunner
+         0     0%     0%      3.73s 99.47%  cmd/processing-contractcheck.run
+         0     0%     0%      3.66s 97.60%  internal/adapters/fixtures/input.Read
+     0.02s  0.53%  0.53%      3.05s 81.33%  internal/adapters/fixtures/input.readScenario
+         0     0%  0.53%      2.23s 59.47%  internal/adapters/fixtures/input.StrictDecode
+         0     0%  0.53%      1.84s 49.07%  internal/application/evaluatepaidorder.EvaluatePaidOrder
+         0     0%  0.53%      1.83s 48.80%  internal/adapters/fixtures/sourcefacts.File.Read
+     0.06s  1.60%  2.13%      1.50s 40.00%  internal/adapters/fixtures/input.walk
+     1.22s 32.53% 34.67%      1.22s 32.53%  internal/runtime/syscall/linux.Syscall6
+     0.02s  0.53% 35.20%      1.21s 32.27%  syscall.RawSyscall6
+         0     0% 35.20%      0.77s 20.53%  syscall.Syscall
+     0.02s  0.53% 35.73%      0.73s 19.47%  encoding/json.(*Decoder).Token
+     0.02s  0.53% 36.27%      0.70s 18.67%  runtime.mallocgc
