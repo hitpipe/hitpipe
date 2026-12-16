@@ -1,0 +1,11 @@
+after 2e6fbb923f29a984432d845cfde5f9e10634f866
+case      bytes   exit   read_B  open/close  SHA256    result
+normal      1195   0       2390     2/2      same      VALID
+below    1048575   0    2097150     2/2      same      VALID
+edge     1048576   0    2097152     2/2      same      VALID
+over     1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=6SGD55TAK2XQ3OHTCTI7D7HBQF  stdout=empty  descriptor=closed
+repeat   1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=UFYXQKP5N2JFFCBVSD5FFENWTE  stdout=empty  descriptor=closed
+control     1195   0       2390     2/2      same      VALID
+PASS: exact stdout/stderr allowlist, hashes and descriptor balance
