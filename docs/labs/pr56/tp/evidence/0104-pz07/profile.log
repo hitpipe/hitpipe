@@ -1,0 +1,42 @@
++ date -u
+Wed Dec 16 06:36:19 UTC 2026
++ echo f629f8c9f50d55e63001ac79e96afb4a2fd0ae4d
++ uname -srm
+f629f8c9f50d55e63001ac79e96afb4a2fd0ae4d
+Linux 6.12.54-linuxkit aarch64
++ go version
+go version go1.27.2 linux/arm64
++ go env GOOS GOARCH CGO_ENABLED
+linux
+arm64
+0
++ nproc
+10
++ cat /sys/fs/cgroup/cpu.max
+max 100000
++ head -8 /proc/cpuinfo
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
++ sha256sum testdata/valid.json testdata/refunded.json
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
+a10ce4083e8e0e24aada2e88a22f0baa40e5a40d2e2039e3c47ece124073ef64  testdata/refunded.json
++ cd cmd/processing-contractcheck
++ go test -c -o /out/flow.test .
++ sha256sum /out/flow.test
+9df40ff01ae1cf94a9d01393a6404a608538808f3d231bcd45b8fa0f616645b9  /out/flow.test
++ PZ07=1
++ /out/flow.test -test.run '^TestOrderFlow$' -test.v -test.cpuprofile=/out/flow.pprof
+=== RUN   TestOrderFlow
+    profile_test.go:24: 60000 calls to run, alternating valid/refunded, all stdout and exit codes match
+--- PASS: TestOrderFlow (7.62s)
+PASS
++ go tool pprof -top -cum -nodecount=50 /out/flow.test /out/flow.pprof
++ go tool pprof -top -nodecount=30 /out/flow.test /out/flow.pprof
++ go tool pprof '-list=main.run|processing-contractcheck.run' /out/flow.test /out/flow.pprof
+exit=0
