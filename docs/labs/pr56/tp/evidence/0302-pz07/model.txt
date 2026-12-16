@@ -1,0 +1,12 @@
+Processing | TP-FR-01 | offline | risk R05
+Operator -> untrusted JSON || input.Read -> evaluator -> verdict
+                           ^^ trust boundary: open file descriptor
+Assets: read budget, descriptor availability, verdict integrity.
+L: 1 rare, 2 conditional, 3 ordinary file choice.
+I: 1 retry, 2 wasted I/O or diagnostic leak, 3 false verdict.
+Risk = L x I. Synthetic data only.
+R05 SIZE   3 x 2 = 6  SELECT: file choice alone costs up to 1 MiB + 1
+R03 READ   2 x 3 = 6  retain: EIO test, no partial facts returned
+R05 JSON   2 x 3 = 6  retain: strict schema and duplicate rejection
+R05 LOG    2 x 2 = 4  retain: safe codes, check both output streams
+R06 OUTPUT 1 x 1 = 1  accept: writer error exit, repeat locally
