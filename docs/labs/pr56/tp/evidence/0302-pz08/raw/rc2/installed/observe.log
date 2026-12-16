@@ -1,0 +1,149 @@
++ docker image inspect hit166-observer:go1.27.2 --format '{{.Id}}'
+sha256:7c462f56edc026ed75719fa4b890bc792e14541bdb75e78dc4548add5eb9c744
++ docker run --rm --network none --cpus=2 --memory=512m --memory-swap=512m --pids-limit=512 -e GOMAXPROCS=2 -e SOURCE=2936b6f112d530785f09942279e91ef2e6b10c84 -e TAG=0302-pz08-tp-rc2 -e HASH=e407ff6f71bd9104551f55a674ff81d3eaa41a60cb609652ca37b57bdb909ef5 -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/run2/processing-linux-arm64-49796056380:/pkg:ro -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/merge119/run123/processing-linux-arm64-49791938336:/base:ro -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/repo/docs/labs/pr56/tp/evidence:/lab:ro -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/repo/docs/labs/pr56/tp/evidence/0302-pz08/raw/rc2/installed:/out hit166-observer:go1.27.2 bash /lab/0302-pz08/install-test.sh observe
++ date -u
+Wed Dec 16 12:28:19 UTC 2026
++ uname -srm
+Linux 6.12.54-linuxkit aarch64
++ cat /etc/debian_version
+12.15
++ dpkg-query -W bash coreutils passwd util-linux tar gzip diffutils
+bash	5.2.15-2+b13
+coreutils	9.1-1
+diffutils	1:3.8-4
+gzip	1.12-1
+passwd	1:4.13+dfsg1-1+deb12u2
+tar	1.34+dfsg-1.2+deb12u1
+util-linux	2.38.1-5+deb12u3
++ groupadd hp-read
++ useradd -M -g hp-read -s /usr/sbin/nologin hp-run
++ useradd -M -g hp-read -s /usr/sbin/nologin hp-config
++ name=processing-1.0.1-linux-arm64
++ cd /pkg
++ sha256sum -c processing-1.0.1-linux-arm64.tar.gz.sha256
+processing-1.0.1-linux-arm64.tar.gz: OK
+++ sha256sum processing-1.0.1-linux-arm64.tar.gz
+++ cut '-d ' -f1
++ test e407ff6f71bd9104551f55a674ff81d3eaa41a60cb609652ca37b57bdb909ef5 = e407ff6f71bd9104551f55a674ff81d3eaa41a60cb609652ca37b57bdb909ef5
++ tar xzf processing-1.0.1-linux-arm64.tar.gz -C /tmp
++ cd /tmp
++ bash processing-1.0.1-linux-arm64/install.sh
+./INSTALL.md: OK
+./VERSION: OK
+./hp-check: OK
+./install.sh: OK
+./output.conf.default: OK
+./platform.lock: OK
+./processing-contractcheck: OK
+./valid.json: OK
+version=1.0.1 commit=2936b6f112d530785f09942279e91ef2e6b10c84 dirty=false buildmode=release
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+VALID FINANCIAL_ELIGIBILITY_ONLY
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ bin=/usr/local/lib/hitpipe/processing-contractcheck
++ cmp /usr/local/lib/hitpipe/processing-contractcheck processing-1.0.1-linux-arm64/processing-contractcheck
++ cmp /usr/local/bin/hp-check processing-1.0.1-linux-arm64/hp-check
++ sha256sum /usr/local/lib/hitpipe/processing-contractcheck /usr/local/bin/hp-check
+20402a9c1efe54a47b05a2cd75cd31ab4731ff82cf596ef880531a021fca3202  /usr/local/lib/hitpipe/processing-contractcheck
+bf5886d4a1fd36a93e13a3ddeca87a47331935aded248a67f1afb773a4626e56  /usr/local/bin/hp-check
++ runuser -u hp-run -- hp-check --version
++ grep -F 'version=1.0.1 commit=2936b6f112d530785f09942279e91ef2e6b10c84 dirty=false buildmode=release'
+version=1.0.1 commit=2936b6f112d530785f09942279e91ef2e6b10c84 dirty=false buildmode=release
++ runuser -u hp-run -- hp-check --help
+hp-check [--version|--help]
++ runuser -u hp-run -- hp-check
++ grep -Fx 'VALID FINANCIAL_ELIGIBILITY_ONLY'
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+VALID FINANCIAL_ELIGIBILITY_ONLY
++ cfg=/etc/hitpipe/output.conf
++ stat -c '%U:%G %a' /etc/hitpipe/output.conf
+hp-config:hp-read 640
++ runuser -u hp-run -- test '!' -w /etc/hitpipe/output.conf
++ runuser -u hp-config -- bash -c 'echo json > /etc/hitpipe/output.conf'
++ runuser -u hp-run -- hp-check
++ grep -Fx '{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}'
+config=/etc/hitpipe/output.conf format=json
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
++ runuser -u hp-config -- bash -c 'echo text > /etc/hitpipe/output.conf'
++ cmp /etc/hitpipe/output.conf processing-1.0.1-linux-arm64/output.conf.default
++ [[ observe == observe ]]
++ python3 -V
+Python 3.11.2
++ strace -V
+strace -- version 6.1
+Copyright (c) 1991-2022 The strace developers <https://strace.io>.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Optional features enabled: no-m32-mpers
++ go version
+go version go1.27.2 linux/arm64
++ mkdir /tmp/work /tmp/work/testdata /tmp/proof
++ cd /tmp/work
++ ln -s /usr/local/share/hitpipe/valid.json testdata/valid.json
++ ln -s /usr/local/lib/hitpipe/processing-contractcheck /tmp/check
++ readlink -f /tmp/check
+/usr/local/lib/hitpipe/processing-contractcheck
++ chown hp-run /tmp/proof
++ sed s@/out@/tmp/proof@g /lab/0302-pz07/check.py
++ runuser -u hp-run -- python3 verify.py after 0302-pz08-tp-rc2
++ cat /out/summary.log
+after 0302-pz08-tp-rc2
+case      bytes   exit   read_B  open/close  SHA256    result
+normal      1195   0       2390     2/2      same      VALID
+below    1048575   0    2097150     2/2      same      VALID
+edge     1048576   0    2097152     2/2      same      VALID
+over     1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=3FYME3JDSGOABDJRWJUHCFHMDQ  stdout=empty  descriptor=closed
+repeat   1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=OSXOXSA5D6RKN3IGB72QSJY7WA  stdout=empty  descriptor=closed
+control     1195   0       2390     2/2      same      VALID
+PASS: exact stdout/stderr allowlist, hashes and descriptor balance
++ cp /tmp/proof/below.json /tmp/proof/below.stderr /tmp/proof/below.stdout /tmp/proof/below.trace /tmp/proof/control.json /tmp/proof/control.stderr /tmp/proof/control.stdout /tmp/proof/control.trace /tmp/proof/edge.json /tmp/proof/edge.stderr /tmp/proof/edge.stdout /tmp/proof/edge.trace /tmp/proof/normal.json /tmp/proof/normal.stderr /tmp/proof/normal.stdout /tmp/proof/normal.trace /tmp/proof/over.json /tmp/proof/over.stderr /tmp/proof/over.stdout /tmp/proof/over.trace /tmp/proof/repeat.json /tmp/proof/repeat.stderr /tmp/proof/repeat.stdout /tmp/proof/repeat.trace /out/
++ mkdir /tmp/previous
++ tar xzf /base/processing-1.0.1-linux-arm64.tar.gz -C /tmp/previous
++ ln -s /tmp/previous/processing-1.0.1-linux-arm64/processing-contractcheck A
++ ln -s /usr/local/lib/hitpipe/processing-contractcheck B
++ ln -s testdata/valid.json valid.json
++ ./A --version
+version=1.0.1 commit=c04e326890c2cd9526d17d2205e89241829355ae dirty=false buildmode=release
++ ./B --version
+version=1.0.1 commit=2936b6f112d530785f09942279e91ef2e6b10c84 dirty=false buildmode=release
++ sha256sum A B valid.json
+60bbf4c8ffd83b2e95f58440e2d3409a40f547f87bfcaf45a9c484d435f916dc  A
+20402a9c1efe54a47b05a2cd75cd31ab4731ff82cf596ef880531a021fca3202  B
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  valid.json
++ go build -trimpath -o measure /lab/0302-pz06/measure.go
++ runuser -u hp-run -- ./measure
++ cd /out
++ sed 's/A=4060506/A=eb10b6d/g;s/B=31522ae/B=0302-pz08-tp-rc2/g' /lab/0302-pz06/summary.py
++ python3 /tmp/perf.py
++ tail -21 performance.log
+STRESS B=0302-pz08-tp-rc2   valid.json   barrier launch   2 CPUs / 512 MiB
+phase     n    correct  errors  timeout    median ms     max ms     max RSS MiB
+stress    8     8/8        0        0        1.4129     2.2447        6.8320
+stress   16    16/16       0        0        1.1217     2.4676        6.8320
+stress   32    32/32       0        0       31.7028    35.9024        8.9258
+control   1     1/1        0        0        0.5137     0.5137        8.9258
+Control VALID + reason OK. Single limits 50 ms, 16 MiB: PASS
+QUALITY GATE v2   A=eb10b6d (reference)   B=0302-pz08-tp-rc2 (candidate)   trend only
+n = 1   complete: 21 per version   A MAD ms = 0.030667
+metric          A          B      budget B   accept B   gate limit    regression
+time ms     0.55325    0.53808       50.0    PASS        0.66390    PASS
+RSS MiB     6.82031    6.81641       16.0    PASS        7.82031    PASS
+n = 4   complete: 84 per version   A MAD ms = 0.112104
+metric          A          B      budget B   accept B   gate limit    regression
+time ms     0.63838    0.63198      100.0    PASS        0.97469    PASS
+RSS MiB     6.83203    6.85156       16.0    PASS        7.83203    PASS
+Boundary tests (4): equality PASS, +0.001 REVIEW
+1 A median MAD peak min_ms max_ms min_RSS 0.55325 0.030667 6.8203125 0.485084 0.659542 4.7265625
+1 B median MAD peak min_ms max_ms min_RSS 0.538083 0.01995900000000006 6.81640625 0.504334 0.611375 4.734375
+4 A median MAD peak min_ms max_ms min_RSS 0.638375 0.11210400000000004 6.83203125 0.521334 1.221334 6.78515625
+4 B median MAD peak min_ms max_ms min_RSS 0.631979 0.10620799999999997 6.8515625 0.518292 1.225292 6.78515625
++ echo exit=0
+exit=0

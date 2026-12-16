@@ -1,0 +1,30 @@
+{
+  "case": "edge",
+  "size": 1048576,
+  "argv": [
+    "strace",
+    "-f",
+    "-yy",
+    "-s",
+    "0",
+    "-e",
+    "trace=openat,read,close,fstat,newfstatat,statx",
+    "-P",
+    "/tmp/fixture.json",
+    "-o",
+    "/tmp/proof/edge.trace",
+    "/tmp/check",
+    "--fixture",
+    "/tmp/fixture.json",
+    "--format",
+    "json"
+  ],
+  "exit": 0,
+  "read_bytes": 2097152,
+  "opens": 2,
+  "closes": 2,
+  "sha_before": "17e28d23fea6e608d5e5ced37ddaf1d14cc33f217c8d380bb4a6e2f804eb2b34",
+  "sha_after": "17e28d23fea6e608d5e5ced37ddaf1d14cc33f217c8d380bb4a6e2f804eb2b34",
+  "result": "VALID",
+  "event_id": null
+}

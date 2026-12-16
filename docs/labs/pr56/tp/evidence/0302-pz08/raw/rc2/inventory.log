@@ -1,0 +1,66 @@
++ date -u
+Wed Dec 16 12:27:42 UTC 2026
++ echo 2936b6f112d530785f09942279e91ef2e6b10c84 golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+2936b6f112d530785f09942279e91ef2e6b10c84 golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
++ cd /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/run2/processing-linux-arm64-49796056380
++ shasum -a 256 -c processing-1.0.1-linux-arm64.tar.gz.sha256
+processing-1.0.1-linux-arm64.tar.gz: OK
++ tar xzf /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/run2/processing-linux-arm64-49796056380/processing-1.0.1-linux-arm64.tar.gz -C /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.OZaiMqr1iz
+++ git log -1 --format=%H 2936b6f112d530785f09942279e91ef2e6b10c84 -- services/processing
++ src=2936b6f112d530785f09942279e91ef2e6b10c84
+++ sed -n 's/^source=//p' /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.OZaiMqr1iz/processing-1.0.1-linux-arm64/VERSION
++ test 2936b6f112d530785f09942279e91ef2e6b10c84 = 2936b6f112d530785f09942279e91ef2e6b10c84
++ git diff --exit-code 2936b6f112d530785f09942279e91ef2e6b10c84 2936b6f112d530785f09942279e91ef2e6b10c84 -- services/processing
++ docker run --network none --rm -v /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.OZaiMqr1iz:/src:ro -w /src -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/repo/docs/labs/pr56/tp/evidence/0302-pz08/raw/rc2:/out -e CGO_ENABLED=0 golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f bash -exc '
+go version
+bin=processing-1.0.1-linux-arm64/processing-contractcheck
+go version -m "$bin" > /out/buildinfo.txt
+cat /out/buildinfo.txt
+grep -F "go$(sed -n s/^go=//p packaging/linux-arm64/platform.lock)" /out/buildinfo.txt
+go list -deps -f "{{.ImportPath}} {{.Standard}}" ./cmd/processing-contractcheck > /out/imports.txt
+go list -m all > /out/modules.txt
+cd processing-1.0.1-linux-arm64
+sha256sum -c SHA256SUMS
+sha256sum * > /out/files.sha256
+cat VERSION
+./processing-contractcheck --version'
++ go version
+go version go1.27.5 linux/arm64
++ bin=processing-1.0.1-linux-arm64/processing-contractcheck
++ go version -m processing-1.0.1-linux-arm64/processing-contractcheck
++ cat /out/buildinfo.txt
+processing-1.0.1-linux-arm64/processing-contractcheck: go1.27.5
+	path	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck
+	mod	github.com/hitpipe/hitpipe/services/processing	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0
+++ sed -n 's/^go=//p' packaging/linux-arm64/platform.lock
++ grep -F go1.27.5 /out/buildinfo.txt
+processing-1.0.1-linux-arm64/processing-contractcheck: go1.27.5
++ go list -deps -f '{{.ImportPath}} {{.Standard}}' ./cmd/processing-contractcheck
++ go list -m all
++ cd processing-1.0.1-linux-arm64
++ sha256sum -c SHA256SUMS
+./INSTALL.md: OK
+./VERSION: OK
+./hp-check: OK
+./install.sh: OK
+./output.conf.default: OK
+./platform.lock: OK
+./processing-contractcheck: OK
+./valid.json: OK
++ sha256sum INSTALL.md SHA256SUMS VERSION hp-check install.sh output.conf.default platform.lock processing-contractcheck valid.json
++ cat VERSION
+version=1.0.1
+source=2936b6f112d530785f09942279e91ef2e6b10c84
++ ./processing-contractcheck --version
+version=1.0.1 commit=2936b6f112d530785f09942279e91ef2e6b10c84 dirty=false buildmode=release
++ docker run --rm -v /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.OZaiMqr1iz/processing-1.0.1-linux-arm64/processing-contractcheck:/bin/rc:ro -v /Users/tima/Documents/Codex/2026-10-18/files-pasted-by-the-user-hitpipe/research/0302-pz08/inputs/govulncheck:/bin/check:ro golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f /bin/check -mode binary -json /bin/rc
++ echo exit=0
+exit=0
++ rm -rf /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.OZaiMqr1iz

@@ -1,0 +1,11 @@
+after 0302-pz08-tp-rc2
+case      bytes   exit   read_B  open/close  SHA256    result
+normal      1195   0       2390     2/2      same      VALID
+below    1048575   0    2097150     2/2      same      VALID
+edge     1048576   0    2097152     2/2      same      VALID
+over     1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=3FYME3JDSGOABDJRWJUHCFHMDQ  stdout=empty  descriptor=closed
+repeat   1048577   2          0     1/1      same      FIXTURE_TOO_LARGE
+  id=OSXOXSA5D6RKN3IGB72QSJY7WA  stdout=empty  descriptor=closed
+control     1195   0       2390     2/2      same      VALID
+PASS: exact stdout/stderr allowlist, hashes and descriptor balance

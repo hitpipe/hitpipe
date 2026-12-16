@@ -1,0 +1,30 @@
+{
+  "case": "normal",
+  "size": 1195,
+  "argv": [
+    "strace",
+    "-f",
+    "-yy",
+    "-s",
+    "0",
+    "-e",
+    "trace=openat,read,close,fstat,newfstatat,statx",
+    "-P",
+    "/tmp/fixture.json",
+    "-o",
+    "/tmp/proof/normal.trace",
+    "/tmp/check",
+    "--fixture",
+    "/tmp/fixture.json",
+    "--format",
+    "json"
+  ],
+  "exit": 0,
+  "read_bytes": 2390,
+  "opens": 2,
+  "closes": 2,
+  "sha_before": "938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50",
+  "sha_after": "938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50",
+  "result": "VALID",
+  "event_id": null
+}
