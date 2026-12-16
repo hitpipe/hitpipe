@@ -1,0 +1,22 @@
+version=1.0.1 commit=d6e118e18af1380af6a7fae1deb3ecb0432102e6 dirty=false buildmode=release
+Backup and initial state
+e6d4186a938579ceed4ed5b2fccd42a32448dcda6b0ddbcfd49fc70177bbe9ae  /etc/hitpipe/output.conf
+e6d4186a938579ceed4ed5b2fccd42a32448dcda6b0ddbcfd49fc70177bbe9ae  /root/backup/output.conf
+config=/etc/hitpipe/output.conf format=json
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout={"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"} exit=0
+Changed
+b9e68e1bea3e5b19ca6b2f98b73a54b73daafaa250484902e09982e07a12e733  /etc/hitpipe/output.conf
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+Restored
+e6d4186a938579ceed4ed5b2fccd42a32448dcda6b0ddbcfd49fc70177bbe9ae  /etc/hitpipe/output.conf
+cmp exit=0; owner and mode match
+config=/etc/hitpipe/output.conf format=json
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout={"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"} exit=0
+stage=restore exit=0

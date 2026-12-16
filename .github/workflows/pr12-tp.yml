@@ -56,3 +56,26 @@ jobs:
         if: always()
         run: |
           echo 'Missing component = NOT_IMPLEMENTED / student checks NOT_RUN. Green bootstrap is not laboratory PASS, human review, merge, or acceptance.' >> "$GITHUB_STEP_SUMMARY"
+
+  processing-package:
+    name: Processing package Linux arm64
+    needs: component
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Build and verify Processing packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/packages"
+          docker run --rm --network none -v "$PWD:/src:ro" -v "$RUNNER_TEMP/packages:/out" -w /src \
+            golang:1.27.2-bookworm@sha256:5cf287a799e6b94384bad13d16b14904c531f51ba65792237e122ce42b392f61 \
+            bash services/processing/packaging/linux-arm64/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: processing-linux-arm64-${{ github.run_id }}
+          path: ${{ runner.temp }}/packages/
+          if-no-files-found: error

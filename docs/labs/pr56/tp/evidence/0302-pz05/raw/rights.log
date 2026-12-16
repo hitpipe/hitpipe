@@ -1,0 +1,17 @@
+uid=1000(hp-run) gid=1000(hp-read) groups=1000(hp-read)
+uid=1001(hp-config) gid=1000(hp-read) groups=1000(hp-read)
+/etc/hitpipe/output.conf hp-config:hp-read 640
+/usr/local/lib/hitpipe/processing-contractcheck root:root 755
+/etc/hitpipe root:hp-read 750
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+hp-run: open for append /etc/hitpipe/output.conf
+_: line 1: /etc/hitpipe/output.conf: Permission denied
+exit=1
+hp-config wrote text to output.conf exit=0
+hp-config: open for append /usr/local/lib/hitpipe/processing-contractcheck
+_: line 1: /usr/local/lib/hitpipe/processing-contractcheck: Permission denied
+exit=1
+stage=rights exit=0

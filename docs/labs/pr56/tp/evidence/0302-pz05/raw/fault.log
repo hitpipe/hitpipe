@@ -1,0 +1,14 @@
+version=1.0.0 commit=d6e118e18af1380af6a7fae1deb3ecb0432102e6 dirty=false buildmode=release
+baseline: text
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+hp-config wrote xml, hp-run runs hp-check
+CONFIG_INVALID file=/etc/hitpipe/output.conf expected=text|json
+exit=2 stdout_bytes=0
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+stage=fault exit=0
