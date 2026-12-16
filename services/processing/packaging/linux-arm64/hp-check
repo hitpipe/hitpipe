@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+bin=/usr/local/lib/hitpipe/processing-contractcheck
+cfg=/etc/hitpipe/output.conf
+if [[ $# == 1 && $1 == --version ]]; then exec "$bin" --version; fi
+# HELP
+if (( $# )); then echo INVALID_ARGUMENTS >&2; exit 2; fi
+if [[ ! -r $cfg ]]; then echo "CONFIG_UNREADABLE file=$cfg" >&2; exit 2; fi
+mapfile -t lines < "$cfg"
+if (( ${#lines[@]} != 1 )) || [[ ${lines[0]} != text && ${lines[0]} != json ]]; then
+    echo "CONFIG_INVALID file=$cfg expected=text|json" >&2
+    exit 2
+fi
+echo "config=$cfg format=${lines[0]}" >&2
+exec "$bin" --fixture /usr/local/share/hitpipe/valid.json --format "${lines[0]}"
