@@ -1,0 +1,28 @@
+normal 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+future 0 {"status":"INCOMPLETE","reason":"INVALID_FACT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_FACT
+late 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+badbytes 2 start processing-contractcheck offline
+INVALID_JSON
+null 2 start processing-contractcheck offline
+INVALID_JSON
+subsecond 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+negative 0 {"status":"INCOMPLETE","reason":"INVALID_FACT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_FACT
+short 0 {"status":"INCOMPLETE","reason":"INVALID_CONTEXT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_CONTEXT
+blank 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+surrogate 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
