@@ -1,0 +1,62 @@
+warning: File "/usr/local/go/src/runtime/runtime-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /usr/local/go/src/runtime/runtime-gdb.py
+line to your configuration file "/root/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/root/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x4aa701: file /usr/local/go/src/time/format_rfc3339.go, line 158.
+Breakpoint 2 at 0x4a5aa8: file /usr/local/go/src/time/format.go, line 1283.
+Breakpoint 3 at 0x5b2488: file /src/internal/adapters/fixtures/input/input.go, line 71.
+start processing-contractcheck offline
+[New Thread 1.1318]
+[New Thread 1.1319]
+
+Thread 1 hit Breakpoint 1, time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+158			t, err := Parse(RFC3339, string(b))
+#0  time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+#1  0x00000000004ae518 in time.(*Time).UnmarshalText (t=..., data=..., ~r0=...) at /usr/local/go/src/time/time.go:1646
+#2  0x0000000000557ffb in encoding/json/v2.(*timeArshaler).unmarshal (a=..., b=..., err=...) at /usr/local/go/src/encoding/json/v2/arshal_time.go:398
+#3  0x0000000000580714 in encoding/json/v2.makeTimeArshaler.func4 (dec=..., va=..., uo=..., err=...) at /usr/local/go/src/encoding/json/v2/arshal_time.go:193
+#0  time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+158			t, err := Parse(RFC3339, string(b))
+$1 = {array = 0x3f101c40a207 "2026-10-18T09:00:00+00:60\",\n    \"mode\": \"payment\",\n    \"payment_status\": \"paid\",\n    \"currency\": \"usd\",\n    \"amount_total\": 12000,\n    \"line_items_complete\": true,\n    \"line_item_count\": 1,\n    \"price"..., len = 25, cap = 26}
+Warning: the current language does not match this frame.
+0x3f101c40a207:	50 '2'	48 '0'	50 '2'	54 '6'	45 '-'	49 '1'	48 '0'	45 '-'
+0x3f101c40a20f:	49 '1'	56 '8'	84 'T'	48 '0'	57 '9'	58 ':'	48 '0'	48 '0'
+0x3f101c40a217:	58 ':'	48 '0'	48 '0'	43 '+'	48 '0'	48 '0'	58 ':'	54 '6'
+0x3f101c40a21f:	48 '0'
+
+Thread 1 hit Breakpoint 2, time.parse (layout=..., value=..., defaultLocation=..., local=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format.go:1283
+1283				zoneOffset = (hr*60+mm)*60 + ss // offset is in seconds
+#0  time.parse (layout=..., value=..., defaultLocation=..., local=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format.go:1283
+#1  0x00000000004a35a8 in time.Parse (layout=..., value=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format.go:1033
+#2  0x00000000004aa765 in time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+#3  0x00000000004ae518 in time.(*Time).UnmarshalText (t=..., data=..., ~r0=...) at /usr/local/go/src/time/time.go:1646
+Num     Type           Disp Enb Address            What
+2       breakpoint     keep y   0x00000000004a5aa8 in time.parse at /usr/local/go/src/time/format.go:1283
+	stop only if mm == 60
+	breakpoint already hit 1 time
+$2 = 0
+$3 = 60
+$4 = 0
+1284				switch sign[0] {
+$5 = 3600
+
+Thread 1 hit Breakpoint 3, github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at /src/internal/adapters/fixtures/input/input.go:71
+71		return nil
+#0  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode (b=..., out=..., ~r0=...) at /src/internal/adapters/fixtures/input/input.go:71
+#1  0x00000000005b200d in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.readScenario (f=..., ~r0=..., ~r1=...) at /src/internal/adapters/fixtures/input/input.go:45
+#2  0x00000000005b1aca in github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.Read (path=..., ~r0=..., ~r1=...) at /src/internal/adapters/fixtures/input/input.go:34
+#3  0x00000000005b5911 in main.run (args=..., out=..., diagnostics=..., ~r0=...) at /src/cmd/processing-contractcheck/main.go:44
+#4  0x00000000005b50d9 in main.main () at /src/cmd/processing-contractcheck/main.go:22
+
+Thread 1 hit Breakpoint 1, time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+158			t, err := Parse(RFC3339, string(b))
+qemu-x86_64: QEMU: Terminated via GDBstub

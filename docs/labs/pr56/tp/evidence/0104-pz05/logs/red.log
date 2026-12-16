@@ -1,0 +1,30 @@
+=== RUN   TestFixtureOffset
+=== RUN   TestFixtureOffset/+00:60
+    offset_test.go:25: {"now":"2026-10-18T09:00:00+00:60"}: err=<nil>, want valid=false
+    offset_test.go:25: {"facts":{"session_created_at":"2026-10-18T09:00:00+00:60"}}: err=<nil>, want valid=false
+=== RUN   TestFixtureOffset/-01:60
+    offset_test.go:25: {"now":"2026-10-18T09:00:00-01:60"}: err=<nil>, want valid=false
+    offset_test.go:25: {"facts":{"session_created_at":"2026-10-18T09:00:00-01:60"}}: err=<nil>, want valid=false
+=== RUN   TestFixtureOffset/+24:00
+    offset_test.go:25: {"now":"2026-10-18T09:00:00+24:00"}: err=<nil>, want valid=false
+    offset_test.go:25: {"facts":{"session_created_at":"2026-10-18T09:00:00+24:00"}}: err=<nil>, want valid=false
+=== RUN   TestFixtureOffset/-24:00
+    offset_test.go:25: {"now":"2026-10-18T09:00:00-24:00"}: err=<nil>, want valid=false
+    offset_test.go:25: {"facts":{"session_created_at":"2026-10-18T09:00:00-24:00"}}: err=<nil>, want valid=false
+=== RUN   TestFixtureOffset/+00:59
+=== RUN   TestFixtureOffset/-23:59
+=== RUN   TestFixtureOffset/Z
+=== RUN   TestFixtureOffset/+01:00
+--- FAIL: TestFixtureOffset (0.02s)
+    --- FAIL: TestFixtureOffset/+00:60 (0.01s)
+    --- FAIL: TestFixtureOffset/-01:60 (0.00s)
+    --- FAIL: TestFixtureOffset/+24:00 (0.00s)
+    --- FAIL: TestFixtureOffset/-24:00 (0.00s)
+    --- PASS: TestFixtureOffset/+00:59 (0.00s)
+    --- PASS: TestFixtureOffset/-23:59 (0.00s)
+    --- PASS: TestFixtureOffset/Z (0.00s)
+    --- PASS: TestFixtureOffset/+01:00 (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.056s
+FAIL
+exit=1

@@ -1,0 +1,42 @@
+5680501d69409b2cbec2c50ea3842db943f4935dde312ec8dd928dc69cd85a10  /out/debug
+The target architecture is set to "i386:x86-64".
+0x00000000004015a0 in _start ()
+Breakpoint 1 at 0x4b94b1: file count.S, line 7.
+amounts=[0 100 0 250] refunds=2
+amounts=[0 100] refunds=1
+
+Thread 1 hit Breakpoint 1, count_refunds () at count.S:7
+7	    xor %eax, %eax
+IN count_refunds RDI=0x3f2d35c58020 RSI=4 RSP=0x4000800a28 [RSP]=0x4b946e
+0x3f2d35c58020:	0	100
+0x3f2d35c58030:	0	250
+   0x4b946e <inspect_refunds+39>:	mov    -0x18(%rbp),%rdx
+RBX RBP R12-R15: 0x3f2d35c85d38 0x4000800a50 0x3f2d35c85df8 0x54403ecd 0x3f2d35c3c1e0 0xffffffffffffffff
+
+Thread 1 hit Temporary breakpoint 2, inspect_refunds (a=0x3f2d35c58020, n=4, out=0x3f2d35c4c088) at /src/cmd/refund-count-lab/main.go:13
+13	    *out = count_refunds(a, n);
+OUT RIP=0x4b946e RAX=2 RSP=0x4000800a30 preserved=True
+
+Thread 3 hit Breakpoint 1, count_refunds () at count.S:7
+7	    xor %eax, %eax
+IN count_refunds RDI=0x3f2d35c58020 RSI=2 RSP=0x4050436128 [RSP]=0x4b946e
+0x3f2d35c58020:	0	100
+   0x4b946e <inspect_refunds+39>:	mov    -0x18(%rbp),%rdx
+RBX RBP R12-R15: 0x3f2d35cb3d38 0x4050436150 0x3f2d35cb37e0 0x16 0x3f2d35c3c1e0 0x40008004c8
+
+Thread 3 hit Temporary breakpoint 3, inspect_refunds (a=0x3f2d35c58020, n=2, out=0x3f2d35c4c0d8) at /src/cmd/refund-count-lab/main.go:13
+13	    *out = count_refunds(a, n);
+OUT RIP=0x4b946e RAX=1 RSP=0x4050436130 preserved=True
+
+Thread 1 hit Breakpoint 1, count_refunds () at count.S:7
+7	    xor %eax, %eax
+IN count_refunds RDI=0x0 RSI=0 RSP=0x4000800a28 [RSP]=0x4b946e
+   0x4b946e <inspect_refunds+39>:	mov    -0x18(%rbp),%rdx
+RBX RBP R12-R15: 0x3f2d35cb3d38 0x4000800a50 0x3f2d35cb37e0 0x655f00 0x3f2d35c3c1e0 0x1
+
+Thread 1 hit Temporary breakpoint 4, inspect_refunds (a=0x0, n=0, out=0x3f2d35c4c0f0) at /src/cmd/refund-count-lab/main.go:13
+13	    *out = count_refunds(a, n);
+OUT RIP=0x4b946e RAX=0 RSP=0x4000800a30 preserved=True
+amounts=[] refunds=0
+[Inferior 1 (process 1) exited normally]
+exit=0

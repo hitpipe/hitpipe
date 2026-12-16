@@ -1,0 +1,31 @@
+warning: File "/usr/local/go/src/runtime/runtime-gdb.py" auto-loading has been declined by your `auto-load safe-path' set to "$debugdir:$datadir/auto-load".
+To enable execution of this file add
+	add-auto-load-safe-path /usr/local/go/src/runtime/runtime-gdb.py
+line to your configuration file "/root/.config/gdb/gdbinit".
+To completely disable this security protection add
+	set auto-load safe-path /
+line to your configuration file "/root/.config/gdb/gdbinit".
+For more information about this security protection see the
+"Auto-loading safe path" section in the GDB manual.  E.g., run from the shell:
+	info "(gdb)Auto-loading safe path"
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x4aa701: file /usr/local/go/src/time/format_rfc3339.go, line 158.
+Breakpoint 2 at 0x4a5aa8: file /usr/local/go/src/time/format.go, line 1283.
+Breakpoint 3 at 0x5b2488: file /src/internal/adapters/fixtures/input/input.go, line 71.
+start processing-contractcheck offline
+[New Thread 1.1294]
+[New Thread 1.1295]
+
+Thread 1 hit Breakpoint 1, time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+158			t, err := Parse(RFC3339, string(b))
+#0  time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+#1  0x00000000004ae518 in time.(*Time).UnmarshalText (t=..., data=..., ~r0=...) at /usr/local/go/src/time/time.go:1646
+#2  0x0000000000557ffb in encoding/json/v2.(*timeArshaler).unmarshal (a=..., b=..., err=...) at /usr/local/go/src/encoding/json/v2/arshal_time.go:398
+#3  0x0000000000580714 in encoding/json/v2.makeTimeArshaler.func4 (dec=..., va=..., uo=..., err=...) at /usr/local/go/src/encoding/json/v2/arshal_time.go:193
+#0  time.parseStrictRFC3339 (b=..., ~r0=..., ~r1=...) at /usr/local/go/src/time/format_rfc3339.go:158
+158			t, err := Parse(RFC3339, string(b))
+/out/locate.gdb:8: Error in sourced command file:
+A syntax error in expression, near `len'.
+qemu-x86_64: QEMU: Terminated via GDBstub

@@ -1,0 +1,204 @@
++ date -u
+Tue Dec 15 16:17:36 UTC 2026
++ echo e9b46463af38c7214559617c6d3ffedbf39b3397
++ go version
+e9b46463af38c7214559617c6d3ffedbf39b3397
+go version go1.27.2 linux/arm64
++ x86_64-linux-gnu-gcc --version
+x86_64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ qemu-x86_64 --version
+qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+Copyright (c) 2003-2022 Fabrice Bellard and the QEMU Project developers
++ go env GOARCH GOOS CGO_ENABLED CC
+amd64
+linux
+1
+x86_64-linux-gnu-gcc
++ pkg=./cmd/refund-count-lab
++ for mode in debug release
++ '[' debug = debug ']'
++ export 'CGO_CFLAGS=-O0 -g'
++ CGO_CFLAGS='-O0 -g'
++ flags='-gcflags=all=-N -l'
++ go build -x -work '-gcflags=all=-N -l' '-ldflags=-linkmode=external -extldflags=-static' -o /out/debug ./cmd/refund-count-lab
++ grep -E ' -c count.S|/link .*refund-count-lab' /out/debug.build
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O0 -g -frandom-seed=iweCx0AVDh_JAWZ9Uzbg -o $WORK/b001/_x003.o -c count.S
++ sha256sum /out/debug
+5680501d69409b2cbec2c50ea3842db943f4935dde312ec8dd928dc69cd85a10  /out/debug
++ x86_64-linux-gnu-objdump -dl -Mintel --disassemble=inspect_refunds /out/debug
+
+/out/debug:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004b9447 <inspect_refunds>:
+inspect_refunds():
+  4b9447:	55                   	push   rbp
+  4b9448:	48 89 e5             	mov    rbp,rsp
+  4b944b:	48 83 ec 20          	sub    rsp,0x20
+  4b944f:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  4b9453:	48 89 75 f0          	mov    QWORD PTR [rbp-0x10],rsi
+  4b9457:	48 89 55 e8          	mov    QWORD PTR [rbp-0x18],rdx
+  4b945b:	48 8b 55 f0          	mov    rdx,QWORD PTR [rbp-0x10]
+  4b945f:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  4b9463:	48 89 d6             	mov    rsi,rdx
+  4b9466:	48 89 c7             	mov    rdi,rax
+  4b9469:	e8 43 00 00 00       	call   4b94b1 <count_refunds>
+  4b946e:	48 8b 55 e8          	mov    rdx,QWORD PTR [rbp-0x18]
+  4b9472:	48 89 02             	mov    QWORD PTR [rdx],rax
+  4b9475:	90                   	nop
+  4b9476:	c9                   	leave
+  4b9477:	c3                   	ret
+
+Disassembly of section __libc_freeres_fn:
+
+Disassembly of section .fini:
++ x86_64-linux-gnu-objdump -d -Mintel --disassemble=count_refunds /out/debug
+
+/out/debug:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004b94b1 <count_refunds>:
+  4b94b1:	31 c0                	xor    eax,eax
+  4b94b3:	48 85 f6             	test   rsi,rsi
+  4b94b6:	74 12                	je     4b94ca <count_refunds+0x19>
+  4b94b8:	48 83 3f 00          	cmp    QWORD PTR [rdi],0x0
+  4b94bc:	74 03                	je     4b94c1 <count_refunds+0x10>
+  4b94be:	48 ff c0             	inc    rax
+  4b94c1:	48 83 c7 08          	add    rdi,0x8
+  4b94c5:	48 ff ce             	dec    rsi
+  4b94c8:	75 ee                	jne    4b94b8 <count_refunds+0x7>
+  4b94ca:	c3                   	ret
+
+Disassembly of section __libc_freeres_fn:
+
+Disassembly of section .fini:
++ qemu-x86_64 /out/debug
+amounts=[0 100 0 250] refunds=2
+amounts=[0 100] refunds=1
+amounts=[] refunds=0
++ go test -exec=qemu-x86_64 -count=1 -v '-gcflags=all=-N -l' ./cmd/refund-count-lab
+=== RUN   TestRefunds
+=== RUN   TestRefunds/normal
+=== RUN   TestRefunds/prefix
+=== RUN   TestRefunds/empty
+=== RUN   TestRefunds/zeros
+=== RUN   TestRefunds/one
+=== RUN   TestRefunds/unsigned
+--- PASS: TestRefunds (0.00s)
+    --- PASS: TestRefunds/normal (0.00s)
+    --- PASS: TestRefunds/prefix (0.00s)
+    --- PASS: TestRefunds/empty (0.00s)
+    --- PASS: TestRefunds/zeros (0.00s)
+    --- PASS: TestRefunds/one (0.00s)
+    --- PASS: TestRefunds/unsigned (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab	0.071s
++ for mode in debug release
++ '[' release = debug ']'
++ export 'CGO_CFLAGS=-O2 -g -DNDEBUG'
++ CGO_CFLAGS='-O2 -g -DNDEBUG'
++ flags=-trimpath
++ go build -x -work -trimpath '-ldflags=-linkmode=external -extldflags=-static' -o /out/release ./cmd/refund-count-lab
++ grep -E ' -c count.S|/link .*refund-count-lab' /out/release.build
+TERM='dumb' x86_64-linux-gnu-gcc -I . -fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=$WORK/b001=/tmp/go-build -gno-record-gcc-switches -I $WORK/b001/ -O2 -g -DNDEBUG -ffile-prefix-map=/src=/_/github.com/hitpipe/hitpipe/services/processing -frandom-seed=It6CZPAi3Z5moOU-WIpR -o $WORK/b001/_x003.o -c count.S
++ sha256sum /out/release
+15d36b5c7cddfa14f8e75f9fc02d8737d14a5d330f006750e002c5ecf358d77c  /out/release
++ x86_64-linux-gnu-objdump -dl -Mintel --disassemble=inspect_refunds /out/release
+
+/out/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+000000000049c900 <inspect_refunds>:
+inspect_refunds():
+  49c900:	53                   	push   rbx
+  49c901:	48 89 d3             	mov    rbx,rdx
+  49c904:	e8 14 00 00 00       	call   49c91d <count_refunds>
+  49c909:	48 89 03             	mov    QWORD PTR [rbx],rax
+  49c90c:	5b                   	pop    rbx
+  49c90d:	c3                   	ret
+
+Disassembly of section __libc_freeres_fn:
+
+Disassembly of section .fini:
++ x86_64-linux-gnu-objdump -d -Mintel --disassemble=count_refunds /out/release
+
+/out/release:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+000000000049c91d <count_refunds>:
+  49c91d:	31 c0                	xor    eax,eax
+  49c91f:	48 85 f6             	test   rsi,rsi
+  49c922:	74 12                	je     49c936 <count_refunds+0x19>
+  49c924:	48 83 3f 00          	cmp    QWORD PTR [rdi],0x0
+  49c928:	74 03                	je     49c92d <count_refunds+0x10>
+  49c92a:	48 ff c0             	inc    rax
+  49c92d:	48 83 c7 08          	add    rdi,0x8
+  49c931:	48 ff ce             	dec    rsi
+  49c934:	75 ee                	jne    49c924 <count_refunds+0x7>
+  49c936:	c3                   	ret
+
+Disassembly of section __libc_freeres_fn:
+
+Disassembly of section .fini:
++ qemu-x86_64 /out/release
+amounts=[0 100 0 250] refunds=2
+amounts=[0 100] refunds=1
+amounts=[] refunds=0
++ go test -exec=qemu-x86_64 -count=1 -v -trimpath ./cmd/refund-count-lab
+=== RUN   TestRefunds
+=== RUN   TestRefunds/normal
+=== RUN   TestRefunds/prefix
+=== RUN   TestRefunds/empty
+=== RUN   TestRefunds/zeros
+=== RUN   TestRefunds/one
+=== RUN   TestRefunds/unsigned
+--- PASS: TestRefunds (0.00s)
+    --- PASS: TestRefunds/normal (0.00s)
+    --- PASS: TestRefunds/prefix (0.00s)
+    --- PASS: TestRefunds/empty (0.00s)
+    --- PASS: TestRefunds/zeros (0.00s)
+    --- PASS: TestRefunds/one (0.00s)
+    --- PASS: TestRefunds/unsigned (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab	0.054s
++ go test -exec=qemu-x86_64 -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.069s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.063s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab	0.056s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.126s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	0.067s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	0.176s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	0.077s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.059s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	1.510s
++ go vet ./...
++ go build ./...
+exit=0

@@ -1,0 +1,36 @@
+15d36b5c7cddfa14f8e75f9fc02d8737d14a5d330f006750e002c5ecf358d77c  /out/release
+The target architecture is set to "i386:x86-64".
+0x00000000004015b0 in _start ()
+Breakpoint 1 at 0x49c91d: file count.S, line 7.
+amounts=[0 100 0 250] refunds=2
+amounts=[0 100] refunds=1
+
+Thread 1 hit Breakpoint 1, count_refunds () at count.S:7
+IN count_refunds RDI=0x2a30f197a020 RSI=4 RSP=0x4000800a68 [RSP]=0x49c909
+0x2a30f197a020:	0	100
+0x2a30f197a030:	0	250
+   0x49c909 <inspect_refunds+9>:	mov    %rax,(%rbx)
+RBX RBP R12-R15: 0x2a30f196e088 0x2a30f199fd60 0x2a30f199fe50 0x2a30f19ca0d0 0x2a30f195e1e0 0xffffffffffffffff
+
+Thread 1 hit Temporary breakpoint 2, 0x000000000049c909 in inspect_refunds (a=<optimized out>, n=<optimized out>, out=0x2a30f196e088) at /_/github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab/main.go:13
+OUT RIP=0x49c909 RAX=2 RSP=0x4000800a70 preserved=True
+
+Thread 1 hit Breakpoint 1, count_refunds () at count.S:7
+IN count_refunds RDI=0x2a30f197a020 RSI=2 RSP=0x4000800a68 [RSP]=0x49c909
+0x2a30f197a020:	0	100
+   0x49c909 <inspect_refunds+9>:	mov    %rax,(%rbx)
+RBX RBP R12-R15: 0x2a30f196e0d8 0x2a30f199fd60 0x2a30f199fca8 0x1f 0x2a30f195e1e0 0x20
+
+Thread 1 hit Temporary breakpoint 3, 0x000000000049c909 in inspect_refunds (a=<optimized out>, n=<optimized out>, out=0x2a30f196e0d8) at /_/github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab/main.go:13
+OUT RIP=0x49c909 RAX=1 RSP=0x4000800a70 preserved=True
+
+Thread 1 hit Breakpoint 1, count_refunds () at count.S:7
+IN count_refunds RDI=0x0 RSI=0 RSP=0x4000800a68 [RSP]=0x49c909
+   0x49c909 <inspect_refunds+9>:	mov    %rax,(%rbx)
+RBX RBP R12-R15: 0x2a30f196e0f0 0x2a30f199fd60 0x2a30f199fca8 0x19 0x2a30f195e1e0 0x1a
+
+Thread 1 hit Temporary breakpoint 4, 0x000000000049c909 in inspect_refunds (a=<optimized out>, n=<optimized out>, out=0x2a30f196e0f0) at /_/github.com/hitpipe/hitpipe/services/processing/cmd/refund-count-lab/main.go:13
+OUT RIP=0x49c909 RAX=0 RSP=0x4000800a70 preserved=True
+amounts=[] refunds=0
+[Inferior 1 (process 1) exited normally]
+exit=0

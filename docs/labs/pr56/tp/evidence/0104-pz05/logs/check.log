@@ -1,0 +1,101 @@
++ go version
+go version go1.27.2 linux/arm64
++ go env GOOS GOARCH CGO_ENABLED
+linux
+amd64
+0
++ go test -exec=qemu-x86_64 -count=1 -run TestFixtureOffset -v ./internal/adapters/fixtures/input
+=== RUN   TestFixtureOffset
+=== RUN   TestFixtureOffset/+00:60
+=== RUN   TestFixtureOffset/-01:60
+=== RUN   TestFixtureOffset/+24:00
+=== RUN   TestFixtureOffset/-24:00
+=== RUN   TestFixtureOffset/+00:59
+=== RUN   TestFixtureOffset/-23:59
+=== RUN   TestFixtureOffset/Z
+=== RUN   TestFixtureOffset/+01:00
+--- PASS: TestFixtureOffset (0.01s)
+    --- PASS: TestFixtureOffset/+00:60 (0.00s)
+    --- PASS: TestFixtureOffset/-01:60 (0.00s)
+    --- PASS: TestFixtureOffset/+24:00 (0.00s)
+    --- PASS: TestFixtureOffset/-24:00 (0.00s)
+    --- PASS: TestFixtureOffset/+00:59 (0.01s)
+    --- PASS: TestFixtureOffset/-23:59 (0.00s)
+    --- PASS: TestFixtureOffset/Z (0.00s)
+    --- PASS: TestFixtureOffset/+01:00 (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.054s
++ go test -exec=qemu-x86_64 -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.069s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.063s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.121s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	0.061s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	0.174s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	0.077s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.058s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	1.508s
++ go vet ./...
++ go build ./...
++ go build '-gcflags=all=-N -l' -o /out/fixed ./cmd/processing-contractcheck
++ go build -trimpath -o /out/fixed-release ./cmd/processing-contractcheck
++ for exe in fixed fixed-release
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ qemu-x86_64 /out/fixed --fixture testdata/valid.json --format json
+start processing-contractcheck offline
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ qemu-x86_64 /out/fixed --fixture testdata/refunded.json --format json
+start processing-contractcheck offline
+{"status":"INELIGIBLE","reason":"REFUND"}
+result status=INELIGIBLE reason=REFUND
++ for exe in fixed fixed-release
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed-release --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed-release --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ for trial in 1 2 3
++ code=0
++ qemu-x86_64 /out/fixed-release --fixture /out/bad.json --format json
+start processing-contractcheck offline
+INVALID_JSON
++ code=2
++ test 2 = 2
++ qemu-x86_64 /out/fixed-release --fixture testdata/valid.json --format json
+start processing-contractcheck offline
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ qemu-x86_64 /out/fixed-release --fixture testdata/refunded.json --format json
+start processing-contractcheck offline
+{"status":"INELIGIBLE","reason":"REFUND"}
+result status=INELIGIBLE reason=REFUND
+exit=0
