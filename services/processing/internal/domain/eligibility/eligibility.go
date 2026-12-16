@@ -118,7 +118,8 @@ func Evaluate(p Policy, f Facts, now time.Time) Result {
 	if !now.Before(f.ValidUntil) || now.Sub(f.OldestObservedAt) >= 10*time.Second {
 		return result(RefreshRequired, "PROOF_EXPIRED")
 	}
-	if f.SessionCreatedAt.After(now) {
+	// A completed snapshot cannot attest to a session created later.
+	if f.SessionCreatedAt.After(f.CompletedAt) {
 		return result(Incomplete, "INVALID_FACT")
 	}
 	checks := []struct {

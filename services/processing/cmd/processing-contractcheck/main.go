@@ -25,6 +25,7 @@ func run(args []string, out, diagnostics io.Writer) int {
 	fs.SetOutput(io.Discard)
 	fixture := fs.String("fixture", "", "synthetic scenario JSON")
 	format := fs.String("format", "text", "text or json")
+	trace := fs.Bool("trace-timeline", false, "log session time ordering without raw values")
 	showVersion := fs.Bool("version", false, "version metadata")
 	if fs.Parse(args) != nil || fs.NArg() != 0 {
 		fmt.Fprintln(diagnostics, "INVALID_ARGUMENTS")
@@ -50,7 +51,11 @@ func run(args []string, out, diagnostics io.Writer) int {
 		fmt.Fprintln(diagnostics, "INVALID_POLICY")
 		return 2
 	}
-	r := evaluatepaidorder.EvaluatePaidOrder(context.Background(), evaluatepaidorder.Request{Policy: s.Policy, CaseID: s.Facts.CaseID, SessionID: s.Facts.SessionID, Now: s.Now}, sourcefacts.File{Path: *fixture})
+	var reader evaluatepaidorder.SourceFactsReader = sourcefacts.File{Path: *fixture}
+	if *trace {
+		reader = timelineReader{reader, diagnostics, s.Now}
+	}
+	r := evaluatepaidorder.EvaluatePaidOrder(context.Background(), evaluatepaidorder.Request{Policy: s.Policy, CaseID: s.Facts.CaseID, SessionID: s.Facts.SessionID, Now: s.Now}, reader)
 	if *format == "json" {
 		if json.NewEncoder(out).Encode(r) != nil {
 			return 3

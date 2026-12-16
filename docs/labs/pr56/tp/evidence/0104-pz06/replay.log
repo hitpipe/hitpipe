@@ -1,0 +1,467 @@
+Temporary outputs /var/folders/d_/k8xghq856tsg8xzsvgtd_3tm0000gn/T/tmp.J8tObcv7RX
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 207B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27.2-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/golang:1.27.2-bookworm@sha256:5cf287a799e6b94384bad13d16b14904c531f51ba65792237e122ce42b392f61
+#4 resolve docker.io/library/golang:1.27.2-bookworm@sha256:5cf287a799e6b94384bad13d16b14904c531f51ba65792237e122ce42b392f61 done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends qemu-user gdb-multiarch gcc-x86-64-linux-gnu libc6-dev-amd64-cross python3
+#5 CACHED
+
+#6 exporting to image
+#6 exporting layers done
+#6 exporting manifest sha256:3a9ee1bd6fba2e76a52ec1dc1dabb7d156499e251b4a4ee4dbd1fe3ef81106f9 done
+#6 exporting config sha256:a3f2b14f1f6c73de939e2e8e6d6c40741a954fdaae775984f9c7c7d7c121a903 done
+#6 exporting attestation manifest sha256:9eea3dfb207a5a28ac1b207ba56481dcef7fee45823ebb651c3b3e8cb0a2fd3e done
+#6 exporting manifest list sha256:58fa7e9317ed2f3bb7d037b3e9a7e6fddd1b56b1f805035b4634b109cb103af1 done
+#6 naming to docker.io/library/tp-debug06:latest done
+#6 unpacking to docker.io/library/tp-debug06:latest done
+#6 DONE 0.0s
+before 31522ae7b9a9ec772d0977879cf59031380f966f
++ case "$1" in
++ go build '-gcflags=all=-N -l' -o /out/base ./cmd/processing-contractcheck
++ python3 /out/probe.py
+normal 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+future 0 {"status":"INCOMPLETE","reason":"INVALID_FACT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_FACT
+late 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+badbytes 2 start processing-contractcheck offline
+INVALID_JSON
+null 2 start processing-contractcheck offline
+INVALID_JSON
+subsecond 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+negative 0 {"status":"INCOMPLETE","reason":"INVALID_FACT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_FACT
+short 0 {"status":"INCOMPLETE","reason":"INVALID_CONTEXT"}
+start processing-contractcheck offline
+result status=INCOMPLETE reason=INVALID_CONTEXT
+blank 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+surrogate 0 {"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ GOARCH=amd64
++ CGO_ENABLED=0
++ go build '-gcflags=all=-N -l' -o /out/before ./cmd/processing-contractcheck
++ bash /out/pre.sh
++ date -u
+Wed Dec 16 06:20:48 UTC 2026
++ uname -srmp
+Linux 6.12.54-linuxkit aarch64 unknown
++ go version
+go version go1.27.2 linux/arm64
++ qemu-x86_64 --version
+qemu-x86_64 version 7.2.22 (Debian 1:7.2+dfsg-7+deb12u18+b3)
+Copyright (c) 2003-2022 Fabrice Bellard and the QEMU Project developers
++ gdb-multiarch --version
++ head -1
+GNU gdb (Debian 13.1-3) 13.1
++ cat /out/before.sha
+31522ae7b9a9ec772d0977879cf59031380f966f
++ sha256sum /out/before testdata/valid.json
+2bf9c3cafdedbe6173088807fed232a36def09a518ebaca62e82abb4fcf5a06c  /out/before
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  testdata/valid.json
++ sed s/T09:00:00Z/T10:00:01Z/ testdata/valid.json
++ sha256sum /out/normal.json /out/equal.json /out/late.json /out/future.json
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  /out/normal.json
+8fdc17eda5c100debc1c5b234633787fcd306818ed6c10d6343f813e88e905d3  /out/equal.json
+2935bfa8f7dab25ee8a2d8c9553c53bcfb6e2c892e6d18af9e25079ee297f3dc  /out/late.json
+8c6c9247b801f4e92f5fbe336e71988d5af9c0d9e7e64c6b3c1d6869da477749  /out/future.json
++ python3 /out/cases.py initial
+qemu-x86_64 ./before --fixture <name>.json --format json
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+future exit=0 INCOMPLETE INVALID_FACT
+future exit=0 INCOMPLETE INVALID_FACT
+future exit=0 INCOMPLETE INVALID_FACT
++ for input in late future normal equal
++ bash /out/trace.sh late
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x5af156: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 87.
+Breakpoint 2 at 0x5b070e: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 121.
+Breakpoint 3 at 0x5b0766: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 122.
+Breakpoint 4 at 0x5b07ce: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 128.
+Breakpoint 5 at 0x5b0f52: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 149.
+Breakpoint 6 at 0x5b5f5f: file /repo/services/processing/cmd/processing-contractcheck/main.go, line 54.
+start processing-contractcheck offline
+[New Thread 1.1434]
+[New Thread 1.1435]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+87		if !ValidatePolicy(p) || now.IsZero() || f.CaseID == "" || f.SessionID == "" ||
+#0  github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+#1  0x00000000005b4212 in github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder.EvaluatePaidOrder (ctx=..., r=..., reader=..., ~r0=...) at /repo/services/processing/internal/application/evaluatepaidorder/evaluate.go:60
+#2  0x00000000005b5f3f in main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:53
+$1 = {wall = 0, ext = 63927914402, loc = 0x0}
+$2 = {wall = 0, ext = 63927914401, loc = 0x0}
+$3 = {wall = 0, ext = 63927914405, loc = 0x0}
+
+Thread 1 hit Breakpoint 2, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:121
+121		if f.SessionCreatedAt.After(now) {
+created - completed = 1 s, created - now = -3 s
+
+Thread 1 hit Breakpoint 4, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:128
+128			{!f.SessionCreatedAt.Before(p.ActivationAt), "BEFORE_ACTIVATION"},
+
+Thread 1 hit Breakpoint 5, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:149
+149		return result(Valid, "FINANCIAL_ELIGIBILITY_ONLY")
+
+Thread 1 hit Breakpoint 6, main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:54
+54		if *format == "json" {
+Status VALID
+Reason FINANCIAL_ELIGIBILITY_ONLY
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+[Inferior 1 (process 1) exited normally]
++ for input in late future normal equal
++ bash /out/trace.sh future
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x5af156: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 87.
+Breakpoint 2 at 0x5b070e: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 121.
+Breakpoint 3 at 0x5b0766: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 122.
+Breakpoint 4 at 0x5b07ce: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 128.
+Breakpoint 5 at 0x5b0f52: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 149.
+Breakpoint 6 at 0x5b5f5f: file /repo/services/processing/cmd/processing-contractcheck/main.go, line 54.
+start processing-contractcheck offline
+[New Thread 1.1453]
+[New Thread 1.1454]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+87		if !ValidatePolicy(p) || now.IsZero() || f.CaseID == "" || f.SessionID == "" ||
+#0  github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+#1  0x00000000005b4212 in github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder.EvaluatePaidOrder (ctx=..., r=..., reader=..., ~r0=...) at /repo/services/processing/internal/application/evaluatepaidorder/evaluate.go:60
+#2  0x00000000005b5f3f in main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:53
+$1 = {wall = 0, ext = 63927914406, loc = 0x0}
+$2 = {wall = 0, ext = 63927914401, loc = 0x0}
+$3 = {wall = 0, ext = 63927914405, loc = 0x0}
+
+Thread 1 hit Breakpoint 2, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:121
+121		if f.SessionCreatedAt.After(now) {
+created - completed = 5 s, created - now = 1 s
+
+Thread 1 hit Breakpoint 3, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:122
+122			return result(Incomplete, "INVALID_FACT")
+
+Thread 1 hit Breakpoint 6, main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:54
+54		if *format == "json" {
+Status INCOMPLETE
+Reason INVALID_FACT
+{"status":"INCOMPLETE","reason":"INVALID_FACT"}
+result status=INCOMPLETE reason=INVALID_FACT
+[Inferior 1 (process 1) exited normally]
++ for input in late future normal equal
++ bash /out/trace.sh normal
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x5af156: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 87.
+Breakpoint 2 at 0x5b070e: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 121.
+Breakpoint 3 at 0x5b0766: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 122.
+Breakpoint 4 at 0x5b07ce: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 128.
+Breakpoint 5 at 0x5b0f52: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 149.
+Breakpoint 6 at 0x5b5f5f: file /repo/services/processing/cmd/processing-contractcheck/main.go, line 54.
+start processing-contractcheck offline
+[New Thread 1.1472]
+[New Thread 1.1473]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+87		if !ValidatePolicy(p) || now.IsZero() || f.CaseID == "" || f.SessionID == "" ||
+#0  github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+#1  0x00000000005b4212 in github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder.EvaluatePaidOrder (ctx=..., r=..., reader=..., ~r0=...) at /repo/services/processing/internal/application/evaluatepaidorder/evaluate.go:60
+#2  0x00000000005b5f3f in main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:53
+$1 = {wall = 0, ext = 63927910800, loc = 0x0}
+$2 = {wall = 0, ext = 63927914401, loc = 0x0}
+$3 = {wall = 0, ext = 63927914405, loc = 0x0}
+
+Thread 1 hit Breakpoint 2, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:121
+121		if f.SessionCreatedAt.After(now) {
+created - completed = -3601 s, created - now = -3605 s
+
+Thread 1 hit Breakpoint 4, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:128
+128			{!f.SessionCreatedAt.Before(p.ActivationAt), "BEFORE_ACTIVATION"},
+
+Thread 1 hit Breakpoint 5, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:149
+149		return result(Valid, "FINANCIAL_ELIGIBILITY_ONLY")
+
+Thread 1 hit Breakpoint 6, main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:54
+54		if *format == "json" {
+Status VALID
+Reason FINANCIAL_ELIGIBILITY_ONLY
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+[Inferior 1 (process 1) exited normally]
++ for input in late future normal equal
++ bash /out/trace.sh equal
+The target architecture is set to "i386:x86-64".
+_rt0_amd64_linux () at /usr/local/go/src/runtime/rt0_linux_amd64.s:8
+8		JMP	_rt0_amd64(SB)
+Breakpoint 1 at 0x5af156: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 87.
+Breakpoint 2 at 0x5b070e: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 121.
+Breakpoint 3 at 0x5b0766: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 122.
+Breakpoint 4 at 0x5b07ce: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 128.
+Breakpoint 5 at 0x5b0f52: file /repo/services/processing/internal/domain/eligibility/eligibility.go, line 149.
+Breakpoint 6 at 0x5b5f5f: file /repo/services/processing/cmd/processing-contractcheck/main.go, line 54.
+start processing-contractcheck offline
+[New Thread 1.1491]
+[New Thread 1.1492]
+
+Thread 1 hit Breakpoint 1, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+87		if !ValidatePolicy(p) || now.IsZero() || f.CaseID == "" || f.SessionID == "" ||
+#0  github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:87
+#1  0x00000000005b4212 in github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder.EvaluatePaidOrder (ctx=..., r=..., reader=..., ~r0=...) at /repo/services/processing/internal/application/evaluatepaidorder/evaluate.go:60
+#2  0x00000000005b5f3f in main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:53
+$1 = {wall = 0, ext = 63927914401, loc = 0x0}
+$2 = {wall = 0, ext = 63927914401, loc = 0x0}
+$3 = {wall = 0, ext = 63927914405, loc = 0x0}
+
+Thread 1 hit Breakpoint 2, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:121
+121		if f.SessionCreatedAt.After(now) {
+created - completed = 0 s, created - now = -4 s
+
+Thread 1 hit Breakpoint 4, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:128
+128			{!f.SessionCreatedAt.Before(p.ActivationAt), "BEFORE_ACTIVATION"},
+
+Thread 1 hit Breakpoint 5, github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility.Evaluate (p=..., f=..., now=..., ~r0=...) at /repo/services/processing/internal/domain/eligibility/eligibility.go:149
+149		return result(Valid, "FINANCIAL_ELIGIBILITY_ONLY")
+
+Thread 1 hit Breakpoint 6, main.run (args=..., out=..., diagnostics=..., ~r0=0) at /repo/services/processing/cmd/processing-contractcheck/main.go:54
+54		if *format == "json" {
+Status VALID
+Reason FINANCIAL_ELIGIBILITY_ONLY
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+[Inferior 1 (process 1) exited normally]
++ bash /out/show.sh 1
+31522ae7b9a9ec772d0977879cf59031380f966f
+    "session_created_at": "2026-10-18T10:00:02Z",
+    "completed_at": "2026-10-18T10:00:01Z",
+  "now": "2026-10-18T10:00:05Z"
++ for i in 1 2 3
++ qemu-x86_64 ./before --fixture late.json --format json
+start processing-contractcheck offline
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ for i in 1 2 3
++ qemu-x86_64 ./before --fixture late.json --format json
+start processing-contractcheck offline
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ for i in 1 2 3
++ qemu-x86_64 ./before --fixture late.json --format json
+start processing-contractcheck offline
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
++ bash /out/show.sh 2
+31522ae7b9a9ec772d0977879cf59031380f966f
+GDB: bash trace.sh late
+121		if f.SessionCreatedAt.After(now) {
+created - completed = 1 s, created - now = -3 s
+128			{!f.SessionCreatedAt.Before(p.ActivationAt), "BEFORE_ACTIVATION"},
+149		return result(Valid, "FINANCIAL_ELIGIBILITY_ONLY")
+Status VALID
+Reason FINANCIAL_ELIGIBILITY_ONLY
+{"status":"VALID","reason":"FINANCIAL_ELIGIBILITY_ONLY"}
+GDB: bash trace.sh future
+121		if f.SessionCreatedAt.After(now) {
+created - completed = 5 s, created - now = 1 s
+122			return result(Incomplete, "INVALID_FACT")
+Status INCOMPLETE
+Reason INVALID_FACT
+{"status":"INCOMPLETE","reason":"INVALID_FACT"}
+red 2252ec6dd2cefdded5bf25bb900fcc40f3b2a35a
++ case "$1" in
++ rc=0
++ go test -count=1 -v -run '^TestSessionTimeAtCollection$' ./internal/domain/eligibility
+=== RUN   TestSessionTimeAtCollection
+=== RUN   TestSessionTimeAtCollection/normal
+=== RUN   TestSessionTimeAtCollection/equal
+=== RUN   TestSessionTimeAtCollection/equal_offset
+=== RUN   TestSessionTimeAtCollection/one_ns_late
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/one_second_late
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/at_now
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/future
+--- FAIL: TestSessionTimeAtCollection (0.00s)
+    --- PASS: TestSessionTimeAtCollection/normal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal_offset (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/one_ns_late (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/one_second_late (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/at_now (0.00s)
+    --- PASS: TestSessionTimeAtCollection/future (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
+FAIL
++ rc=1
++ test 1 = 1
+after f1c6d860e68cf3af159660e63f9564161b75a80c
++ case "$1" in
++ bash /out/post.sh
++ date -u
+Wed Dec 16 06:20:55 UTC 2026
++ cat /out/after.sha
+f1c6d860e68cf3af159660e63f9564161b75a80c
++ GOARCH=amd64
++ CGO_ENABLED=0
++ go build '-gcflags=all=-N -l' -o /out/after ./cmd/processing-contractcheck
++ sha256sum /out/after /out/normal.json /out/equal.json /out/late.json /out/future.json
+63aec56922a6883344db0414c417fb04c6b9e3ff3c71fec7bdee123fc2f80e9a  /out/after
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  /out/normal.json
+8fdc17eda5c100debc1c5b234633787fcd306818ed6c10d6343f813e88e905d3  /out/equal.json
+2935bfa8f7dab25ee8a2d8c9553c53bcfb6e2c892e6d18af9e25079ee297f3dc  /out/late.json
+8c6c9247b801f4e92f5fbe336e71988d5af9c0d9e7e64c6b3c1d6869da477749  /out/future.json
++ python3 /out/cases.py compare
+before 31522ae7b9a9ec772d0977879cf59031380f966f
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected INCOMPLETE INVALID_FACT FAIL
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
++ python3 /out/cases.py trace
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=-1 created_vs_now=-1
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=0 created_vs_now=-1
+late exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=-1
+future exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=1
++ go test -count=1 -v -run '^TestSessionTimeAtCollection$' ./internal/domain/eligibility
+=== RUN   TestSessionTimeAtCollection
+=== RUN   TestSessionTimeAtCollection/normal
+=== RUN   TestSessionTimeAtCollection/equal
+=== RUN   TestSessionTimeAtCollection/equal_offset
+=== RUN   TestSessionTimeAtCollection/one_ns_late
+=== RUN   TestSessionTimeAtCollection/one_second_late
+=== RUN   TestSessionTimeAtCollection/at_now
+=== RUN   TestSessionTimeAtCollection/future
+--- PASS: TestSessionTimeAtCollection (0.00s)
+    --- PASS: TestSessionTimeAtCollection/normal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal_offset (0.00s)
+    --- PASS: TestSessionTimeAtCollection/one_ns_late (0.00s)
+    --- PASS: TestSessionTimeAtCollection/one_second_late (0.00s)
+    --- PASS: TestSessionTimeAtCollection/at_now (0.00s)
+    --- PASS: TestSessionTimeAtCollection/future (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
++ go test -count=1 -v -run '^TestTimelineTrace$' ./cmd/processing-contractcheck
+=== RUN   TestTimelineTrace
+=== RUN   TestTimelineTrace/normal
+=== RUN   TestTimelineTrace/equal
+=== RUN   TestTimelineTrace/late
+=== RUN   TestTimelineTrace/future
+=== RUN   TestTimelineTrace/missing
+--- PASS: TestTimelineTrace (0.00s)
+    --- PASS: TestTimelineTrace/normal (0.00s)
+    --- PASS: TestTimelineTrace/equal (0.00s)
+    --- PASS: TestTimelineTrace/late (0.00s)
+    --- PASS: TestTimelineTrace/future (0.00s)
+    --- PASS: TestTimelineTrace/missing (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.002s
++ go test -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.004s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.002s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.008s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	0.002s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	0.010s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	0.007s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	0.228s
++ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	1.020s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	1.006s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	1.034s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	1.008s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	1.108s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	1.020s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	1.012s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	3.255s
++ go vet ./...
++ go build ./...
++ cd /repo
++ python3 tools/pr12/workspace.py validate
++ /usr/bin/python3 /repo/tools/pr12/validate_bundle.py
+{"status": "PORTABLE_PACKAGE_VALIDATION_PASS", "verified_files": 205, "features": 5, "tasks": 41, "criteria_links": 145, "templates": 4, "student_work": "NOT_ASSESSED", "human_gates": "NOT_ASSESSED"}
+{"status": "BOOTSTRAP_VALIDATION_PASS", "verified_frozen_files": 6, "student_implementation": "NOT_ASSESSED", "human_gates": "NOT_ASSESSED"}
++ python3 tools/pr12/test_workspace.py
+.+ tool
+.................
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK
++ bash /out/show.sh 3
+before 31522ae7b9a9ec772d0977879cf59031380f966f
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected INCOMPLETE INVALID_FACT FAIL
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
++ bash /out/show.sh 4
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=-1 created_vs_now=-1
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=0 created_vs_now=-1
+late exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=-1
+future exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=1
+exit=0
