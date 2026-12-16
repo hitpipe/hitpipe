@@ -1,0 +1,80 @@
+ad5fcf0977674bc04ac9d055dd0b7a1ffdec0d5a9ac820a55994db0656a2c1ba
+mounts=[] network=none
+Wed Dec 16 06:55:11 UTC 2026
+ad5fcf097767
+12.15
+Linux 6.12.54-linuxkit aarch64
+bash	5.2.15-2+b13
+coreutils	9.1-1
+diffutils	1:3.8-4
+gzip	1.12-1
+passwd	1:4.13+dfsg1-1+deb12u2
+tar	1.34+dfsg-1.2+deb12u1
+util-linux	2.38.1-5+deb12u3
+go absent
+gcc absent
+git absent
+hp-check absent
+processing-contractcheck absent
+/etc/hitpipe absent
+/usr/local/lib/hitpipe absent
+/usr/local/share/hitpipe absent
+/src absent
+/repo absent
+/usr/local/bin root:root 755
+/usr/local/share root:root 755
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+/usr/local/bin/busybox
+4153c38e5fae82970d47f082bd2de92cc52339220a601290b415de70e3990db0  /usr/local/bin/busybox
+9837c1e69d7dbddedd79f93c1e7715976ed2bdce297ea988245a6ba3606a2dab  /usr/local/share/busybox/applets.txt
+BusyBox v1.37.0 (2024-09-26 21:31:42 UTC) multi-call binary.
+peer OK
+stage=clean exit=0
+ad5fcf097767
+install from /delivery without sources
+processing-1.0.0-linux-arm64.tar.gz: OK
+./INSTALL.md: OK
+./VERSION: OK
+./hp-check: OK
+./install.sh: OK
+./output.conf.default: OK
+./platform.lock: OK
+./processing-contractcheck: OK
+./valid.json: OK
+version=1.0.0 commit=d6e118e18af1380af6a7fae1deb3ecb0432102e6 dirty=false buildmode=release
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+VALID FINANCIAL_ELIGIBILITY_ONLY
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+version=1.0.0 commit=d6e118e18af1380af6a7fae1deb3ecb0432102e6 dirty=false buildmode=release
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+stage=install exit=0
+uid=1000(hp-run) gid=1000(hp-read) groups=1000(hp-read)
+uid=1001(hp-config) gid=1000(hp-read) groups=1000(hp-read)
+/etc/hitpipe/output.conf hp-config:hp-read 640
+/usr/local/lib/hitpipe/processing-contractcheck root:root 755
+/etc/hitpipe root:hp-read 750
+config=/etc/hitpipe/output.conf format=text
+start processing-contractcheck offline
+result status=VALID reason=FINANCIAL_ELIGIBILITY_ONLY
+hp-run stdout=VALID FINANCIAL_ELIGIBILITY_ONLY exit=0
+hp-run: open for append /etc/hitpipe/output.conf
+_: line 1: /etc/hitpipe/output.conf: Permission denied
+exit=1
+hp-config wrote text to output.conf exit=0
+hp-config: open for append /usr/local/lib/hitpipe/processing-contractcheck
+_: line 1: /usr/local/lib/hitpipe/processing-contractcheck: Permission denied
+exit=1
+stage=rights exit=0
+ad5fcf097767
+/usr/local/bin root:root 755
+/usr/local/share root:root 755
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+/usr/local/bin/busybox
+4153c38e5fae82970d47f082bd2de92cc52339220a601290b415de70e3990db0  /usr/local/bin/busybox
+9837c1e69d7dbddedd79f93c1e7715976ed2bdce297ea988245a6ba3606a2dab  /usr/local/share/busybox/applets.txt
+BusyBox v1.37.0 (2024-09-26 21:31:42 UTC) multi-call binary.
+stage=peer exit=141
