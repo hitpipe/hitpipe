@@ -1,0 +1,281 @@
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func7(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:160	0x196620		f9400b90		MOVD 16(R28), R16												
+  performance_test.go:160	0x196624		eb3063ff		CMP R16, RSP													
+  performance_test.go:160	0x196628		540006a9		BLS 53(PC)													
+  performance_test.go:160	0x19662c		f8190ffe		MOVD.W R30, -112(RSP)												
+  performance_test.go:160	0x196630		f81f83fd		MOVD R29, -8(RSP)												
+  performance_test.go:160	0x196634		d10023fd		SUB $8, RSP, R29												
+  performance_test.go:160	0x196638		a9409343		LDP 8(R26), (R3, R4)												
+  performance_test.go:43	0x19663c		9100fc85		ADD $63, R4, R5													
+  performance_test.go:43	0x196640		d346fca2		LSR $6, R5, R2													
+  performance_test.go:43	0x196644		f100105f		CMP $4, R2													
+  performance_test.go:43	0x196648		540000c8		BHI 6(PC)													
+  performance_test.go:43	0x19664c		910103e6		ADD $64, RSP, R6												
+  performance_test.go:43	0x196650		a9007cdf		STP (ZR, ZR), (R6)												
+  performance_test.go:43	0x196654		a9017cdf		STP (ZR, ZR), 16(R6)												
+  performance_test.go:43	0x196658		910103e0		ADD $64, RSP, R0												
+  performance_test.go:43	0x19665c		1400000d		JMP 13(PC)													
+  performance_test.go:43	0x196660		f9001fe5		MOVD R5, 56(RSP)												
+  performance_test.go:43	0x196664		f9001be2		MOVD R2, 48(RSP)												
+  performance_test.go:160	0x196668		f90017e4		MOVD R4, 40(RSP)												
+  performance_test.go:160	0x19666c		f90033e3		MOVD R3, 96(RSP)												
+  performance_test.go:43	0x196670		d0000dc0		ADRP 1810432(PC), R0												
+  performance_test.go:43	0x196674		91398000		ADD $3680, R0, R0												
+  performance_test.go:43	0x196678		aa0203e1		MOVD R2, R1													
+  performance_test.go:43	0x19667c		97fbf80d		CALL runtime.makeslice(SB)											
+  performance_test.go:160	0x196680		f9401be2		MOVD 48(RSP), R2												
+  performance_test.go:44	0x196684		f94033e3		MOVD 96(RSP), R3												
+  performance_test.go:44	0x196688		f94017e4		MOVD 40(RSP), R4												
+  performance_test.go:46	0x19668c		f9401fe5		MOVD 56(RSP), R5												
+  performance_test.go:44	0x196690		aa1f03e6		MOVD ZR, R6													
+  performance_test.go:44	0x196694		14000002		JMP 2(PC)													
+  performance_test.go:44	0x196698		910004c6		ADD $1, R6, R6													
+  performance_test.go:44	0x19669c		eb0400df		CMP R4, R6													
+  performance_test.go:44	0x1966a0		5400020a		BGE 16(PC)													
+  performance_test.go:44	0x1966a4		f8667867		MOVD (R3)(R6<<3), R7												
+  performance_test.go:45	0x1966a8		f94000e7		MOVD (R7), R7													
+  performance_test.go:45	0x1966ac		b4000167		CBZ R7, 11(PC)													
+  performance_test.go:46	0x1966b0		d346fcc7		LSR $6, R6, R7													
+  performance_test.go:46	0x1966b4		eb4518ff		CMP R5>>6, R7													
+  performance_test.go:46	0x1966b8		540001e2		BCS 15(PC)													
+  performance_test.go:46	0x1966bc		f8677808		MOVD (R0)(R7<<3), R8												
+  performance_test.go:46	0x1966c0		cb0718c9		SUB R7<<6, R6, R9												
+  performance_test.go:46	0x1966c4		b24003ea		ORR $1, ZR, R10													
+  performance_test.go:46	0x1966c8		9ac92149		LSL R9, R10, R9													
+  performance_test.go:46	0x1966cc		aa090108		ORR R9, R8, R8													
+  performance_test.go:46	0x1966d0		f8277808		MOVD R8, (R0)(R7<<3)												
+  performance_test.go:46	0x1966d4		17fffff1		JMP -15(PC)													
+  performance_test.go:46	0x1966d8		b24003ea		ORR $1, ZR, R10													
+  performance_test.go:45	0x1966dc		17ffffef		JMP -17(PC)													
+  performance_test.go:160	0x1966e0		aa0203e1		MOVD R2, R1													
+  performance_test.go:160	0x1966e4		97fff6fb		CALL github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.packedCount(SB)		
+  performance_test.go:160	0x1966e8		f85f83fd		MOVD -8(RSP), R29												
+  performance_test.go:160	0x1966ec		f84707fe		MOVD.P 112(RSP), R30												
+  performance_test.go:160	0x1966f0		d65f03c0		RET														
+  performance_test.go:46	0x1966f4		97fc0b3b		CALL runtime.panicBounds(SB)											
+  performance_test.go:46	0x1966f8		d503201f		NOOP														
+  performance_test.go:160	0x1966fc		aa1e03e3		MOVD R30, R3													
+  performance_test.go:160	0x196700		97fc02e0		CALL runtime.morestack.abi0(SB)											
+  performance_test.go:160	0x196704		17ffffc7		JMP github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func7(SB)	
+  performance_test.go:160	0x196708		00000000		?														
+  performance_test.go:160	0x19670c		00000000		?														
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func6(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:159	0x196710		f9400b90		MOVD 16(R28), R16												
+  performance_test.go:159	0x196714		eb3063ff		CMP R16, RSP													
+  performance_test.go:159	0x196718		54000149		BLS 10(PC)													
+  performance_test.go:159	0x19671c		f81d0ffe		MOVD.W R30, -48(RSP)												
+  performance_test.go:159	0x196720		f81f83fd		MOVD R29, -8(RSP)												
+  performance_test.go:159	0x196724		d10023fd		SUB $8, RSP, R29												
+  performance_test.go:159	0x196728		a9408740		LDP 8(R26), (R0, R1)												
+  performance_test.go:159	0x19672c		f9400f42		MOVD 24(R26), R2												
+  performance_test.go:159	0x196730		97fff6e8		CALL github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.packedCount(SB)		
+  performance_test.go:159	0x196734		f85f83fd		MOVD -8(RSP), R29												
+  performance_test.go:159	0x196738		f84307fe		MOVD.P 48(RSP), R30												
+  performance_test.go:159	0x19673c		d65f03c0		RET														
+  performance_test.go:159	0x196740		aa1e03e3		MOVD R30, R3													
+  performance_test.go:159	0x196744		97fc02cf		CALL runtime.morestack.abi0(SB)											
+  performance_test.go:159	0x196748		17fffff2		JMP github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func6(SB)	
+  performance_test.go:159	0x19674c		00000000		?														
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func5(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:158	0x196750		f9400b90		MOVD 16(R28), R16												
+  performance_test.go:158	0x196754		eb3063ff		CMP R16, RSP													
+  performance_test.go:158	0x196758		540006c9		BLS 54(PC)													
+  performance_test.go:158	0x19675c		f8180ffe		MOVD.W R30, -128(RSP)												
+  performance_test.go:158	0x196760		f81f83fd		MOVD R29, -8(RSP)												
+  performance_test.go:158	0x196764		d10023fd		SUB $8, RSP, R29												
+  performance_test.go:158	0x196768		a9409343		LDP 8(R26), (R3, R4)												
+  performance_test.go:43	0x19676c		9100fc85		ADD $63, R4, R5													
+  performance_test.go:43	0x196770		d346fca2		LSR $6, R5, R2													
+  performance_test.go:43	0x196774		f100105f		CMP $4, R2													
+  performance_test.go:43	0x196778		540000c8		BHI 6(PC)													
+  performance_test.go:43	0x19677c		9100e3e1		ADD $56, RSP, R1												
+  performance_test.go:43	0x196780		a9007c3f		STP (ZR, ZR), (R1)												
+  performance_test.go:43	0x196784		a9017c3f		STP (ZR, ZR), 16(R1)												
+  performance_test.go:43	0x196788		9100e3e0		ADD $56, RSP, R0												
+  performance_test.go:43	0x19678c		1400000d		JMP 13(PC)													
+  performance_test.go:43	0x196790		f9001be5		MOVD R5, 48(RSP)												
+  performance_test.go:43	0x196794		f90017e2		MOVD R2, 40(RSP)												
+  performance_test.go:158	0x196798		f90013e4		MOVD R4, 32(RSP)												
+  performance_test.go:158	0x19679c		f9002fe3		MOVD R3, 88(RSP)												
+  performance_test.go:43	0x1967a0		d0000dc0		ADRP 1810432(PC), R0												
+  performance_test.go:43	0x1967a4		91398000		ADD $3680, R0, R0												
+  performance_test.go:43	0x1967a8		aa0203e1		MOVD R2, R1													
+  performance_test.go:43	0x1967ac		97fbf7c1		CALL runtime.makeslice(SB)											
+  performance_test.go:158	0x1967b0		f94017e2		MOVD 40(RSP), R2												
+  performance_test.go:44	0x1967b4		f9402fe3		MOVD 88(RSP), R3												
+  performance_test.go:44	0x1967b8		f94013e4		MOVD 32(RSP), R4												
+  performance_test.go:46	0x1967bc		f9401be5		MOVD 48(RSP), R5												
+  performance_test.go:44	0x1967c0		aa1f03e1		MOVD ZR, R1													
+  performance_test.go:44	0x1967c4		14000002		JMP 2(PC)													
+  performance_test.go:44	0x1967c8		91000421		ADD $1, R1, R1													
+  performance_test.go:44	0x1967cc		eb04003f		CMP R4, R1													
+  performance_test.go:44	0x1967d0		5400020a		BGE 16(PC)													
+  performance_test.go:44	0x1967d4		f8617866		MOVD (R3)(R1<<3), R6												
+  performance_test.go:45	0x1967d8		f94000c6		MOVD (R6), R6													
+  performance_test.go:45	0x1967dc		b4000166		CBZ R6, 11(PC)													
+  performance_test.go:46	0x1967e0		d346fc26		LSR $6, R1, R6													
+  performance_test.go:46	0x1967e4		eb4518df		CMP R5>>6, R6													
+  performance_test.go:46	0x1967e8		54000202		BCS 16(PC)													
+  performance_test.go:46	0x1967ec		f8667807		MOVD (R0)(R6<<3), R7												
+  performance_test.go:46	0x1967f0		cb061828		SUB R6<<6, R1, R8												
+  performance_test.go:46	0x1967f4		b24003e9		ORR $1, ZR, R9													
+  performance_test.go:46	0x1967f8		9ac82128		LSL R8, R9, R8													
+  performance_test.go:46	0x1967fc		aa0800e7		ORR R8, R7, R7													
+  performance_test.go:46	0x196800		f8267807		MOVD R7, (R0)(R6<<3)												
+  performance_test.go:46	0x196804		17fffff1		JMP -15(PC)													
+  performance_test.go:46	0x196808		b24003e9		ORR $1, ZR, R9													
+  performance_test.go:45	0x19680c		17ffffef		JMP -17(PC)													
+  performance_test.go:158	0x196810		a9060be0		STP (R0, R2), 96(RSP)												
+  performance_test.go:158	0x196814		f9003be2		MOVD R2, 112(RSP)												
+  performance_test.go:158	0x196818		aa0203e0		MOVD R2, R0													
+  performance_test.go:158	0x19681c		f85f83fd		MOVD -8(RSP), R29												
+  performance_test.go:158	0x196820		f84807fe		MOVD.P 128(RSP), R30												
+  performance_test.go:158	0x196824		d65f03c0		RET														
+  performance_test.go:46	0x196828		97fc0aee		CALL runtime.panicBounds(SB)											
+  performance_test.go:46	0x19682c		d503201f		NOOP														
+  performance_test.go:158	0x196830		aa1e03e3		MOVD R30, R3													
+  performance_test.go:158	0x196834		97fc0293		CALL runtime.morestack.abi0(SB)											
+  performance_test.go:158	0x196838		17ffffc6		JMP github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func5(SB)	
+  performance_test.go:158	0x19683c		00000000		?														
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func4(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:157	0x196840		f9400b90		MOVD 16(R28), R16												
+  performance_test.go:157	0x196844		eb3063ff		CMP R16, RSP													
+  performance_test.go:157	0x196848		54000669		BLS 51(PC)													
+  performance_test.go:157	0x19684c		f81a0ffe		MOVD.W R30, -96(RSP)												
+  performance_test.go:157	0x196850		f81f83fd		MOVD R29, -8(RSP)												
+  performance_test.go:157	0x196854		d10023fd		SUB $8, RSP, R29												
+  performance_test.go:157	0x196858		a9408b43		LDP 8(R26), (R3, R2)												
+  performance_test.go:27	0x19685c		f100105f		CMP $4, R2													
+  performance_test.go:27	0x196860		540000c8		BHI 6(PC)													
+  performance_test.go:27	0x196864		9100e3e1		ADD $56, RSP, R1												
+  performance_test.go:27	0x196868		a9007c3f		STP (ZR, ZR), (R1)												
+  performance_test.go:27	0x19686c		a9017c3f		STP (ZR, ZR), 16(R1)												
+  performance_test.go:27	0x196870		9100e3e0		ADD $56, RSP, R0												
+  performance_test.go:27	0x196874		14000009		JMP 9(PC)													
+  performance_test.go:157	0x196878		f9001be3		MOVD R3, 48(RSP)												
+  performance_test.go:157	0x19687c		f90017e2		MOVD R2, 40(RSP)												
+  performance_test.go:27	0x196880		f0000c80		ADRP 1650688(PC), R0												
+  performance_test.go:27	0x196884		9114a000		ADD $1320, R0, R0												
+  performance_test.go:27	0x196888		aa0203e1		MOVD R2, R1													
+  performance_test.go:27	0x19688c		97fbf789		CALL runtime.makeslice(SB)											
+  performance_test.go:28	0x196890		f94017e2		MOVD 40(RSP), R2												
+  performance_test.go:29	0x196894		f9401be3		MOVD 48(RSP), R3												
+  performance_test.go:28	0x196898		aa1f03e1		MOVD ZR, R1													
+  performance_test.go:28	0x19689c		14000003		JMP 3(PC)													
+  performance_test.go:29	0x1968a0		f8217804		MOVD R4, (R0)(R1<<3)												
+  performance_test.go:28	0x1968a4		91000421		ADD $1, R1, R1													
+  performance_test.go:28	0x1968a8		eb02003f		CMP R2, R1													
+  performance_test.go:28	0x1968ac		5400018a		BGE 12(PC)													
+  performance_test.go:29	0x1968b0		d37be824		LSL $5, R1, R4													
+  performance_test.go:29	0x1968b4		8b040c84		ADD R4<<3, R4, R4												
+  performance_test.go:29	0x1968b8		8b040064		ADD R4, R3, R4													
+  performance_test.go:29	0x1968bc		f9405c84		MOVD 184(R4), R4												
+  performance_test.go:29	0x1968c0		b00011bb		ADRP 2314240(PC), R27												
+  performance_test.go:29	0x1968c4		b94c5365		MOVWU 3152(R27), R5												
+  performance_test.go:29	0x1968c8		34fffec5		CBZW R5, -10(PC)												
+  performance_test.go:29	0x1968cc		f8617805		MOVD (R0)(R1<<3), R5												
+  performance_test.go:29	0x1968d0		97fc0a10		CALL runtime.gcWriteBarrier2(SB)										
+  performance_test.go:29	0x1968d4		a9001724		STP (R4, R5), (R25)												
+  performance_test.go:29	0x1968d8		17fffff2		JMP -14(PC)													
+  performance_test.go:35	0x1968dc		aa1f03e1		MOVD ZR, R1													
+  performance_test.go:35	0x1968e0		aa1f03e3		MOVD ZR, R3													
+  performance_test.go:35	0x1968e4		14000006		JMP 6(PC)													
+  performance_test.go:35	0x1968e8		f8617804		MOVD (R0)(R1<<3), R4												
+  performance_test.go:36	0x1968ec		f9400084		MOVD (R4), R4													
+  performance_test.go:36	0x1968f0		f100009f		CMP $0, R4													
+  performance_test.go:36	0x1968f4		9a830463		CINC NE, R3, R3													
+  performance_test.go:35	0x1968f8		91000421		ADD $1, R1, R1													
+  performance_test.go:35	0x1968fc		eb02003f		CMP R2, R1													
+  performance_test.go:35	0x196900		54ffff4b		BLT -6(PC)													
+  performance_test.go:157	0x196904		aa0303e0		MOVD R3, R0													
+  performance_test.go:157	0x196908		f85f83fd		MOVD -8(RSP), R29												
+  performance_test.go:157	0x19690c		f84607fe		MOVD.P 96(RSP), R30												
+  performance_test.go:157	0x196910		d65f03c0		RET														
+  performance_test.go:157	0x196914		aa1e03e3		MOVD R30, R3													
+  performance_test.go:157	0x196918		97fc025a		CALL runtime.morestack.abi0(SB)											
+  performance_test.go:157	0x19691c		17ffffc9		JMP github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func4(SB)	
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func3(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:156	0x196920		a9408b41		LDP 8(R26), (R1, R2)	
+  performance_test.go:35	0x196924		aa1f03e3		MOVD ZR, R3		
+  performance_test.go:35	0x196928		aa1f03e0		MOVD ZR, R0		
+  performance_test.go:35	0x19692c		14000006		JMP 6(PC)		
+  performance_test.go:35	0x196930		f8637824		MOVD (R1)(R3<<3), R4	
+  performance_test.go:36	0x196934		f9400084		MOVD (R4), R4		
+  performance_test.go:36	0x196938		f100009f		CMP $0, R4		
+  performance_test.go:36	0x19693c		9a800400		CINC NE, R0, R0		
+  performance_test.go:35	0x196940		91000463		ADD $1, R3, R3		
+  performance_test.go:35	0x196944		eb02007f		CMP R2, R3		
+  performance_test.go:35	0x196948		54ffff4b		BLT -6(PC)		
+  performance_test.go:156	0x19694c		d65f03c0		RET			
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func2(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:155	0x196950		f9400b90		MOVD 16(R28), R16												
+  performance_test.go:155	0x196954		eb3063ff		CMP R16, RSP													
+  performance_test.go:155	0x196958		54000569		BLS 43(PC)													
+  performance_test.go:155	0x19695c		f8190ffe		MOVD.W R30, -112(RSP)												
+  performance_test.go:155	0x196960		f81f83fd		MOVD R29, -8(RSP)												
+  performance_test.go:155	0x196964		d10023fd		SUB $8, RSP, R29												
+  performance_test.go:155	0x196968		a9408b43		LDP 8(R26), (R3, R2)												
+  performance_test.go:27	0x19696c		f100105f		CMP $4, R2													
+  performance_test.go:27	0x196970		540000c8		BHI 6(PC)													
+  performance_test.go:27	0x196974		9100c3e1		ADD $48, RSP, R1												
+  performance_test.go:27	0x196978		a9007c3f		STP (ZR, ZR), (R1)												
+  performance_test.go:27	0x19697c		a9017c3f		STP (ZR, ZR), 16(R1)												
+  performance_test.go:27	0x196980		9100c3e0		ADD $48, RSP, R0												
+  performance_test.go:27	0x196984		14000009		JMP 9(PC)													
+  performance_test.go:155	0x196988		f90013e2		MOVD R2, 32(RSP)												
+  performance_test.go:155	0x19698c		f90017e3		MOVD R3, 40(RSP)												
+  performance_test.go:27	0x196990		f0000c80		ADRP 1650688(PC), R0												
+  performance_test.go:27	0x196994		9114a000		ADD $1320, R0, R0												
+  performance_test.go:27	0x196998		aa0203e1		MOVD R2, R1													
+  performance_test.go:27	0x19699c		97fbf745		CALL runtime.makeslice(SB)											
+  performance_test.go:28	0x1969a0		f94013e2		MOVD 32(RSP), R2												
+  performance_test.go:29	0x1969a4		f94017e3		MOVD 40(RSP), R3												
+  performance_test.go:28	0x1969a8		aa1f03e1		MOVD ZR, R1													
+  performance_test.go:28	0x1969ac		14000003		JMP 3(PC)													
+  performance_test.go:29	0x1969b0		f8217804		MOVD R4, (R0)(R1<<3)												
+  performance_test.go:28	0x1969b4		91000421		ADD $1, R1, R1													
+  performance_test.go:28	0x1969b8		eb02003f		CMP R2, R1													
+  performance_test.go:28	0x1969bc		5400018a		BGE 12(PC)													
+  performance_test.go:29	0x1969c0		d37be824		LSL $5, R1, R4													
+  performance_test.go:29	0x1969c4		8b040c84		ADD R4<<3, R4, R4												
+  performance_test.go:29	0x1969c8		8b040064		ADD R4, R3, R4													
+  performance_test.go:29	0x1969cc		f9405c84		MOVD 184(R4), R4												
+  performance_test.go:29	0x1969d0		b00011bb		ADRP 2314240(PC), R27												
+  performance_test.go:29	0x1969d4		b94c5365		MOVWU 3152(R27), R5												
+  performance_test.go:29	0x1969d8		34fffec5		CBZW R5, -10(PC)												
+  performance_test.go:29	0x1969dc		f8617805		MOVD (R0)(R1<<3), R5												
+  performance_test.go:29	0x1969e0		97fc09cc		CALL runtime.gcWriteBarrier2(SB)										
+  performance_test.go:29	0x1969e4		a9001724		STP (R4, R5), (R25)												
+  performance_test.go:29	0x1969e8		17fffff2		JMP -14(PC)													
+  performance_test.go:155	0x1969ec		a9050be0		STP (R0, R2), 80(RSP)												
+  performance_test.go:155	0x1969f0		f90033e2		MOVD R2, 96(RSP)												
+  performance_test.go:155	0x1969f4		aa0203e0		MOVD R2, R0													
+  performance_test.go:155	0x1969f8		f85f83fd		MOVD -8(RSP), R29												
+  performance_test.go:155	0x1969fc		f84707fe		MOVD.P 112(RSP), R30												
+  performance_test.go:155	0x196a00		d65f03c0		RET														
+  performance_test.go:155	0x196a04		aa1e03e3		MOVD R30, R3													
+  performance_test.go:155	0x196a08		97fc021e		CALL runtime.morestack.abi0(SB)											
+  performance_test.go:155	0x196a0c		17ffffd1		JMP github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func2(SB)	
+
+TEXT github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestBatchSeries.func1(SB) /src/cmd/processing-contractcheck/performance_test.go
+  performance_test.go:154	0x196a10		a9408b41		LDP 8(R26), (R1, R2)	
+  performance_test.go:19	0x196a14		aa1f03e3		MOVD ZR, R3		
+  performance_test.go:19	0x196a18		aa1f03e0		MOVD ZR, R0		
+  performance_test.go:19	0x196a1c		14000009		JMP 9(PC)		
+  performance_test.go:20	0x196a20		d37be864		LSL $5, R3, R4		
+  performance_test.go:20	0x196a24		8b040c84		ADD R4<<3, R4, R4	
+  performance_test.go:20	0x196a28		8b040024		ADD R4, R1, R4		
+  performance_test.go:20	0x196a2c		f9405c84		MOVD 184(R4), R4	
+  performance_test.go:20	0x196a30		f9400084		MOVD (R4), R4		
+  performance_test.go:20	0x196a34		f100009f		CMP $0, R4		
+  performance_test.go:20	0x196a38		9a800400		CINC NE, R0, R0		
+  performance_test.go:19	0x196a3c		91000463		ADD $1, R3, R3		
+  performance_test.go:19	0x196a40		eb02007f		CMP R2, R3		
+  performance_test.go:19	0x196a44		54fffeeb		BLT -9(PC)		
+  performance_test.go:154	0x196a48		d65f03c0		RET			
+  performance_test.go:154	0x196a4c		00000000		?			

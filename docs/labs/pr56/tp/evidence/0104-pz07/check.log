@@ -1,0 +1,33 @@
+0578feeaf5697bc9b02e6893198b47479845f88b
++ echo 0578feeaf5697bc9b02e6893198b47479845f88b
++ date -u
+Wed Dec 16 06:38:52 UTC 2026
++ go version
+go version go1.27.2 linux/arm64
++ export CGO_ENABLED=1 GOMAXPROCS=3
++ CGO_ENABLED=1
++ GOMAXPROCS=3
++ go test -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.004s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.002s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.008s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	0.002s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	0.013s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	0.009s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	0.238s
++ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	1.022s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	1.006s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	1.033s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	1.007s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	1.106s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	1.020s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	1.013s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	3.271s
++ go vet ./...
++ go build ./...
++ cd cmd/processing-contractcheck
++ go test -race -count=1 -tags=pz07control -overlay=/out/overlay.json -run '^TestReuseSeries$' .
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	13.787s
+exit=0

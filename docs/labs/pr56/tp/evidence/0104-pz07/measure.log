@@ -1,0 +1,129 @@
++ echo 0578feeaf5697bc9b02e6893198b47479845f88b
++ date -u
+0578feeaf5697bc9b02e6893198b47479845f88b
+Wed Dec 16 06:38:18 UTC 2026
++ go version
+go version go1.27.2 linux/arm64
++ echo 'GOMAXPROCS=1 CGO_ENABLED=0'
++ cd cmd/processing-contractcheck
+GOMAXPROCS=1 CGO_ENABLED=0
++ sed '/"os"/d;s/func run(/func runCached(/;s/sourcefacts.File{Path: \*fixture}/cached{sourcefacts.File{Path: *fixture}}/'
++ sed -n '1,/^)/p; /^func run(/,$p' main.go
++ grep 'cached{' /out/control.go
+	r := evaluatepaidorder.EvaluatePaidOrder(context.Background(), evaluatepaidorder.Request{Policy: s.Policy, CaseID: s.Facts.CaseID, SessionID: s.Facts.SessionID, Now: s.Now}, cached{sourcefacts.File{Path: *fixture}})
++ echo '{"Replace":{"/src/cmd/processing-contractcheck/control_generated_test.go":"/out/control.go"}}'
++ go test -c -tags=pz07control -overlay=/out/overlay.json -o /out/series.test .
++ sha256sum /out/series.test
+4098d1c3c4e55f1704a8b8a29f13ae7037c8e3b4817eb2f401fc1ab54cdc4f63  /out/series.test
++ go tool objdump -s 'processing-contractcheck.packedCount$' /out/series.test
++ grep -E 'VCNT|V(UADDLV|ADDV)' /out/asm.txt
+  performance_test.go:56	0x1942e8		0e205800		VCNT V0.B8, V0.B8	
+  performance_test.go:56	0x1942ec		2e303800		VUADDLV V0.B8, V0	
++ child=1557
++ trap 'kill "$child" 2>/dev/null || true' EXIT
++ PZ07=1
++ /out/series.test -test.v -test.run '^Test(RefundLayouts|BatchSeries|ReuseSeries)$'
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ true
++ date +%s.%N
++ cat /proc/loadavg
++ head -1 /proc/stat
++ sleep 0.25
++ date -u
+Wed Dec 16 06:38:23 UTC 2026
++ kill 1557
+exit=0

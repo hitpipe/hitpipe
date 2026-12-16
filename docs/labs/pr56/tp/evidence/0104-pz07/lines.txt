@@ -1,0 +1,46 @@
+Total: 3.75s
+ROUTINE ======================== github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.run in /src/cmd/processing-contractcheck/main.go
+         0      3.73s (flat, cum) 99.47% of Total
+         .          .     23:func run(args []string, out, diagnostics io.Writer) int {
+         .          .     24:	fs := flag.NewFlagSet("processing-contractcheck", flag.ContinueOnError)
+         .          .     25:	fs.SetOutput(io.Discard)
+         .       20ms     26:	fixture := fs.String("fixture", "", "synthetic scenario JSON")
+         .          .     27:	format := fs.String("format", "text", "text or json")
+         .          .     28:	showVersion := fs.Bool("version", false, "version metadata")
+         .       10ms     29:	if fs.Parse(args) != nil || fs.NArg() != 0 {
+         .          .     30:		fmt.Fprintln(diagnostics, "INVALID_ARGUMENTS")
+         .          .     31:		return 2
+         .          .     32:	}
+         .          .     33:	if *showVersion {
+         .          .     34:		if _, err := fmt.Fprintf(out, "version=%s commit=%s dirty=%s buildmode=%s\n", version, commit, dirty, buildMode); err != nil {
+         .          .     35:			return 3
+         .          .     36:		}
+         .          .     37:		return 0
+         .          .     38:	}
+         .          .     39:	if *fixture == "" || (*format != "json" && *format != "text") {
+         .          .     40:		fmt.Fprintln(diagnostics, "INVALID_CONFIGURATION")
+         .          .     41:		return 2
+         .          .     42:	}
+         .       10ms     43:	fmt.Fprintln(diagnostics, "start processing-contractcheck offline")
+         .      1.83s     44:	s, err := input.Read(*fixture)
+         .          .     45:	if err != nil {
+         .          .     46:		fmt.Fprintln(diagnostics, err)
+         .          .     47:		return 2
+         .          .     48:	}
+         .          .     49:	if !eligibility.ValidatePolicy(s.Policy) || s.Now.IsZero() {
+         .          .     50:		fmt.Fprintln(diagnostics, "INVALID_POLICY")
+         .          .     51:		return 2
+         .          .     52:	}
+         .      1.84s     53:	r := evaluatepaidorder.EvaluatePaidOrder(context.Background(), evaluatepaidorder.Request{Policy: s.Policy, CaseID: s.Facts.CaseID, SessionID: s.Facts.SessionID, Now: s.Now}, sourcefacts.File{Path: *fixture})
+         .          .     54:	if *format == "json" {
+         .       10ms     55:		if json.NewEncoder(out).Encode(r) != nil {
+         .          .     56:			return 3
+         .          .     57:		}
+         .          .     58:	} else {
+         .          .     59:		if _, err := fmt.Fprintf(out, "%s %s\n", r.Status, r.Reason); err != nil {
+         .          .     60:			return 3
+         .          .     61:		}
+         .          .     62:	}
+         .       10ms     63:	fmt.Fprintf(diagnostics, "result status=%s reason=%s\n", r.Status, r.Reason)
+         .          .     64:	return 0
+         .          .     65:}

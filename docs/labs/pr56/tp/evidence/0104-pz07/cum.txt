@@ -1,0 +1,59 @@
+File: flow.test
+Build ID: c52d7748b08ea5d5073b3369d1b7c4677b306f82
+Type: cpu
+Time: 2026-12-16 06:36:28 UTC
+Duration: 7.61s, Total samples = 3.75s (49.26%)
+Showing nodes accounting for 1.82s, 48.53% of 3.75s total
+Dropped 94 nodes (cum <= 0.02s)
+Showing top 50 nodes out of 189
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      3.75s   100%  github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.TestOrderFlow
+         0     0%     0%      3.75s   100%  testing.tRunner
+         0     0%     0%      3.73s 99.47%  github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck.run
+         0     0%     0%      3.66s 97.60%  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.Read
+     0.02s  0.53%  0.53%      3.05s 81.33%  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.readScenario
+         0     0%  0.53%      2.23s 59.47%  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.StrictDecode
+         0     0%  0.53%      1.84s 49.07%  github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder.EvaluatePaidOrder
+         0     0%  0.53%      1.83s 48.80%  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts.File.Read
+     0.06s  1.60%  2.13%      1.50s 40.00%  github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input.walk
+     1.22s 32.53% 34.67%      1.22s 32.53%  internal/runtime/syscall/linux.Syscall6
+     0.02s  0.53% 35.20%      1.21s 32.27%  syscall.RawSyscall6
+         0     0% 35.20%      0.77s 20.53%  syscall.Syscall
+     0.02s  0.53% 35.73%      0.73s 19.47%  encoding/json.(*Decoder).Token
+     0.02s  0.53% 36.27%      0.70s 18.67%  runtime.mallocgc
+         0     0% 36.27%      0.61s 16.27%  encoding/json.(*Decoder).Decode
+         0     0% 36.27%      0.61s 16.27%  os.Open (inline)
+         0     0% 36.27%      0.61s 16.27%  os.OpenFile
+         0     0% 36.27%      0.61s 16.27%  os.openFileNolog
+     0.03s   0.8% 37.07%      0.48s 12.80%  io.ReadAll
+         0     0% 37.07%      0.47s 12.53%  os.ignoringEINTR (inline)
+         0     0% 37.07%      0.47s 12.53%  os.open
+         0     0% 37.07%      0.47s 12.53%  os.openFileNolog.func1 (inline)
+         0     0% 37.07%      0.47s 12.53%  syscall.Open (inline)
+     0.01s  0.27% 37.33%      0.47s 12.53%  syscall.openat
+         0     0% 37.33%      0.46s 12.27%  encoding/json/v2.Unmarshal
+     0.04s  1.07% 38.40%      0.46s 12.27%  runtime.mapassign_faststr
+         0     0% 38.40%      0.45s 12.00%  encoding/json/v2.unmarshalDecode
+         0     0% 38.40%      0.45s 12.00%  syscall.Syscall6
+         0     0% 38.40%      0.39s 10.40%  internal/poll.(*FD).Read
+         0     0% 38.40%      0.39s 10.40%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 38.40%      0.39s 10.40%  io.(*LimitedReader).Read
+         0     0% 38.40%      0.39s 10.40%  os.(*File).Read
+         0     0% 38.40%      0.39s 10.40%  os.(*File).read (inline)
+         0     0% 38.40%      0.39s 10.40%  syscall.Read (inline)
+         0     0% 38.40%      0.39s 10.40%  syscall.read
+     0.01s  0.27% 38.67%      0.37s  9.87%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 38.67%      0.33s  8.80%  encoding/json/jsontext.(*Decoder).ReadToken (partial-inline)
+     0.09s  2.40% 41.07%      0.33s  8.80%  encoding/json/jsontext.(*decoderState).ReadToken
+     0.03s   0.8% 41.87%      0.32s  8.53%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 41.87%      0.31s  8.27%  os.(*File).Close
+         0     0% 41.87%      0.31s  8.27%  os.(*file).close
+         0     0% 41.87%      0.30s  8.00%  internal/poll.(*FD).Close
+     0.01s  0.27% 42.13%      0.30s  8.00%  internal/poll.(*FD).decref
+     0.01s  0.27% 42.40%      0.30s  8.00%  internal/runtime/maps.(*table).grow
+         0     0% 42.40%      0.30s  8.00%  internal/runtime/maps.(*table).rehash
+         0     0% 42.40%      0.30s  8.00%  runtime.systemstack
+         0     0% 42.40%      0.29s  7.73%  internal/poll.(*FD).destroy
+         0     0% 42.40%      0.28s  7.47%  internal/poll.(*SysFile).destroy (inline)
+         0     0% 42.40%      0.28s  7.47%  syscall.Close
+     0.23s  6.13% 48.53%      0.27s  7.20%  runtime.gcmarknewobject
