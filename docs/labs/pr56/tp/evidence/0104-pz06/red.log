@@ -1,0 +1,23 @@
+=== RUN   TestSessionTimeAtCollection
+=== RUN   TestSessionTimeAtCollection/normal
+=== RUN   TestSessionTimeAtCollection/equal
+=== RUN   TestSessionTimeAtCollection/equal_offset
+=== RUN   TestSessionTimeAtCollection/one_ns_late
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/one_second_late
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/at_now
+    session_time_test.go:27: got {Status:VALID Reason:FINANCIAL_ELIGIBILITY_ONLY} want INCOMPLETE/INVALID_FACT
+=== RUN   TestSessionTimeAtCollection/future
+--- FAIL: TestSessionTimeAtCollection (0.00s)
+    --- PASS: TestSessionTimeAtCollection/normal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal_offset (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/one_ns_late (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/one_second_late (0.00s)
+    --- FAIL: TestSessionTimeAtCollection/at_now (0.00s)
+    --- PASS: TestSessionTimeAtCollection/future (0.00s)
+FAIL
+FAIL	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
+FAIL
+exit=1

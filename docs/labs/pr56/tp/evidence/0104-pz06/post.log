@@ -1,0 +1,109 @@
+Wed Dec 16 06:19:03 UTC 2026
++ date -u
++ cat /out/after.sha
+f1c6d860e68cf3af159660e63f9564161b75a80c
++ GOARCH=amd64
++ CGO_ENABLED=0
++ go build '-gcflags=all=-N -l' -o /out/after ./cmd/processing-contractcheck
++ sha256sum /out/after /out/normal.json /out/equal.json /out/late.json /out/future.json
+63aec56922a6883344db0414c417fb04c6b9e3ff3c71fec7bdee123fc2f80e9a  /out/after
+938e78d9a379c0d9f7764b083c7c79fc5e2f0868939015e385cddb2754e00f50  /out/normal.json
+8fdc17eda5c100debc1c5b234633787fcd306818ed6c10d6343f813e88e905d3  /out/equal.json
+2935bfa8f7dab25ee8a2d8c9553c53bcfb6e2c892e6d18af9e25079ee297f3dc  /out/late.json
+8c6c9247b801f4e92f5fbe336e71988d5af9c0d9e7e64c6b3c1d6869da477749  /out/future.json
++ python3 /out/cases.py compare
+before 31522ae7b9a9ec772d0977879cf59031380f966f
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected INCOMPLETE INVALID_FACT FAIL
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+  expected VALID FINANCIAL_ELIGIBILITY_ONLY PASS
+late exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
+future exit=0 INCOMPLETE INVALID_FACT
+  expected INCOMPLETE INVALID_FACT PASS
++ python3 /out/cases.py trace
+after f1c6d860e68cf3af159660e63f9564161b75a80c
+normal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=-1 created_vs_now=-1
+equal exit=0 VALID FINANCIAL_ELIGIBILITY_ONLY
+stage=snapshot created_vs_completed=0 created_vs_now=-1
+late exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=-1
+future exit=0 INCOMPLETE INVALID_FACT
+stage=snapshot created_vs_completed=1 created_vs_now=1
++ go test -count=1 -v -run '^TestSessionTimeAtCollection$' ./internal/domain/eligibility
+=== RUN   TestSessionTimeAtCollection
+=== RUN   TestSessionTimeAtCollection/normal
+=== RUN   TestSessionTimeAtCollection/equal
+=== RUN   TestSessionTimeAtCollection/equal_offset
+=== RUN   TestSessionTimeAtCollection/one_ns_late
+=== RUN   TestSessionTimeAtCollection/one_second_late
+=== RUN   TestSessionTimeAtCollection/at_now
+=== RUN   TestSessionTimeAtCollection/future
+--- PASS: TestSessionTimeAtCollection (0.00s)
+    --- PASS: TestSessionTimeAtCollection/normal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal (0.00s)
+    --- PASS: TestSessionTimeAtCollection/equal_offset (0.00s)
+    --- PASS: TestSessionTimeAtCollection/one_ns_late (0.00s)
+    --- PASS: TestSessionTimeAtCollection/one_second_late (0.00s)
+    --- PASS: TestSessionTimeAtCollection/at_now (0.00s)
+    --- PASS: TestSessionTimeAtCollection/future (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
++ go test -count=1 -v -run '^TestTimelineTrace$' ./cmd/processing-contractcheck
+=== RUN   TestTimelineTrace
+=== RUN   TestTimelineTrace/normal
+=== RUN   TestTimelineTrace/equal
+=== RUN   TestTimelineTrace/late
+=== RUN   TestTimelineTrace/future
+=== RUN   TestTimelineTrace/missing
+--- PASS: TestTimelineTrace (0.00s)
+    --- PASS: TestTimelineTrace/normal (0.00s)
+    --- PASS: TestTimelineTrace/equal (0.00s)
+    --- PASS: TestTimelineTrace/late (0.00s)
+    --- PASS: TestTimelineTrace/future (0.00s)
+    --- PASS: TestTimelineTrace/missing (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.002s
++ go test -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	0.004s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	0.002s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	0.010s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	0.003s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	0.010s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	0.006s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	0.001s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	0.231s
++ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck	1.018s
+ok  	github.com/hitpipe/hitpipe/services/processing/cmd/processing-fixture-ipc	1.005s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/input	1.032s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/fixtures/sourcefacts	1.011s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/adapters/intake/sourcefacts	1.104s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/application/evaluatepaidorder	1.019s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/domain/eligibility	1.013s
+ok  	github.com/hitpipe/hitpipe/services/processing/internal/experiments/execution	3.113s
++ go vet ./...
++ go build ./...
++ cd /repo
++ python3 tools/pr12/workspace.py validate
++ /usr/bin/python3 /repo/tools/pr12/validate_bundle.py
+{"status": "PORTABLE_PACKAGE_VALIDATION_PASS", "verified_files": 205, "features": 5, "tasks": 41, "criteria_links": 145, "templates": 4, "student_work": "NOT_ASSESSED", "human_gates": "NOT_ASSESSED"}
+{"status": "BOOTSTRAP_VALIDATION_PASS", "verified_frozen_files": 6, "student_implementation": "NOT_ASSESSED", "human_gates": "NOT_ASSESSED"}
++ python3 tools/pr12/test_workspace.py
+.+ tool
+.................
+----------------------------------------------------------------------
+Ran 18 tests in 0.005s
+
+OK
+exit=0
