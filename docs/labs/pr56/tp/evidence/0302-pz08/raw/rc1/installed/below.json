@@ -1,0 +1,30 @@
+{
+  "case": "below",
+  "size": 1048575,
+  "argv": [
+    "strace",
+    "-f",
+    "-yy",
+    "-s",
+    "0",
+    "-e",
+    "trace=openat,read,close,fstat,newfstatat,statx",
+    "-P",
+    "/tmp/fixture.json",
+    "-o",
+    "/tmp/proof/below.trace",
+    "/tmp/check",
+    "--fixture",
+    "/tmp/fixture.json",
+    "--format",
+    "json"
+  ],
+  "exit": 0,
+  "read_bytes": 2097150,
+  "opens": 2,
+  "closes": 2,
+  "sha_before": "f9efe1f277159427ebe8a5accef7896918336f8ee5c8871e4a5769300697efaf",
+  "sha_after": "f9efe1f277159427ebe8a5accef7896918336f8ee5c8871e4a5769300697efaf",
+  "result": "VALID",
+  "event_id": null
+}

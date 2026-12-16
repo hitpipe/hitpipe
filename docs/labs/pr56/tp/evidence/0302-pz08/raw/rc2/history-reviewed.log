@@ -1,0 +1,19 @@
+Wed Dec 16 12:27:04 UTC 2026
+tag=0302-pz08-tp-rc2 head=2936b6f112d530785f09942279e91ef2e6b10c84
+roots=9d80525c6ce45c184992817aa467a0a600989caf
+reachable=188 merges=36
+8.30.1
+gitleaks git . --log-opts='-m 2936b6f112d530785f09942279e91ef2e6b10c84' --redact=100 --no-banner
+3:27PM INF 176 commits scanned.
+3:27PM INF scanned ~53589057 bytes (53.59 MB) in 1.32s
+3:27PM INF no leaks found
+history exit=0
+unique git blobs exported: 1583
+gitleaks dir <blobs> --redact=100 --no-banner
+3:27PM INF scanned ~52731735 bytes (52.73 MB) in 406ms
+3:27PM WRN leaks found: 3
+blobs exit=1
+generic-api-key docs/labs/pr12/upstream/architecture/formal/stack/go-runtime/go.sum 89 h1 digest (32 bytes), false positive
+generic-api-key docs/labs/pr12/upstream/architecture/formal/stack/go-codegen/go.sum 16 h1 digest (32 bytes), false positive
+generic-api-key docs/labs/pr12/upstream/architecture/formal/stack/go-codegen/go.sum 82 h1 digest (32 bytes), false positive
+classified 3 unresolved 0

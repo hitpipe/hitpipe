@@ -1,0 +1,10 @@
+processing-1.0.1-linux-arm64/processing-contractcheck: go1.27.2
+	path	github.com/hitpipe/hitpipe/services/processing/cmd/processing-contractcheck
+	mod	github.com/hitpipe/hitpipe/services/processing	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=arm64
+	build	GOOS=linux
+	build	GOARM64=v8.0
