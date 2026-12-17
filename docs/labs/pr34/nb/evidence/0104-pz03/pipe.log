@@ -1,0 +1,24 @@
+case=normal sender PID=27 fd=1 pipe:[107784]
+case=normal receiver PID=26 fd=0 pipe:[107784]
+case=normal exit sender=0 receiver=0 receiver_stdout=['FRAME 616c706861', 'FRAME 78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', 'FRAME 6f6d656761', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=fragment sender PID=29 fd=1 pipe:[108798]
+case=fragment receiver PID=28 fd=0 pipe:[108798]
+case=fragment exit sender=0 receiver=0 receiver_stdout=['FRAME 68656c6c6f21', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=oversize sender PID=31 fd=1 pipe:[102247]
+case=oversize receiver PID=30 fd=0 pipe:[102247]
+case=oversize exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='frame length 65 outside 1..64' sender_stderr='' check=OK
+case=short-header sender PID=33 fd=1 pipe:[103060]
+case=short-header receiver PID=32 fd=0 pipe:[103060]
+case=short-header exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='truncated input: 2/4 bytes' sender_stderr='' check=OK
+case=short-body sender PID=35 fd=1 pipe:[104262]
+case=short-body receiver PID=34 fd=0 pipe:[104262]
+case=short-body exit sender=0 receiver=2 receiver_stdout=[] receiver_stderr='truncated input: 1/3 bytes' sender_stderr='' check=OK
+case=writer-copy sender PID=37 fd=1 pipe:[107840]
+case=writer-copy receiver PID=36 fd=0 pipe:[107840]
+case=writer-copy controller PID=25 duplicate fd=6
+receiver still alive after sender exit, EOF pending
+controller closed the last write end
+case=writer-copy exit sender=0 receiver=0 receiver_stdout=['FRAME 616c706861', 'FRAME 78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878', 'FRAME 6f6d656761', 'EOF'] receiver_stderr='' sender_stderr='' check=OK
+case=reader-close sender PID=39 fd=1 pipe:[106067]
+case=reader-close receiver PID=38 exited before sender was released
+case=reader-close exit sender=3 receiver=0 receiver_stdout=[] receiver_stderr='' sender_stderr='BrokenPipeError: all read ends closed' check=OK
