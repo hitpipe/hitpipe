@@ -1,0 +1,124 @@
+ruff 0.15.7
+Blocking rules: E4,E7,E9,F,B,BLE001,SIM115,RET505,SIM105
+All checks passed!
+Informational rules: C90,PLR0912,PLR2004
+PLR2004 Magic value used in comparison, consider replacing `0o600` with a constant variable
+  --> deploy/edu/provider-demo/school_stripe_ingress.py:44:50
+   |
+42 |         info = os.fstat(source.fileno())
+43 |         if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_nlink != 1
+44 |                 or stat.S_IMODE(info.st_mode) != 0o600 or not 0 < info.st_size <= MAX_METADATA):
+   |                                                  ^^^^^
+45 |             raise ValueError("Unexpected Intake readiness file ownership, mode or size")
+46 |         data = source.read(MAX_METADATA + 1)
+   |
+
+PLR2004 Magic value used in comparison, consider replacing `0o700` with a constant variable
+  --> deploy/edu/provider-demo/school_stripe_ingress.py:78:76
+   |
+76 |         try:
+77 |             info = os.fstat(directory)
+78 |             if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o700:
+   |                                                                            ^^^^^
+79 |                 raise ValueError("Intake readiness share must be owner-only")
+80 |             ready = json.loads(private_file(directory, "ready.json"), object_pairs_hook=unique_object)
+   |
+
+PLR2004 Magic value used in comparison, consider replacing `0o600` with a constant variable
+  --> deploy/edu/provider-demo/school_stripe_ingress.py:88:55
+   |
+86 |             entry = os.stat(SOCKET_NAME, dir_fd=directory, follow_symlinks=False)
+87 |             if (not stat.S_ISSOCK(entry.st_mode) or entry.st_uid != os.getuid()
+88 |                     or stat.S_IMODE(entry.st_mode) != 0o600):
+   |                                                       ^^^^^
+89 |                 raise ValueError("Intake relay must be an owner-only socket in the selected share")
+90 |             yield f"/proc/self/fd/{directory}/{SOCKET_NAME}"
+   |
+
+PLR2004 Magic value used in comparison, consider replacing `204` with a constant variable
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:110:41
+    |
+108 |                 })
+109 |                 with closing(client.getresponse()) as result:
+110 |                     if result.status == 204 or result.status in INTAKE_FAILURES:
+    |                                         ^^^
+111 |                         return result.status
+112 |                     return 503
+    |
+
+C901 `make_server` is too complex (30 > 10)
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:122:5
+    |
+122 | def make_server(address, connectors, public_host, intake):
+    |     ^^^^^^^^^^^
+123 |     if not HOST.fullmatch(public_host):
+124 |         raise ValueError("A canonical public hostname is required")
+    |
+
+PLR2004 Magic value used in comparison, consider replacing `405` with a constant variable
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:176:26
+    |
+174 |             self.send_response_only(status)
+175 |             self.send_header("Cache-Control", "no-store")
+176 |             if status == 405:
+    |                          ^^^
+177 |                 self.send_header("Allow", "POST")
+178 |             if status != 204:
+    |
+
+PLR2004 Magic value used in comparison, consider replacing `204` with a constant variable
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:178:26
+    |
+176 |             if status == 405:
+177 |                 self.send_header("Allow", "POST")
+178 |             if status != 204:
+    |                          ^^^
+179 |                 self.send_header("Content-Length", "0")
+180 |             self.end_headers()
+    |
+
+C901 `handle_route` is too complex (15 > 10)
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:182:13
+    |
+180 |             self.end_headers()
+181 |
+182 |         def handle_route(self):
+    |             ^^^^^^^^^^^^
+183 |             try:
+184 |                 if one_header(self.headers, "Host") != public_host:
+    |
+
+PLR0912 Too many branches (14 > 12)
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:182:13
+    |
+180 |             self.end_headers()
+181 |
+182 |         def handle_route(self):
+    |             ^^^^^^^^^^^^
+183 |             try:
+184 |                 if one_header(self.headers, "Host") != public_host:
+    |
+
+PLR2004 Magic value used in comparison, consider replacing `1024` with a constant variable
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:237:83
+    |
+235 |     bridge = IPv4Network("172.18.0.0/16")
+236 |     reserved = {IPv4Address(BRIDGE), bridge.network_address, bridge.broadcast_address}
+237 |     if any(ip not in bridge or ip in reserved for ip in args.connector_ip) or not 1024 <= args.port <= 65535:
+    |                                                                                   ^^^^
+238 |         parser.error("A private bridge connector and unprivileged listener are required")
+239 |     try:
+    |
+
+PLR2004 Magic value used in comparison, consider replacing `65535` with a constant variable
+   --> deploy/edu/provider-demo/school_stripe_ingress.py:237:104
+    |
+235 |     bridge = IPv4Network("172.18.0.0/16")
+236 |     reserved = {IPv4Address(BRIDGE), bridge.network_address, bridge.broadcast_address}
+237 |     if any(ip not in bridge or ip in reserved for ip in args.connector_ip) or not 1024 <= args.port <= 65535:
+    |                                                                                                        ^^^^^
+238 |         parser.error("A private bridge connector and unprivileged listener are required")
+239 |     try:
+    |
+
+Found 11 errors.
