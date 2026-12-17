@@ -1,0 +1,32 @@
+CPU: milliseconds per 2048 JSON payloads; p=seq is sequential
+p     min       median    max       speedup  eff.      Amdahl f   first+spawn ms
+seq     172.368   179.141   187.833    1.000
+1       223.414   225.479   232.883    0.794    0.794       n/a        590.326
+2       114.977   117.588   126.133    1.523    0.762     0.313        528.997
+4        71.838    82.252    88.471    2.178    0.544     0.279        440.448
+8        65.558    67.066    78.486    2.671    0.334     0.285        596.091
+
+I/O: warm cache; 128 files, 810414 bytes per batch
+threads  min ms    median ms max ms     MiB/s
+    seq      1.455     2.051     3.561    376.75
+      2      6.093     7.040     7.976    109.78
+      4      6.123     6.318     6.450    122.33
+      8     10.924    11.533    13.111     67.01
+
+COUNTER: expected=128 across 100 controlled trials
+ unsafe violations=100/100 counts={64: 100}
+   lock violations=0/100 counts={128: 100}
+  local violations=0/100 counts={128: 100}
+Timing without forced schedule: 65536 updates per run
+   lock min=10.703 median=10.915 max=11.352 ms
+  local min=1.206 median=1.221 max=1.262 ms
+
+REUSE: 1000 queries on the same payload; hypothesis >=20% median reduction
+     reparse samples ms = 85.8164 87.8828 95.3236 88.5575 97.1984
+             min=85.8164 median=88.5575 max=97.1984 ms
+    prepared samples ms = 7.3914 7.2734 7.2681 7.2830 7.2875
+             min=7.2681 median=7.2830 max=7.3914 ms
+prepare_once samples ms = 0.0821 0.0815 0.0828 0.0859 0.0818
+             min=0.0815 median=0.0821 max=0.0859 ms
+median_reduction=91.78%; conservative_range_reduction=91.39%
+median_estimated_payback_queries=2
