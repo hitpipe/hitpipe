@@ -1,0 +1,12 @@
+HIT-173 | локальная расширенная проверка: короткая сессия fuzz
+2026-11-30T13:46:58Z
+5513c5c9ea6df620d65e8cb20517fae04bed4643
+go version go1.27.2 linux/amd64
+$ go test ./internal/domain/sessionpolicy -run "^$" -fuzz "^FuzzValidityInvariants$" -fuzztime=3s -parallel=2
+fuzz: elapsed: 0s, gathering baseline coverage: 0/5 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 5/5 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 125300 (41759/sec), new interesting: 3 (total: 8)
+fuzz: elapsed: 3s, execs: 125300 (0/sec), new interesting: 3 (total: 8)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/domain/sessionpolicy	3.034s
+exit=0

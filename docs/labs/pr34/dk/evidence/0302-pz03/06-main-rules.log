@@ -1,0 +1,5 @@
+HIT-173 | действующие правила ветки main
+2026-11-30T13:52:07Z
+$ gh api repos/hitpipe/hitpipe/rules/branches/main --jq \[.\[\]\ \|\ select\(.type==\"required_status_checks\"\ or\ .type==\"pull_request\"\)\ \|\ \{type\,ruleset_source_type\,strict:.parameters.strict_required_status_checks_policy\,checks:\[.parameters.required_status_checks\[\]\?.context\]\,approvals:.parameters.required_approving_review_count\,resolve_threads:.parameters.required_review_thread_resolution\}\]
+[{"approvals":1,"checks":[],"resolve_threads":true,"ruleset_source_type":"Repository","strict":null,"type":"pull_request"},{"approvals":null,"checks":["pr12-iam","pr12-intake","pr12-processing","pr12-delivery"],"resolve_threads":null,"ruleset_source_type":"Repository","strict":true,"type":"required_status_checks"},{"approvals":0,"checks":[],"resolve_threads":true,"ruleset_source_type":"Repository","strict":null,"type":"pull_request"}]
+exit=0

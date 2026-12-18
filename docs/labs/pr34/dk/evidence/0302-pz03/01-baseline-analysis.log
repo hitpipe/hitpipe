@@ -1,0 +1,20 @@
+HIT-173 | исходный статический анализ | services/iam
+2026-11-30T13:43:06Z
+260326693405b28746a92e596fea52467582f506
+89a2eaeb28714d12dc0927bf65814e77a5f59401
+go version go1.27.2 linux/amd64
+$ go vet ./...
+exit=0
+$ go run github.com/kisielk/errcheck@v1.30.0 -version
+errcheck v1.30.0
+exit=0
+$ go run github.com/kisielk/errcheck@v1.30.0 -excludeonly -ignoretests ./cmd/iam-contractcheck
+cmd/iam-contractcheck/main.go:24:14:	fmt.Fprintln(stderr, "iam-contractcheck event=start")
+cmd/iam-contractcheck/main.go:25:35:	fail := func() int { fmt.Fprintln(stderr, "iam-contractcheck event=end status=invalid_config"); return 2 }
+cmd/iam-contractcheck/main.go:35:16:	fmt.Fprintln(stdout, "iam-contractcheck --fixture PATH --format text|json [--lookup file|fixed] [--clock fixture|system] | --version")
+cmd/iam-contractcheck/main.go:36:16:	fmt.Fprintln(stderr, "iam-contractcheck event=end status=help")
+cmd/iam-contractcheck/main.go:50:15:	fmt.Fprintln(stderr, "iam-contractcheck event=end status=version")
+cmd/iam-contractcheck/main.go:60:18:	defer file.Close()
+cmd/iam-contractcheck/main.go:90:13:	fmt.Fprintf(stderr, "iam-contractcheck event=end status=%s\n", decision.State)
+exit status 1
+exit=1

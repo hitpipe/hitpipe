@@ -1,0 +1,43 @@
+{
+  "task": "HIT-68",
+  "schema_version": 1,
+  "started_at_utc": "2026-11-30T13:50:04Z",
+  "source_commit": "07348f3b00a20f0a9490f0753b44831d96d81c0a",
+  "source_tree_sha256": "ac47ba79d4f4fe2fc3ef96306f3dafb310d23aa6d390d16cc721c4c07f35cefc",
+  "go_version": "go version go1.27.2 linux/amd64",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "execution_limits": {
+    "GOMAXPROCS": 1,
+    "GOGC": 50,
+    "go_build_parallelism": 1,
+    "postgres_memory_mib": 256,
+    "postgres_cpus": 0.5
+  },
+  "postgres_image": "postgres:18.6-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873",
+  "iam_sql_sha256": "604d693ff49ccde71755d2b7afccaa0e9b96f03fef2d2c0e420c08c7ab59bef7",
+  "scope": "Isolated adapter and existing consumer tests, not login, authorization, trusted time or deployment qualification",
+  "checks": [
+    {
+      "name": "diagnostic-errcheck",
+      "command": [
+        "go",
+        "run",
+        "github.com/kisielk/errcheck@v1.30.0",
+        "-excludeonly",
+        "-ignoretests",
+        "./cmd/iam-contractcheck"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 29.068,
+      "log": "diagnostic-errcheck.log",
+      "log_sha256": "26741999ac7623e2518cf30b14013fa6dc7a2c319a6fea3e59f243099d2d270f"
+    }
+  ],
+  "state": "FAILED",
+  "postgres_version": "18.6",
+  "failure": "diagnostic-errcheck check failed; inspect the saved log",
+  "test_container_removed": true,
+  "test_network_removed": true,
+  "finished_at_utc": "2026-11-30T13:50:44Z"
+}
