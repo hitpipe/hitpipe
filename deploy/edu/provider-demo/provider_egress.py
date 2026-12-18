@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Egress for one network-isolated HitPipe workspace with Sandbox providers."""
-from argparse import ArgumentParser
-from contextlib import closing
 import hashlib
-from http.server import BaseHTTPRequestHandler
 import json
 import os
-from pathlib import Path
 import re
 import socket
-from socketserver import ThreadingMixIn, UnixStreamServer
 import sqlite3
 import stat
 import struct
 import threading
 import time
+from argparse import ArgumentParser
+from contextlib import closing, suppress
+from http.server import BaseHTTPRequestHandler
+from pathlib import Path
+from socketserver import ThreadingMixIn, UnixStreamServer
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
@@ -176,7 +176,13 @@ class Application:
                 return 400, {}, b""
             status, headers, raw = self.send(CLICKUP + path, self.clickup, method="POST", body=body)
             if 200 <= status < 300:
-                identifier = json.loads(raw).get("id", "")
+                try:
+                    result = json.loads(raw)
+                except ValueError:
+                    return 502, {}, b""
+                if not isinstance(result, dict):
+                    return 502, {}, b""
+                identifier = result.get("id", "")
                 if not isinstance(identifier, str) or not re.fullmatch(CLICKUP_TASK, identifier):
                     return 502, {}, b""
                 with closing(self.database()) as db:
@@ -247,10 +253,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header(name, value)
         self.send_header("Content-Length", str(len(result)))
         self.end_headers()
-        try:
+        with suppress(BrokenPipeError, ConnectionResetError):
             self.wfile.write(result)
-        except (BrokenPipeError, ConnectionResetError):
-            pass
 
 
 class Server(ThreadingMixIn, UnixStreamServer):

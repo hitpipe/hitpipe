@@ -1,0 +1,62 @@
+Baseline e8f6415dc30169de18b9c971d440f790eb6da583 (identical provider demo at 2603266)
+ruff check --select E4,E7,E9,F,I,B,SIM deploy/edu/provider-demo/provider_egress.py deploy/edu/provider-demo/test_provider_egress.py
+ruff 0.14.6
+I001 [*] Import block is un-sorted or un-formatted
+  --> deploy\edu\provider-demo\provider_egress.py:3:1
+   |
+ 1 |   #!/usr/bin/env python3
+ 2 |   """Egress for one network-isolated HitPipe workspace with Sandbox providers."""
+ 3 | / from argparse import ArgumentParser
+ 4 | | from contextlib import closing
+ 5 | | import hashlib
+ 6 | | from http.server import BaseHTTPRequestHandler
+ 7 | | import json
+ 8 | | import os
+ 9 | | from pathlib import Path
+10 | | import re
+11 | | import socket
+12 | | from socketserver import ThreadingMixIn, UnixStreamServer
+13 | | import sqlite3
+14 | | import stat
+15 | | import struct
+16 | | import threading
+17 | | import time
+18 | | from urllib.error import HTTPError
+19 | | from urllib.parse import parse_qs, urlsplit
+20 | | from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+   | |___________________________________________________________________________________^
+21 |
+22 |   STRIPE = "https://api.stripe.com"
+   |
+help: Organize imports
+
+SIM105 Use `contextlib.suppress(BrokenPipeError, ConnectionResetError)` instead of `try`-`except`-`pass`
+   --> deploy\edu\provider-demo\provider_egress.py:250:9
+    |
+248 |           self.send_header("Content-Length", str(len(result)))
+249 |           self.end_headers()
+250 | /         try:
+251 | |             self.wfile.write(result)
+252 | |         except (BrokenPipeError, ConnectionResetError):
+253 | |             pass
+    | |________________^
+    |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(BrokenPipeError, ConnectionResetError): ...`
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> deploy\edu\provider-demo\test_provider_egress.py:2:1
+  |
+1 |   """Exercise the single-workspace provider boundary without a real account."""
+2 | / import json
+3 | | from pathlib import Path
+4 | | import tempfile
+5 | | import unittest
+6 | |
+7 | | from provider_egress import Application, CLICKUP, STRIPE, stripe_allowed
+  | |________________________________________________________________________^
+  |
+help: Organize imports
+
+Found 3 errors.
+[*] 2 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).
+exit=1
