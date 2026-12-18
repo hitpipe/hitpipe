@@ -1,0 +1,26 @@
+cpu.log
+mode=cpu go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+loop median=66.290458ms min=63.848486ms max=67.384968ms throughput=7908951/s speedup=1.000x
+pool-2 median=32.810635ms min=31.387319ms max=40.798479ms throughput=15979209/s speedup=2.020x efficiency=1.010 sequential_estimate=-0.010 (outside model bounds)
+pool-4 median=18.807723ms min=16.841158ms max=25.665808ms throughput=27876208/s speedup=3.525x efficiency=0.881 sequential_estimate=0.045
+pool-20 median=8.049018ms min=7.040919ms max=9.683805ms throughput=65136890/s speedup=8.236x efficiency=0.412 sequential_estimate=0.075
+exact ordered state/reason equality: 524288 results per run
+io.log
+mode=io go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+file-loop median=302.275083ms min=278.72246ms max=313.605475ms throughput=27101/s speedup=1.000x
+file-pool-4 median=117.710124ms min=115.029549ms max=130.88431ms throughput=69595/s speedup=2.568x efficiency=0.642 sequential_estimate=0.186
+exact ordered state/reason equality: 8192 results per run, 2 paths; samples [{valid session_valid} {denied idle_expired}]
+baseline.log
+mode=baseline go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+file-loop median=340.227858ms min=277.191941ms max=390.416392ms throughput=24078/s speedup=1.000x
+fixed-loop median=2.7219ms min=2.511483ms max=3.154904ms throughput=3009662/s speedup=124.996x
+exact ordered state/reason equality: 8192 results per run, 1 paths; samples [{valid session_valid}]
+baseline-rerun.log
+mode=baseline go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+file-loop median=286.819811ms min=271.765013ms max=304.52342ms throughput=28561/s speedup=1.000x
+fixed-loop median=2.478199ms min=2.301338ms max=3.038715ms throughput=3305626/s speedup=115.737x
+exact ordered state/reason equality: 8192 results per run, 1 paths; samples [{valid session_valid}]
+counter.log
+mode=counter go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+split-load-store median=21.595646ms min=20.104352ms max=22.996578ms throughput=189668/s speedup=1.000x
+atomic-add median=20.837026ms min=19.637531ms max=22.668574ms throughput=196573/s speedup=1.036x

@@ -1,0 +1,27 @@
+$ go test -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/iam/cmd/iam-contractcheck	0.010s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/clock/system	0.004s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup	0.009s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/postgres/sessionlookup	0.006s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/application/authenticatesession	0.005s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/domain/sessionpolicy	0.006s
+?   	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/execution	[no test files]
+$ go test -race -count=1 ./...
+ok  	github.com/hitpipe/hitpipe/services/iam/cmd/iam-contractcheck	1.055s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/clock/system	1.024s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/fixtures/sessionlookup	1.044s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/adapters/postgres/sessionlookup	1.033s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/application/authenticatesession	1.027s
+ok  	github.com/hitpipe/hitpipe/services/iam/internal/domain/sessionpolicy	1.026s
+?   	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/execution	[no test files]
+$ go vet -tags=integration ./...
+$ go build -race -trimpath -o /home/dkar/workspace/hitpipe-codex/pr34-lab/execution-race ./tools/pr34/dk/execution
+$ GORACE=halt_on_error=1 /home/dkar/workspace/hitpipe-codex/pr34-lab/execution-race -mode counter -fixtures testdata
+mode=counter go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+fixed=false trial=1 got=1 expected=2
+fixed=false controlled invariant violations=4096/4096 (both Load before either write)
+fixed=true trial=1 got=2 expected=2
+fixed=true controlled invariant violations=0/4096 (both Load before either write)
+split-load-store raw=[117.079969ms 117.803943ms 124.91142ms 118.849823ms 123.532502ms 114.56045ms 118.545663ms] median=118.545663ms min=114.56045ms max=124.91142ms throughput=34552/s speedup=1.000x
+atomic-add raw=[120.255998ms 123.570966ms 112.980847ms 109.702161ms 138.184656ms 121.096245ms 116.739792ms] median=120.255998ms min=109.702161ms max=138.184656ms throughput=34061/s speedup=0.986x
+exit=0

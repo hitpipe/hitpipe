@@ -1,0 +1,11 @@
+2026-11-30T16:50:19+03:00
+5.65 5.03 3.71 2/2340 68957
+$ /home/dkar/workspace/hitpipe-codex/pr34-lab/execution -mode counter -fixtures testdata
+mode=counter go=go1.27.2 os=linux arch=amd64 numCPU=20 GOMAXPROCS=20 warmups=2 samples=7
+fixed=false trial=1 got=1 expected=2
+fixed=false controlled invariant violations=4096/4096 (both Load before either write)
+fixed=true trial=1 got=2 expected=2
+fixed=true controlled invariant violations=0/4096 (both Load before either write)
+split-load-store raw=[20.338799ms 20.104352ms 21.239999ms 21.595646ms 22.833827ms 22.996578ms 21.774583ms] median=21.595646ms min=20.104352ms max=22.996578ms throughput=189668/s speedup=1.000x
+atomic-add raw=[19.637531ms 20.837026ms 19.964909ms 20.161948ms 21.162161ms 22.668574ms 21.806983ms] median=20.837026ms min=19.637531ms max=22.668574ms throughput=196573/s speedup=1.036x
+exit=0
