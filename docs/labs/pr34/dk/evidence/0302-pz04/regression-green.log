@@ -1,0 +1,19 @@
+$ go test -count=1 -v ./tools/pr34/dk/diagnostics -run ^TestFixtureDescriptorLifecycle$
+=== RUN   TestFixtureDescriptorLifecycle
+=== RUN   TestFixtureDescriptorLifecycle/normal
+    lifecycle_linux_test.go:174: runs=32 state=valid reason=session_valid total_fd=5->5 fixture_fd=0->0
+    lifecycle_linux_test.go:190: fixture unchanged sha256=799e95aab91ac535173d239f52e3814c0cc9a5ece0a0aff6dbacc69be1c49a1f
+=== RUN   TestFixtureDescriptorLifecycle/missing
+    lifecycle_linux_test.go:174: runs=32 state=unavailable reason=lookup_unavailable total_fd=5->5 fixture_fd=0->0
+    lifecycle_linux_test.go:184: missing file stayed missing
+=== RUN   TestFixtureDescriptorLifecycle/read-after-fragment
+    lifecycle_linux_test.go:174: runs=32 state=unavailable reason=lookup_unavailable total_fd=5->5 fixture_fd=0->0
+    lifecycle_linux_test.go:190: fixture unchanged sha256=799e95aab91ac535173d239f52e3814c0cc9a5ece0a0aff6dbacc69be1c49a1f
+    lifecycle_linux_test.go:193: injected EIO after 16 bytes: 32/32 iterations
+--- PASS: TestFixtureDescriptorLifecycle (0.00s)
+    --- PASS: TestFixtureDescriptorLifecycle/normal (0.00s)
+    --- PASS: TestFixtureDescriptorLifecycle/missing (0.00s)
+    --- PASS: TestFixtureDescriptorLifecycle/read-after-fragment (0.00s)
+PASS
+ok  	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/diagnostics	0.008s
+exit=0

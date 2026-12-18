@@ -1,0 +1,8 @@
+lifecycle.strace: фильтр отслеживаемых учебных файлов
+normal-fixture.json: open for read=33 ENOENT=0 16-byte reads=0 total close=34
+missing-fixture.json: open for read=32 ENOENT=32 16-byte reads=0 total close=0
+62434 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit175/services/iam/tools/pr34/dk/diagnostics>, "/tmp/TestFixtureDescriptorLifecycle1491029859/001/missing-fixture.json", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+fault-fixture.json: open for read=33 ENOENT=0 16-byte reads=32 total close=34
+62434 read(3</tmp/TestFixtureDescriptorLifecycle1491029859/001/fault-fixture.json>, "{\n  \"version\": 1", 16) = 16
+62434 close(3</tmp/TestFixtureDescriptorLifecycle1491029859/001/fault-fixture.json>) = 0
+Открытия/закрытия включают создание копии и повторное чтение для сверки SHA-256.
