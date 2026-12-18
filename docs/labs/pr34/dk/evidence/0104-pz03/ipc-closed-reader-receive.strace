@@ -1,0 +1,23 @@
+58602 16:47:41.102411 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+58602 16:47:41.102952 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+58602 16:47:41.103143 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+58602 16:47:41.106597 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/58602/cgroup>
+58602 16:47:41.106762 read(3</proc/58602/cgroup>, "0::/user.slice/user-1000.slice/u"..., 65536) = 96
+58602 16:47:41.106838 read(3</proc/58602/cgroup>, "", 65536) = 0
+58602 16:47:41.106882 close(3</proc/58602/cgroup>) = 0
+58602 16:47:41.106928 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/58602/mountinfo>
+58602 16:47:41.107001 read(3</proc/58602/mountinfo>, "28 34 0:25 / /sys rw,nosuid,node"..., 65536) = 4013
+58602 16:47:41.107174 close(3</proc/58602/mountinfo>) = 0
+58602 16:47:41.107218 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-5723.scope/cpu.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+58602 16:47:41.111557 read(0<pipe:[221143]>, "\0", 2) = 1
+58602 16:47:41.113336 read(0<pipe:[221143]>, "\3", 1) = 1
+58602 16:47:41.190714 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=58602, si_uid=1000} ---
+58602 16:47:41.191041 read(0<pipe:[221143]>, "one", 3) = 3
+58602 16:47:41.267187 write(1<pipe:[221144]>, "frame=\"one\"\n", 12) = 12
+58602 16:47:41.267668 write(2<pipe:[221145]>, "receive: closed after one frame\n", 32) = 32
+58602 16:47:41.268025 close(0<pipe:[221143]>) = 0
+58610 16:47:41.268455 +++ exited with 0 +++
+58611 16:47:41.268522 +++ exited with 0 +++
+58613 16:47:41.268548 +++ exited with 0 +++
+58612 16:47:41.269073 +++ exited with 0 +++
+58602 16:47:41.269111 +++ exited with 0 +++

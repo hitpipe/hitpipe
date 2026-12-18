@@ -1,0 +1,24 @@
+58603 16:47:41.102774 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", O_RDONLY) = 3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>
+58603 16:47:41.103282 read(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>, "2097152\n", 20) = 8
+58603 16:47:41.103409 close(3</sys/kernel/mm/transparent_hugepage/hpage_pmd_size>) = 0
+58603 16:47:41.106295 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3</proc/58603/cgroup>
+58603 16:47:41.106508 read(3</proc/58603/cgroup>, "0::/user.slice/user-1000.slice/u"..., 65536) = 96
+58603 16:47:41.106620 read(3</proc/58603/cgroup>, "", 65536) = 0
+58603 16:47:41.106697 close(3</proc/58603/cgroup>) = 0
+58603 16:47:41.106775 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/proc/self/mountinfo", O_RDONLY|O_CLOEXEC) = 3</proc/58603/mountinfo>
+58603 16:47:41.106878 read(3</proc/58603/mountinfo>, "28 34 0:25 / /sys rw,nosuid,node"..., 65536) = 4013
+58603 16:47:41.107141 close(3</proc/58603/mountinfo>) = 0
+58603 16:47:41.107216 openat(AT_FDCWD</home/dkar/workspace/hitpipe-codex/pr34-lab/hit172/services/iam>, "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.chromium.Chromium-5723.scope/cpu.max", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+58616 16:47:41.112686 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=58603, si_uid=1000} ---
+58603 16:47:41.113077 write(1<pipe:[221143]>, "\0", 1) = 1
+58603 16:47:41.189551 write(1<pipe:[221143]>, "\3", 1) = 1
+58615 16:47:41.266452 write(1<pipe:[221143]>, "one", 3) = 3
+58615 16:47:41.342816 write(1<pipe:[221143]>, "\0", 1) = -1 EPIPE (Broken pipe)
+58615 16:47:41.343267 --- SIGPIPE {si_signo=SIGPIPE, si_code=SI_USER, si_pid=58603, si_uid=1000} ---
+58615 16:47:41.343480 close(1<pipe:[221143]>) = 0
+58615 16:47:41.343837 write(2<pipe:[225828]>, "send: write /dev/stdout: broken "..., 37) = 37
+58617 16:47:41.344327 +++ exited with 1 +++
+58615 16:47:41.344373 +++ exited with 1 +++
+58614 16:47:41.344382 +++ exited with 1 +++
+58616 16:47:41.344453 +++ exited with 1 +++
+58603 16:47:41.344929 +++ exited with 1 +++

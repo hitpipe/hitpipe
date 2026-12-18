@@ -1,0 +1,46 @@
+Код опытов и файлы, собранные в наблюдавшихся бинарниках
+112e5267a3090a1a1f42830c4d971b63828a7a4e
+95e4a3cac70e7e841861e0a60b30dc29e2d09e45876c0c89ab9d31450105ca78  services/iam/cmd/iam-contractcheck/main.go
+365379639963d14bd3b133e46c3fda41f73a0980641fd0c68c967f27b10172ca  services/iam/internal/adapters/fixtures/sessionlookup/adapters.go
+c8eee3531d0e41c6c2bdc8810bb4022d19c3fae1d58c2b71d9bb6c3be68470c2  services/iam/internal/adapters/fixtures/sessionlookup/fixture.go
+59d70e7be3d62e19c04b2499dc36a45da18826b2d9f3ec161982282bed61d617  services/iam/internal/adapters/fixtures/sessionlookup/ownership_linux_test.go
+c41b0bae97b113e946ce0807678ce6dfe459b298a4ea80430e89d39bbd182578  services/iam/tools/pr34/dk/resources/main.go
+a7d4dbab0f012a2dba9bbd578cd2274f6606dc043fa119ea332ebf4001311f4c  services/iam/tools/pr34/dk/resources/observe.py
+799e95aab91ac535173d239f52e3814c0cc9a5ece0a0aff6dbacc69be1c49a1f  services/iam/testdata/valid.json
+2d1a4a8b981c1204b18bd7367b3c2841fe0df74494a08eb1de6fad5f699a368e  ../172-scratch/iam-contractcheck
+a2367132c9441c4af0ee908e2558b60ac6aab96f108a9662bd54572968747d7a  ../172-scratch/resources
+9668da3247e5b00873c04ade461a4557cd9e2a85dbdda94df105e528b24ad674  ../172-scratch/postgres/iam-pg-test
+../172-scratch/iam-contractcheck: go1.27.2
+	path	github.com/hitpipe/hitpipe/services/iam/cmd/iam-contractcheck
+	mod	github.com/hitpipe/hitpipe/services/iam	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=27251f1fc082f530e06e6650cb9c356f2340d9b4
+	build	vcs.time=2026-11-30T13:43:57Z
+	build	vcs.modified=true
+../172-scratch/resources: go1.27.2
+	path	github.com/hitpipe/hitpipe/services/iam/tools/pr34/dk/resources
+	mod	github.com/hitpipe/hitpipe/services/iam	(devel)
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+	build	vcs=git
+	build	vcs.revision=27251f1fc082f530e06e6650cb9c356f2340d9b4
+	build	vcs.time=2026-11-30T13:43:57Z
+	build	vcs.modified=true
